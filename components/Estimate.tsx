@@ -6,6 +6,7 @@ import {
   calcWallAcTotal,
   estimateItems,
   estimateRules,
+  pricing,
 } from "@/lib/site";
 import { saveEstimateDraft } from "@/lib/estimateHandoff";
 import styles from "./Estimate.module.css";
@@ -207,12 +208,46 @@ export function Estimate() {
   const kitchenChild = estimateItems.find((item) => item.id === "range-hood");
 
   return (
-    <section id="estimate" className={`section ${styles.section}`}>
+    <section id="pricing" className={`section ${styles.section}`}>
       <div className="container">
         <div className="section-head">
-          <p className="section-kicker">Estimate</p>
-          <h2 className="section-title">エアコン・ハウスクリーニングのかんたん自動見積</h2>
+          <p className="section-kicker">Pricing</p>
+          <h2 className="section-title">エアコン・ハウスクリーニングの料金・見積</h2>
           <p className="section-lead">
+            表示は税込です。下の一覧で単価を確認し、件数を選ぶと合計の目安が出ます。機種・汚れ具合により変わる場合は、作業前にきちんとご説明します。
+          </p>
+        </div>
+
+        <div className={styles.pricePanel}>
+          <div className={styles.priceHead} aria-hidden="true">
+            <span>メニュー</span>
+            <span>料金</span>
+            <span>備考</span>
+          </div>
+          <div className={styles.priceTable} role="table" aria-label="料金一覧">
+            {pricing.map((row) => (
+              <div key={row.name} className={styles.priceRow} role="row">
+                <div className={styles.priceName} role="cell">
+                  {row.name}
+                </div>
+                <div className={styles.priceAmountWrap} role="cell">
+                  <div className={styles.priceAmount}>{row.price}</div>
+                  {"secondary" in row && row.secondary ? (
+                    <div className={styles.priceSecondary}>{row.secondary}</div>
+                  ) : null}
+                </div>
+                <div className={styles.priceNote} role="cell">
+                  {row.note}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 旧 /#estimate リンク互換：見積操作の直前へ誘導 */}
+        <div id="estimate" className={styles.calcHead}>
+          <h3 className={styles.calcTitle}>件数を選んで合計を見る</h3>
+          <p className={styles.calcLead}>
             壁掛けエアコンは1台8,800円、2台目から7,000円です。壁掛け以外と組み合わせると、2件以上で2,000円引きです。キッチン全体にはレンジフード・換気扇分解洗浄が含まれます。
           </p>
         </div>

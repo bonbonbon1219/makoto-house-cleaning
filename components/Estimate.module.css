@@ -2,6 +2,95 @@
   background: var(--fog);
 }
 
+.pricePanel {
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.priceHead {
+  display: none;
+  grid-template-columns: 1.45fr 0.85fr 0.7fr;
+  gap: 1rem;
+  padding: 0.95rem 1.5rem;
+  background: var(--panel-dark);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.priceTable {
+  display: grid;
+}
+
+.priceRow {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s var(--ease);
+}
+
+.priceRow:last-child {
+  border-bottom: none;
+}
+
+.priceRow:hover {
+  background: var(--fog);
+}
+
+.priceName {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.priceAmountWrap {
+  min-width: 0;
+}
+
+.priceAmount {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--teal-deep);
+}
+
+.priceSecondary {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.priceNote {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.calcHead {
+  margin: 0 0 1rem;
+}
+
+.calcTitle {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.calcLead {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
 .layout {
   display: grid;
   gap: 1.5rem;
@@ -247,6 +336,19 @@
   .row {
     grid-template-columns: 1fr auto;
     align-items: center;
+  }
+}
+
+@media (min-width: 800px) {
+  .priceHead {
+    display: grid;
+  }
+
+  .priceRow {
+    grid-template-columns: 1.45fr 0.85fr 0.7fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
   }
 }
 

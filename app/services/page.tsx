@@ -47,10 +47,7 @@ export default function ServicesIndexPage() {
         <h2 id="price-title">料金・見積</h2>
         <ul className={styles.menus}>
           <li>
-            <Link href="/#pricing">料金表</Link>
-          </li>
-          <li>
-            <Link href="/#estimate">かんたん自動見積</Link>
+            <Link href="/#pricing">料金一覧と自動見積</Link>
           </li>
         </ul>
       </section>

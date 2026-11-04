@@ -68,7 +68,7 @@ export default function TokushohoPage() {
       <h2>補足</h2>
       <p>
         料金の詳細は
-        <Link href="/#pricing">料金</Link>
+        <Link href="/#pricing">料金・見積</Link>
         をご確認ください。正式なお見積りは作業内容確認後にご案内します。
       </p>
 

@@ -300,7 +300,7 @@ export const areaPages: SeoPage[] = [
     related: [
       { href: "/areas/dazaifu", label: "太宰府市の対応" },
       { href: "/areas/kasuga", label: "春日市の対応" },
-      { href: "/#estimate", label: "かんたん自動見積" },
+      { href: "/#pricing", label: "料金・見積" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
   },
@@ -452,7 +452,7 @@ export const servicePages: SeoPage[] = [
         heading: "まとめ依頼のメリット",
         paragraphs: [
           "同日に複数メニューを組み合わせると、日程調整の手間が減り、セット割が適用される場合があります（壁掛けエアコンのみの台割とは別です）。",
-          "自動見積ページで件数を選ぶと、合計の目安を確認できます。",
+          "料金・見積で件数を選ぶと、合計の目安を確認できます。",
         ],
       },
       {
@@ -466,8 +466,7 @@ export const servicePages: SeoPage[] = [
     ],
     related: [
       { href: "/business", label: "退去後清掃・空室クリーニング（管理会社・オーナー様）" },
-      { href: "/#pricing", label: "料金表" },
-      { href: "/#estimate", label: "かんたん自動見積" },
+      { href: "/#pricing", label: "料金・見積" },
       { href: "/areas/fukuoka", label: "福岡市の対応" },
       { href: "/#contact", label: "お問い合わせ" },
     ],

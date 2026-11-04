@@ -274,10 +274,8 @@ export function FukuokaArea() {
               ))}
             </div>
             <p className={styles.intro}>
-              一覧は
-              <Link href="/#pricing">料金</Link>
-              、組み合わせの金額は
-              <Link href="/#estimate">自動見積</Link>
+              一覧と組み合わせの合計は
+              <Link href="/#pricing">料金・見積</Link>
               で確認できます。
             </p>
           </section>

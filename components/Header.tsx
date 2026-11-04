@@ -13,8 +13,7 @@ const links = [
   { href: "/", label: "HOME", icon: "home" as const },
   { href: "/services", label: "サービス", icon: "services" as const },
   { href: "/areas", label: "エリア", icon: "area" as const },
-  { href: "/#pricing", label: "料金", icon: "price" as const },
-  { href: "/#estimate", label: "自動見積", icon: "estimate" as const },
+  { href: "/#pricing", label: "料金・見積", icon: "price" as const },
   { href: "/booking", label: "予約", icon: "booking" as const },
   { href: "/#contact", label: "お問い合わせ", icon: "contact" as const },
   {
@@ -217,13 +216,6 @@ function NavIcon({ name }: { name: (typeof links)[number]["icon"] }) {
             strokeWidth="1.5"
             strokeLinecap="round"
           />
-        </svg>
-      );
-    case "estimate":
-      return (
-        <svg viewBox="0 0 24 24" className={styles.icon}>
-          <rect x="5" y="3.5" width="14" height="17" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
     case "booking":

@@ -2,7 +2,6 @@ import { Hero } from "@/components/Hero";
 import { Trust } from "@/components/Trust";
 import { Featured } from "@/components/Featured";
 import { Services } from "@/components/Services";
-import { Pricing } from "@/components/Pricing";
 import { Estimate } from "@/components/Estimate";
 import { Area } from "@/components/Area";
 import { Owner } from "@/components/Owner";
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Trust />
       <Featured />
       <Services />
-      <Pricing />
       <Estimate />
       <Area />
       <Owner />
