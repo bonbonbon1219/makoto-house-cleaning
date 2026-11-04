@@ -159,7 +159,7 @@ export default function BusinessPage() {
             <h2 id="menu-title">受けられる作業</h2>
             <p className={styles.intro}>
               料金は間取りと汚れで変わるため、金額は載せていません。個人宅向けの
-              <Link href="/#pricing">料金・見積</Link>
+              <Link href="/#pricing">料金・かんたん自動見積</Link>
               とは別に、物件を伺って見積もりします。
             </p>
             <div className={styles.cards}>

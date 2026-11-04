@@ -8,7 +8,7 @@ const homeLinks = [
   { href: "/", label: "トップページ" },
   { href: "/services", label: "サービス一覧" },
   { href: "/areas", label: "対応エリア" },
-  { href: "/#pricing", label: "料金・見積" },
+  { href: "/#pricing", label: "料金・かんたん自動見積" },
   { href: "/booking", label: "オンライン予約" },
   { href: "/business", label: "管理会社・オーナー様" },
   { href: "/#contact", label: "お問い合わせ" },

@@ -44,10 +44,10 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={styles.section} aria-labelledby="price-title">
-        <h2 id="price-title">料金・見積</h2>
+        <h2 id="price-title">料金・かんたん自動見積</h2>
         <ul className={styles.menus}>
           <li>
-            <Link href="/#pricing">料金一覧と自動見積</Link>
+            <Link href="/#pricing">料金・かんたん自動見積</Link>
           </li>
         </ul>
       </section>

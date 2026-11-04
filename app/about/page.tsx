@@ -81,7 +81,7 @@ export default function AboutPage() {
           <Link href="/#services">ハウスクリーニング一式</Link>
         </li>
         <li>
-          <Link href="/#pricing">料金・見積</Link>
+          <Link href="/#pricing">料金・かんたん自動見積</Link>
         </li>
       </ul>
 
