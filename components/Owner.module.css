@@ -52,12 +52,3 @@
   line-height: 1.7;
 }
 
-.more a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.more a:hover {
-  color: var(--teal);
-}

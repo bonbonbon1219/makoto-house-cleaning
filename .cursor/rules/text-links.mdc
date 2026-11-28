@@ -1,0 +1,31 @@
+---
+description: テキストリンクはフッターと同じ下線＋ホバー色変化に統一する
+alwaysApply: true
+---
+
+# テキストリンク（必須）
+
+本文・リスト・パンくずなどの**テキストリンク**は、フッターのリンクと同じ見せ方に統一する。
+
+## 見た目ルール
+
+- 常に `text-decoration: underline`
+- `text-decoration-thickness: 1px`
+- `text-underline-offset: 0.2em`
+- 下線色は文字色より薄い（`--link-underline`）
+- ホバーで文字色（`--link-color-hover`）と下線色（`--link-underline-hover`）が変わる
+- `transition` は color と text-decoration-color（約 0.25s）
+
+## 実装
+
+- 共通変数とスタイルは `app/globals.css`（`--link-*` / `.text-link` / `main p a` など）
+- フッター・暗いパネルは、同じ変数名を上書きして色だけ合わせる（`Footer.module.css` など）
+- 新規の本文リンクは追加 CSS で独自の下線なし／ホバーなしを作らない
+- どうしても個別指定が必要なときは `.text-link` を付けるか、`--link-*` 変数だけ上書きする
+
+## 対象外（テキストリンクにしない）
+
+- `.btn` ボタン
+- カード全体がリンクになっているもの（施工事例カード、コラムカードなど）
+- ヘッダーナビ、モバイルドック、エリア一覧行、ジャンプ用チップ
+- ロゴ／ブランドリンク

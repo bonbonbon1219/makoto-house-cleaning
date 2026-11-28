@@ -55,9 +55,7 @@
 }
 
 .more a {
-  color: var(--teal-deep);
   font-weight: 700;
-  text-underline-offset: 0.16em;
 }
 
 @media (min-width: 800px) {

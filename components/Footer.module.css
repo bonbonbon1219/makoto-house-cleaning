@@ -3,6 +3,11 @@
   background: var(--footer-bg);
   color: var(--footer-text);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* テキストリンク共通変数（暗い背景向け。見た目ルールは globals の .text-link と同じ） */
+  --link-color: rgba(255, 255, 255, 0.82);
+  --link-color-hover: var(--accent-mint);
+  --link-underline: rgba(159, 212, 203, 0.45);
+  --link-underline-hover: rgba(159, 212, 203, 0.9);
 }
 
 .inner {
@@ -83,11 +88,12 @@
 }
 
 .siteNav a,
-.legal a {
+.legal a,
+.meta a {
   font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--link-color);
   text-decoration: underline;
-  text-decoration-color: rgba(159, 212, 203, 0.45);
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
   border-bottom: none;
@@ -95,21 +101,10 @@
 }
 
 .siteNav a:hover,
-.legal a:hover {
-  color: var(--accent-mint);
-  text-decoration-color: rgba(159, 212, 203, 0.9);
-}
-
-.meta a {
-  color: rgba(255, 255, 255, 0.88);
-  text-decoration: underline;
-  text-decoration-color: rgba(159, 212, 203, 0.45);
-  text-underline-offset: 0.18em;
-}
-
+.legal a:hover,
 .meta a:hover {
-  color: var(--accent-mint);
-  text-decoration-color: rgba(159, 212, 203, 0.9);
+  color: var(--link-color-hover);
+  text-decoration-color: var(--link-underline-hover);
 }
 
 .copy {

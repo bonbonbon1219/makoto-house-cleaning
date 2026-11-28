@@ -21,10 +21,6 @@
   color: var(--ink-soft);
 }
 
-.crumbs a {
-  color: var(--teal-deep);
-}
-
 .hero h1 {
   margin: 0.35rem 0 0;
   font-family: var(--font-display), sans-serif;
@@ -185,9 +181,7 @@
 }
 
 .tocNav a {
-  color: var(--teal-deep);
   font-size: 0.9rem;
-  text-underline-offset: 0.16em;
   overflow-wrap: anywhere;
 }
 
@@ -304,9 +298,7 @@
 .midCta a {
   display: inline-block;
   margin-top: 0.85rem;
-  color: var(--teal-deep);
   font-weight: 700;
-  text-underline-offset: 0.16em;
 }
 
 .faqList {
@@ -350,11 +342,6 @@
   line-height: 1.75;
 }
 
-.author a {
-  color: var(--teal-deep);
-  text-underline-offset: 0.16em;
-}
-
 .links {
   display: grid;
   gap: 0.5rem;
@@ -364,8 +351,6 @@
 }
 
 .links a {
-  color: var(--teal-deep);
-  text-underline-offset: 0.16em;
   overflow-wrap: anywhere;
 }
 

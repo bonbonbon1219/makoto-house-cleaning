@@ -98,15 +98,6 @@
   font-weight: 600;
 }
 
-.more a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.more a:hover {
-  color: var(--teal);
-}
 
 .compare {
   display: grid;

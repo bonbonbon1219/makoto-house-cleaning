@@ -26,6 +26,11 @@
   --shadow-soft: 0 24px 60px rgba(15, 28, 31, 0.08);
   --ui-surface: #ffffff;
   --ui-border: rgba(15, 28, 31, 0.14);
+  /* テキストリンク（フッターと同じ見た目のルール。明背景向け） */
+  --link-color: var(--teal-deep);
+  --link-color-hover: var(--teal);
+  --link-underline: rgba(6, 79, 70, 0.4);
+  --link-underline-hover: rgba(10, 110, 98, 0.85);
 }
 
 html[data-theme="dark"] {
@@ -48,6 +53,10 @@ html[data-theme="dark"] {
   --contact-grad: linear-gradient(135deg, #0a1817 0%, #102826 48%, #0b1f28 100%);
   --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.35);
   --ui-surface: #152226;
+  --link-color: var(--teal-deep);
+  --link-color-hover: var(--teal);
+  --link-underline: rgba(111, 208, 192, 0.45);
+  --link-underline-hover: rgba(111, 208, 192, 0.9);
   --ui-border: rgba(232, 241, 239, 0.16);
 }
 
@@ -137,6 +146,68 @@ a {
   text-decoration: none;
 }
 
+/**
+ * テキストリンク共通（フッター基準）
+ * - 常に下線 / ホバーで文字色・下線色が変化
+ * - 対象は main 内の本文リンク（p / li / td など）
+ * - カード全体・チップ・ボタン等の UI リンクは除外
+ */
+.text-link,
+.section-lead a,
+main p a,
+main li a,
+main td a,
+main dd a,
+main figcaption a,
+main nav a,
+main aside a,
+main [class*="midCta"] > a,
+main [class*="finalCta"] a:not(.btn) {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  border-bottom: none;
+  transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
+}
+
+.text-link:hover,
+.section-lead a:hover,
+main p a:hover,
+main li a:hover,
+main td a:hover,
+main dd a:hover,
+main figcaption a:hover,
+main nav a:hover,
+main aside a:hover,
+main [class*="midCta"] > a:hover,
+main [class*="finalCta"] a:not(.btn):hover {
+  color: var(--link-color-hover);
+  text-decoration-color: var(--link-underline-hover);
+}
+
+/* UI リンクはテキストリンク扱いしない */
+.btn,
+.btn:hover,
+main a.btn,
+main a.btn:hover,
+main a[class*="card"],
+main a[class*="card"]:hover,
+main a[class*="Card"],
+main a[class*="Card"]:hover,
+main a[class*="areaLink"],
+main a[class*="areaLink"]:hover,
+main [class*="jumpNav"] a,
+main [class*="jumpNav"] a:hover,
+main [class*="filter"] a,
+main [class*="filter"] a:hover,
+main [class*="tabs"] a,
+main [class*="tabs"] a:hover {
+  text-decoration: none;
+  text-decoration-color: transparent;
+}
+
 button,
 input,
 textarea,
@@ -217,16 +288,6 @@ select {
   font-size: 1.02rem;
   line-height: 1.85;
   max-width: 34rem;
-}
-
-.section-lead a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.section-lead a:hover {
-  color: var(--teal);
 }
 
 .btn {

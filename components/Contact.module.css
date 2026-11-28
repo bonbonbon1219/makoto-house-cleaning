@@ -67,15 +67,22 @@
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--accent-mint);
+  /* フッターと同じテキストリンク規則（暗いパネル向け変数） */
+  --link-color: var(--accent-mint);
+  --link-color-hover: #fff;
+  --link-underline: rgba(159, 212, 203, 0.45);
+  --link-underline-hover: rgba(255, 255, 255, 0.7);
+  color: var(--link-color);
   text-decoration: underline;
-  text-underline-offset: 0.18em;
-  text-decoration-color: rgba(159, 212, 203, 0.45);
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
 }
 
 .email:hover {
-  color: #fff;
-  text-decoration-color: rgba(255, 255, 255, 0.7);
+  color: var(--link-color-hover);
+  text-decoration-color: var(--link-underline-hover);
 }
 
 .meta {

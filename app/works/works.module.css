@@ -19,9 +19,6 @@
   color: var(--ink-soft);
 }
 
-.crumbs a {
-  color: var(--teal-deep);
-}
 
 .hero h1 {
   margin: 0.35rem 0 0;
@@ -55,13 +52,6 @@
   line-height: 1.85;
 }
 
-.intro a,
-.body a,
-.related a,
-.other a {
-  color: var(--teal-deep);
-  text-underline-offset: 0.16em;
-}
 
 .points {
   display: flex;
