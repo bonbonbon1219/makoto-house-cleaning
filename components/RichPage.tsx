@@ -78,7 +78,7 @@ export function RichLayout({ kicker, title, catchLine, lead, crumbs, jsonLd = []
             </ol>
           </nav>
 
-          <header className={styles.hero}>
+          <header className={`content-measure ${styles.hero}`}>
             <p className={styles.kicker}>{kicker}</p>
             <h1>{title}</h1>
             {catchLine ? <p className={styles.catch}>{catchLine}</p> : null}

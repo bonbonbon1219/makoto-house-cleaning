@@ -25,13 +25,13 @@ export function LegalPage({ title, description, updatedAt, crumbs, children }: P
           </ol>
         </nav>
 
-        <header className={styles.header}>
+        <header className={`content-measure ${styles.header}`}>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.lead}>{description}</p>
           {updatedAt ? <p className={styles.updated}>最終更新日：{updatedAt}</p> : null}
         </header>
 
-        <article className={styles.article}>{children}</article>
+        <article className={`content-measure ${styles.article}`}>{children}</article>
       </div>
     </div>
   );

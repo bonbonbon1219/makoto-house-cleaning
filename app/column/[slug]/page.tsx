@@ -170,7 +170,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               </nav>
             </details>
 
-            <div className={styles.articleBody}>
+            <div className={`content-measure ${styles.articleBody}`}>
               <ColumnBlocks blocks={article.blocks} />
 
               <section className={styles.section} aria-labelledby="faq-title">

@@ -125,7 +125,7 @@ export default async function WorkCasePage({ params }: Props) {
           </nav>
 
           <div className={styles.detail}>
-            <header className={styles.hero}>
+            <header className={`content-measure ${styles.hero}`}>
               <p className={styles.kicker}>Works</p>
               <h1>{item.h1}</h1>
               <p className={styles.catch}>{item.catchLine}</p>

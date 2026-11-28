@@ -18,6 +18,8 @@
   --contact-grad: linear-gradient(135deg, #0c2422 0%, #123834 48%, #0a2c3a 100%);
   --radius: 0;
   --max: 1180px;
+  /* 下層コンテンツは .container 幅いっぱい。本文だけ狭い max-width を作らない */
+  --content-max: var(--max);
   --header-h: 78px;
   --mobile-dock-h: 0px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -167,6 +169,14 @@ select {
 .container {
   width: min(100% - 2.75rem, var(--max));
   margin-inline: auto;
+  min-width: 0;
+}
+
+/* 下層ページのタイトル〜本文で共通利用。狭い prose 幅を再導入しない */
+.content-measure {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
 }
 
 .section {

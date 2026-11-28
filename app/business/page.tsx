@@ -120,7 +120,7 @@ export default function BusinessPage() {
             </ol>
           </nav>
 
-          <header className={styles.hero}>
+          <header className={`content-measure ${styles.hero}`}>
             <p className={styles.kicker}>不動産管理会社・オーナー様へ</p>
             <h1>{title}</h1>
             <p className={styles.catch}>次の内見に備えて、見えるところも、中まで。</p>

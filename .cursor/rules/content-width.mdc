@@ -1,0 +1,24 @@
+---
+description: 下層ページの本文幅はタイトルと同じコンテナ幅。狭い prose max-width を作らない
+alwaysApply: true
+---
+
+# コンテンツ幅（必須）
+
+下層ページでは、H1・リード・本文・表・目次の横幅を揃える。本文だけ細くしない。
+
+対象（例）：
+- `/column` `/column/[slug]`
+- `/works` `/works/[slug]`
+- `/business` `/services` `/areas` とその配下
+- `/about` `/privacy` `/tokushoho`
+- `/booking`
+
+ルール：
+- 幅の基準は `.container`（`--max` / `--content-max`）
+- `max-width: 42rem` / `44rem` などでタイトルより狭い本文カラムを作らない
+- 共通クラスは `.content-measure`（`width: 100%; max-width: none`）
+- スマホ横スクロール防止：`min-width: 0`、表はラッパーで `overflow-x: auto` か `table-layout: fixed`、長い文字列は `overflow-wrap`
+- トップの `.section-head` / `.section-lead`（ホームページのセクション見出し用）を下層記事に流用しない
+
+コラムの画面上 H1 は短く保つ。SEO 補足は `｜` で H1 に足さず、リードや `metaTitle` 側で扱う。
