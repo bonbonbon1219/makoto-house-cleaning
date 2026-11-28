@@ -171,7 +171,9 @@ export default function BusinessPage() {
               ))}
             </div>
             <p className={styles.intro}>
-              単体の作業内容は
+              仕上がりの実写真は
+              <Link href="/works/vacant-cleaning">空室クリーニングの施工事例</Link>
+              を、単体の作業内容は
               <Link href="/services/aircon-cleaning">エアコンクリーニング</Link>
               、
               <Link href="/services/range-hood">レンジフード分解洗浄</Link>

@@ -1,16 +1,19 @@
 import type { MetadataRoute } from "next";
 import { areaPages, servicePages } from "@/lib/seoContent";
+import { workCases } from "@/lib/works";
 
 const base = "https://makoto-hk.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-10-20");
   const refreshed = new Date("2026-10-26");
+  const worksUpdated = new Date("2026-11-28");
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/services`, lastModified: refreshed, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/areas`, lastModified: refreshed, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/works`, lastModified: worksUpdated, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/booking`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/business`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
@@ -32,5 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticPages, ...serviceEntries, ...areaEntries];
+  const workEntries = workCases.map((item) => ({
+    url: `${base}/works/${item.slug}`,
+    lastModified: worksUpdated,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  return [...staticPages, ...serviceEntries, ...areaEntries, ...workEntries];
 }

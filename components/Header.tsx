@@ -12,6 +12,7 @@ import styles from "./Header.module.css";
 const links = [
   { href: "/", label: "HOME", icon: "home" as const },
   { href: "/services", label: "サービス", icon: "services" as const },
+  { href: "/works", label: "施工事例", icon: "works" as const },
   { href: "/areas", label: "エリア", icon: "area" as const },
   { href: "/#pricing", label: "料金・見積", icon: "price" as const },
   { href: "/booking", label: "予約", icon: "booking" as const },
@@ -190,6 +191,20 @@ function NavIcon({ name }: { name: (typeof links)[number]["icon"] }) {
             strokeWidth="1.5"
             strokeLinecap="round"
           />
+        </svg>
+      );
+    case "works":
+      return (
+        <svg viewBox="0 0 24 24" className={styles.icon}>
+          <rect x="4.5" y="6" width="15" height="12.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          <path
+            d="M4.5 15.2 8.2 11l3.1 3.1 2.4-2.4 5.8 5.8"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="15.2" cy="9.2" r="1.35" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       );
     case "area":

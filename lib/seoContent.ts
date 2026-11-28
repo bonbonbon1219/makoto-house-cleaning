@@ -81,10 +81,10 @@ export const areaPages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/works", label: "施工事例・作業実績" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
       { href: "/services/range-hood", label: "レンジフード分解洗浄詳細" },
       { href: "/areas/itoshima", label: "糸島市の対応" },
-      { href: "/#contact", label: "お問い合わせ" },
     ],
   },
   {
@@ -386,9 +386,9 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/works/aircon-cleaning", label: "エアコンの施工事例" },
       { href: "/areas/fukuoka", label: "福岡市のエアコン洗浄" },
       { href: "/services/range-hood", label: "レンジフード分解洗浄" },
-      { href: "/#results", label: "施工前後の写真" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
   },
@@ -425,9 +425,9 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/works/range-hood", label: "レンジフードの施工事例" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
-      { href: "/#results", label: "施工前後の写真" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
   },
@@ -465,10 +465,10 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/works", label: "施工事例・作業実績" },
       { href: "/business", label: "退去後清掃・空室クリーニング（管理会社・オーナー様）" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
       { href: "/areas/fukuoka", label: "福岡市の対応" },
-      { href: "/#contact", label: "お問い合わせ" },
     ],
   },
 ];

@@ -17,7 +17,9 @@ export function Featured() {
           <h2 className="section-title">福岡で人気のエアコン・換気扇分解洗浄</h2>
           <p className="section-lead">
             油汚れのレンジフードと、カビ・ホコリのエアコン。見えにくい内部まで丁寧に仕上げます。
-            写真は洗浄前後のイメージで、実写真へ順次差し替えます。詳しくは
+            現場の実写真は
+            <Link href="/works">施工事例</Link>
+            、メニュー詳細は
             <Link href="/services">サービス一覧</Link>
             へ。
           </p>

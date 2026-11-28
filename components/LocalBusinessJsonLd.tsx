@@ -43,8 +43,15 @@ export function LocalBusinessJsonLd() {
       "エアコンクリーニング",
       "レンジフード分解洗浄",
       "ハウスクリーニング",
+      "空室クリーニング",
+      "施工事例",
       "福岡市",
     ],
+    subjectOf: {
+      "@type": "CollectionPage",
+      name: "施工事例・作業実績",
+      url: "https://makoto-hk.com/works",
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "クリーニングメニュー",

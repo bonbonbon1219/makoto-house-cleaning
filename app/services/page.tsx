@@ -43,6 +43,15 @@ export default function ServicesIndexPage() {
         </p>
       </section>
 
+      <section className={styles.section} aria-labelledby="works-title">
+        <h2 id="works-title">施工事例</h2>
+        <p className={styles.intro}>
+          エアコン・レンジフード・浴室・空室の作業後写真は
+          <Link href="/works">施工事例・作業実績</Link>
+          で確認できます。
+        </p>
+      </section>
+
       <section className={styles.section} aria-labelledby="price-title">
         <h2 id="price-title">料金・かんたん自動見積</h2>
         <ul className={styles.menus}>

@@ -7,6 +7,7 @@ import styles from "./Footer.module.css";
 const homeLinks = [
   { href: "/", label: "トップページ" },
   { href: "/services", label: "サービス一覧" },
+  { href: "/works", label: "施工事例・作業実績" },
   { href: "/areas", label: "対応エリア" },
   { href: "/#pricing", label: "料金・かんたん自動見積" },
   { href: "/booking", label: "オンライン予約" },

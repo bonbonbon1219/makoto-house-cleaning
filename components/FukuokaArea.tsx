@@ -276,6 +276,8 @@ export function FukuokaArea() {
             <p className={styles.intro}>
               単価と組み合わせの合計は
               <Link href="/#pricing">料金・かんたん自動見積</Link>
+              、作業後の実写真は
+              <Link href="/works">施工事例</Link>
               で確認できます。
             </p>
           </section>
