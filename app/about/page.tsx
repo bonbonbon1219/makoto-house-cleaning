@@ -34,7 +34,6 @@ export default function AboutPage() {
     <LegalPage
       title="会社概要"
       description={`${site.brandJa}は、福岡市を中心にエアコン洗浄とハウスクリーニングを行うクリーニング事業者です。`}
-      updatedAt={site.legal.updatedAt}
       crumbs={[
         { href: "/", label: "ホーム" },
         { label: "会社概要" },

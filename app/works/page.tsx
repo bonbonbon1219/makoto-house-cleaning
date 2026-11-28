@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { WorksAreaFilter } from "@/components/WorksAreaFilter";
 import { site } from "@/lib/site";
-import { workCases, worksUpdatedAt } from "@/lib/works";
+import { workCases } from "@/lib/works";
 import styles from "./works.module.css";
 
 const title = "施工事例・作業実績（福岡市周辺）";
@@ -124,7 +124,6 @@ export default function WorksPage() {
               </a>
             </div>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
-            <p className={styles.updated}>最終更新日：{worksUpdatedAt}</p>
           </header>
 
           <section className={styles.section} aria-labelledby="cases-title">

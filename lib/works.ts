@@ -403,5 +403,3 @@ export function filterWorkCases(areaKey: WorkAreaKey | "all") {
   if (areaKey === "all") return workCases;
   return workCases.filter((item) => item.areaKey === areaKey);
 }
-
-export const worksUpdatedAt = "2026年11月28日";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryLabel, formatJaDate, readingMinutes } from "@/lib/column";
+import { categoryLabel } from "@/lib/column";
 import { latestColumns } from "@/lib/columns";
 import styles from "./HomeColumns.module.css";
 
@@ -24,10 +24,6 @@ export function HomeColumns() {
               <span className={styles.badge}>{categoryLabel(item.category)}</span>
               <h3>{item.title}</h3>
               <p>{item.excerpt}</p>
-              <span className={styles.meta}>
-                <time dateTime={item.publishedAt}>{formatJaDate(item.publishedAt)}</time>
-                {" · "}約{readingMinutes(item)}分
-              </span>
             </Link>
           ))}
         </div>

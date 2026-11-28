@@ -5,7 +5,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { faqQuestion } from "@/lib/faq";
 import { site } from "@/lib/site";
-import { getWorkCase, workCases, worksUpdatedAt } from "@/lib/works";
+import { getWorkCase, workCases } from "@/lib/works";
 import styles from "../works.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -161,7 +161,6 @@ export default async function WorkCasePage({ params }: Props) {
                 </Link>
               </div>
               <p className={styles.phoneNote}>{site.phoneNote}</p>
-              <p className={styles.updated}>最終更新日：{worksUpdatedAt}</p>
             </header>
 
             <figure className={`${styles.heroFigure} ${styles.stickyPhoto}`}>

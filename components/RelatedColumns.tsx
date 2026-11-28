@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryLabel, formatJaDate, type ColumnArticle } from "@/lib/column";
+import { categoryLabel, type ColumnArticle } from "@/lib/column";
 import styles from "@/app/column/column.module.css";
 
 export function RelatedColumns({
@@ -21,9 +21,6 @@ export function RelatedColumns({
             <span className={styles.badge}>{categoryLabel(item.category)}</span>
             <h3 style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.5 }}>{item.title}</h3>
             <p className={styles.cardExcerpt}>{item.excerpt}</p>
-            <p className={styles.cardMeta}>
-              <time dateTime={item.publishedAt}>{formatJaDate(item.publishedAt)}</time>
-            </p>
           </Link>
         ))}
       </div>

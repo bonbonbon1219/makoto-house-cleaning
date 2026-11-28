@@ -38,7 +38,6 @@ export default function TokushohoPage() {
     <LegalPage
       title="特定商取引法に基づく表記"
       description="通信販売・役務提供に関する表示です。"
-      updatedAt={site.legal.updatedAt}
       crumbs={[
         { href: "/", label: "ホーム" },
         { label: "特定商取引法に基づく表記" },

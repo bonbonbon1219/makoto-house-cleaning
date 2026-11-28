@@ -3,12 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnBlocks } from "@/components/ColumnBlocks";
-import {
-  categoryLabel,
-  formatJaDate,
-  readingMinutes,
-  tocFromBlocks,
-} from "@/lib/column";
+import { categoryLabel, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
 import { site } from "@/lib/site";
@@ -51,7 +46,6 @@ export default async function ColumnArticlePage({ params }: Props) {
   const article = getColumnArticle(slug);
   if (!article) notFound();
 
-  const minutes = readingMinutes(article);
   const toc = tocFromBlocks(article.blocks);
   const related = relatedColumns(article, 3);
 
@@ -143,17 +137,6 @@ export default async function ColumnArticlePage({ params }: Props) {
             <p className={styles.kicker}>Column</p>
             <span className={styles.badge}>{categoryLabel(article.category)}</span>
             <h1>{article.title}</h1>
-            <p className={styles.meta}>
-              <span>
-                公開：
-                <time dateTime={article.publishedAt}>{formatJaDate(article.publishedAt)}</time>
-              </span>
-              <span>
-                更新：
-                <time dateTime={article.updatedAt}>{formatJaDate(article.updatedAt)}</time>
-              </span>
-              <span>読了目安：約{minutes}分</span>
-            </p>
             <p className={styles.lead}>{article.lead}</p>
           </header>
 

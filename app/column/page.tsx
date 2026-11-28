@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnList } from "@/components/ColumnList";
-import { readingMinutes } from "@/lib/column";
 import { columnArticles } from "@/lib/columns";
 import { site } from "@/lib/site";
 import styles from "./column.module.css";
@@ -26,10 +25,6 @@ export const metadata: Metadata = {
 };
 
 export default function ColumnIndexPage() {
-  const readingMap = Object.fromEntries(
-    columnArticles.map((item) => [item.slug, readingMinutes(item)]),
-  );
-
   const collectionLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -92,7 +87,7 @@ export default function ColumnIndexPage() {
             </p>
           </header>
 
-          <ColumnList articles={columnArticles} readingMap={readingMap} />
+          <ColumnList articles={columnArticles} />
 
           <section className={styles.section} aria-labelledby="links-title">
             <h2 id="links-title">関連ページ</h2>

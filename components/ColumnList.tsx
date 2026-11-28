@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import {
   categoryLabel,
   columnCategories,
-  formatJaDate,
   type ColumnArticle,
   type ColumnCategoryId,
 } from "@/lib/column";
@@ -13,13 +12,7 @@ import styles from "@/app/column/column.module.css";
 
 type FilterId = "all" | ColumnCategoryId;
 
-export function ColumnList({
-  articles,
-  readingMap,
-}: {
-  articles: ColumnArticle[];
-  readingMap: Record<string, number>;
-}) {
+export function ColumnList({ articles }: { articles: ColumnArticle[] }) {
   const [filter, setFilter] = useState<FilterId>("all");
 
   const visible = useMemo(() => {
@@ -56,10 +49,6 @@ export function ColumnList({
               <span className={styles.badge}>{categoryLabel(item.category)}</span>
               <h2>{item.title}</h2>
               <p className={styles.cardExcerpt}>{item.excerpt}</p>
-              <p className={styles.cardMeta}>
-                <time dateTime={item.publishedAt}>{formatJaDate(item.publishedAt)}</time>
-                {" · "}約{readingMap[item.slug] ?? 1}分
-              </p>
             </Link>
           ))}
         </div>

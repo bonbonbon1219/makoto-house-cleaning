@@ -18,8 +18,6 @@ import { site } from "@/lib/site";
 import { worksForService } from "@/lib/works";
 import styles from "./RichPage.module.css";
 
-export const richPageUpdatedAt = "2026年11月28日";
-
 type Crumb = { href?: string; label: string };
 
 type LayoutProps = {
@@ -122,7 +120,6 @@ export function RichLayout({
               )}
             </div>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
-            <p className={styles.updated}>最終更新日：{richPageUpdatedAt}</p>
           </header>
 
           {children}

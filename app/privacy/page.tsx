@@ -22,7 +22,6 @@ export default function PrivacyPage() {
     <LegalPage
       title="プライバシーポリシー"
       description={`${site.brandJa}（以下「当店」）は、お客様の個人情報を適切に取り扱うため、以下のとおりプライバシーポリシーを定めます。`}
-      updatedAt={site.legal.updatedAt}
       crumbs={[
         { href: "/", label: "ホーム" },
         { label: "プライバシーポリシー" },

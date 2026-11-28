@@ -6,12 +6,11 @@ type Crumb = { href?: string; label: string };
 type Props = {
   title: string;
   description: string;
-  updatedAt?: string;
   crumbs: Crumb[];
   children: React.ReactNode;
 };
 
-export function LegalPage({ title, description, updatedAt, crumbs, children }: Props) {
+export function LegalPage({ title, description, crumbs, children }: Props) {
   return (
     <div className={styles.page}>
       <div className="container">
@@ -28,7 +27,6 @@ export function LegalPage({ title, description, updatedAt, crumbs, children }: P
         <header className={`content-measure ${styles.header}`}>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.lead}>{description}</p>
-          {updatedAt ? <p className={styles.updated}>最終更新日：{updatedAt}</p> : null}
         </header>
 
         <article className={`content-measure ${styles.article}`}>{children}</article>

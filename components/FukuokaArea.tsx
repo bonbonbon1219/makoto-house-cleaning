@@ -8,7 +8,6 @@ import { worksInFukuoka } from "@/lib/works";
 import styles from "./RichPage.module.css";
 
 const title = "福岡市のエアコン・ハウスクリーニング";
-const updatedAt = "2026年11月28日";
 
 const requests = [
   {
@@ -231,7 +230,6 @@ export function FukuokaArea() {
               </a>
             </div>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
-            <p className={styles.updated}>最終更新日：{updatedAt}</p>
             <nav aria-label="福岡市7区へジャンプ">
               <ul className={styles.jumpNav}>
                 {wards.map((item) => (
