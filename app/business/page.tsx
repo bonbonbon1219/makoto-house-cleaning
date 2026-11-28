@@ -181,6 +181,8 @@ export default function BusinessPage() {
               、
               <Link href="/services/range-hood">レンジフード分解洗浄</Link>
               、
+              <Link href="/services/bathroom-cleaning">浴室クリーニング</Link>
+              、
               <Link href="/services/house-cleaning">ハウスクリーニング</Link>
               もご覧ください。
             </p>

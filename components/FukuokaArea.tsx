@@ -2,12 +2,13 @@ import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { faqQuestion } from "@/lib/faq";
-import { areaServiceLinks } from "@/lib/seoContent";
+import { areaServiceLinks, fukuokaAreaServed } from "@/lib/seoContent";
 import { site } from "@/lib/site";
+import { worksInFukuoka } from "@/lib/works";
 import styles from "./RichPage.module.css";
 
 const title = "福岡市のエアコン・ハウスクリーニング";
-const updatedAt = "2026年10月26日";
+const updatedAt = "2026年11月28日";
 
 const requests = [
   {
@@ -30,20 +31,39 @@ const requests = [
 
 const wards = [
   {
-    title: "博多区・中央区",
-    body: "路上に止めにくい場所があります。近隣にコインパーキングがあるか、先に教えてください。",
+    id: "higashi",
+    title: "東区",
+    body: "香椎・箱崎・和白など、ファミリー世帯の戸建て・マンションが多いエリアです。壁掛けエアコンの複数台（2台目7,000円）や、レンジフードと浴室を同じ日にまとめる依頼がよくあります。敷地内駐車の可否が分かると日程を出しやすいです。",
   },
   {
-    title: "東区・南区・城南区",
-    body: "住宅地は、敷地内に止められるかが分かると日程を出しやすいです。",
+    id: "hakata",
+    title: "博多区",
+    body: "マンション・単身〜共働き世帯のエアコン・水回りに加え、店舗・オフィスの業務用天井埋め込みや、賃貸退去後の空室清掃のご相談も多いエリアです。路上駐車が難しい場所では、近隣のコインパーキング利用可否を事前に確認します。",
   },
   {
-    title: "早良区・西区",
-    body: "戸建てで2〜3台まとめることが多く、台数とお掃除機能の有無が分かると見積もりが早くなります。",
+    id: "chuo",
+    title: "中央区",
+    body: "天神・薬院・大濠周辺など、集合住宅と店舗が混在するエリアです。壁掛けのほか業務用エアコン、退去後の空室清掃の依頼があります。共用部ルールと駐車場所の確認がスムーズな当日につながります。",
   },
   {
-    title: "集合住宅はどの区も",
-    body: "共用部のルールと、室外機まわりに入れるかを確認します。",
+    id: "minami",
+    title: "南区",
+    body: "住宅街を中心に、戸建て・マンションのファミリー世帯からの依頼が多いエリアです。リビングと寝室の壁掛け2〜3台や、キッチン換気扇と浴室のセット依頼が目立ちます。敷地内に止められるかが分かると調整しやすくなります。",
+  },
+  {
+    id: "nishi",
+    title: "西区",
+    body: "戸建てでエアコン複数台をまとめる相談が多いエリアです。お掃除機能の有無と台数が分かると見積もりが早く、レンジフードや浴室との同日作業にも対応します。糸島市側への移動も含め、希望日を複数いただけると助かります。",
+  },
+  {
+    id: "jonan",
+    title: "城南区",
+    body: "住宅地が多く、壁掛けエアコンの複数台や水回りセットの依頼が中心です。集合住宅では共用部ルールと室外機まわりの作業スペースを確認します。那珂川市拠点から比較的伺いやすいエリアのひとつです。",
+  },
+  {
+    id: "sawara",
+    title: "早良区",
+    body: "戸建てでの2〜3台まとめや、レンジフード＋浴室の同日依頼が多いエリアです。台数・お掃除機能の有無・駐車可否が分かると、料金目安と日程を早くご案内できます。壁掛け以外との組み合わせは2件以上で2,000円引きです。",
   },
 ] as const;
 
@@ -74,7 +94,7 @@ const prices = [
   },
   {
     title: "浴室 13,200円〜",
-    body: "税込。エアコンと同じ訪問で受けられます。",
+    body: "税込。エアコンと同じ訪問で受けられます。詳しくは浴室クリーニングのページへ。",
   },
   {
     title: "トイレ 5,500円〜",
@@ -133,6 +153,8 @@ const faqs = [
 ] as const;
 
 export function FukuokaArea() {
+  const fukuokaWorks = worksInFukuoka();
+
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -147,7 +169,7 @@ export function FukuokaArea() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: title,
-    serviceType: "エアコンクリーニング",
+    serviceType: "エアコン・ハウスクリーニング",
     url: "https://makoto-hk.com/areas/fukuoka",
     provider: {
       "@type": "LocalBusiness",
@@ -156,7 +178,7 @@ export function FukuokaArea() {
       email: site.email,
       url: "https://makoto-hk.com",
     },
-    areaServed: { "@type": "City", name: "福岡市" },
+    areaServed: fukuokaAreaServed(),
   };
 
   return (
@@ -210,6 +232,15 @@ export function FukuokaArea() {
             </div>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
             <p className={styles.updated}>最終更新日：{updatedAt}</p>
+            <nav aria-label="福岡市7区へジャンプ">
+              <ul className={styles.jumpNav}>
+                {wards.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`}>{item.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <figure className={styles.figure}>
               <div className={styles.frame}>
                 <OptimizedImage
@@ -238,12 +269,29 @@ export function FukuokaArea() {
           </section>
 
           <section className={styles.section} aria-labelledby="ward-title">
-            <h2 id="ward-title">区によって確認することが違います</h2>
+            <h2 id="ward-title">福岡市7区のご案内</h2>
+            <p className={styles.intro}>
+              区ごとの傾向です。集合住宅では共用部のルールと室外機まわりに入れるかを、どの区でも確認します。
+            </p>
             <div className={styles.cards}>
               {wards.map((item) => (
-                <section key={item.title} className={styles.card}>
+                <section key={item.id} id={item.id} className={styles.wardBlock}>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
+                  <ul className={styles.wardLinks}>
+                    <li>
+                      <Link href="/services/aircon-cleaning">エアコンクリーニング</Link>
+                    </li>
+                    <li>
+                      <Link href="/services/bathroom-cleaning">浴室クリーニング</Link>
+                    </li>
+                    <li>
+                      <Link href="/services/range-hood">レンジフード分解洗浄</Link>
+                    </li>
+                    <li>
+                      <Link href="/booking">オンライン予約</Link>
+                    </li>
+                  </ul>
                 </section>
               ))}
             </div>
@@ -277,6 +325,8 @@ export function FukuokaArea() {
             <p className={styles.intro}>
               単価と組み合わせの合計は
               <Link href="/#pricing">料金・かんたん自動見積</Link>
+              、浴室単体の内容は
+              <Link href="/services/bathroom-cleaning">福岡市の浴室クリーニング料金・作業範囲</Link>
               、作業後の実写真は
               <Link href="/works">施工事例</Link>
               で確認できます。
@@ -334,6 +384,43 @@ export function FukuokaArea() {
                 );
               })}
             </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="works-title">
+            <h2 id="works-title">福岡市内の施工事例</h2>
+            {fukuokaWorks.length > 0 ? (
+              <>
+                <p className={styles.intro}>
+                  福岡市周辺で行った作業後の実写真です。個人が特定できる住所は載せていません。事例は順次追加します。
+                </p>
+                <div className={styles.workCards}>
+                  {fukuokaWorks.map((item) => (
+                    <Link key={item.slug} href={`/works/${item.slug}`} className={`${styles.card} ${styles.cardLink}`}>
+                      <div className={styles.workThumb}>
+                        <OptimizedImage
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          width={item.image.width}
+                          height={item.image.height}
+                          className={styles.workPhoto}
+                          sizes="(max-width: 720px) 100vw, 40vw"
+                          quality={90}
+                        />
+                      </div>
+                      <h3>{item.shortTitle}</h3>
+                      <p>
+                        {item.areaLabel} · {item.serviceLabel}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+                <p className={styles.intro}>
+                  <Link href="/works">施工事例一覧をすべて見る</Link>
+                </p>
+              </>
+            ) : (
+              <p className={styles.intro}>福岡市内の施工事例は順次追加中です。サービス詳細とオンライン予約もご利用ください。</p>
+            )}
           </section>
 
           <section className={styles.section} aria-labelledby="menu-title">

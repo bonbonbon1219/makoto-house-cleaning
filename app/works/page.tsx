@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
-import { OptimizedImage } from "@/components/OptimizedImage";
+import { WorksAreaFilter } from "@/components/WorksAreaFilter";
 import { site } from "@/lib/site";
 import { workCases, worksUpdatedAt } from "@/lib/works";
 import styles from "./works.module.css";
@@ -129,30 +129,8 @@ export default function WorksPage() {
 
           <section className={styles.section} aria-labelledby="cases-title">
             <h2 id="cases-title">施工事例一覧</h2>
-            <p className={styles.intro}>写真を選ぶと、作業内容と関連メニューの詳細へ進めます。</p>
-            <div className={styles.grid}>
-              {workCases.map((item) => (
-                <Link key={item.slug} href={`/works/${item.slug}`} className={styles.card}>
-                  <div className={styles.frame}>
-                    <OptimizedImage
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      width={item.image.width}
-                      height={item.image.height}
-                      className={styles.photo}
-                      sizes="(max-width: 720px) 100vw, 50vw"
-                      quality={90}
-                    />
-                  </div>
-                  <div className={styles.cardBody}>
-                    <p className={styles.service}>{item.serviceLabel}</p>
-                    <h3>{item.shortTitle}</h3>
-                    <p className={styles.cardLead}>{item.catchLine}</p>
-                    <span className={styles.more}>事例を見る</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <p className={styles.intro}>エリアで絞り込み、写真を選ぶと作業内容と関連メニューの詳細へ進めます。</p>
+            <WorksAreaFilter cases={workCases} />
           </section>
 
           <section className={styles.section} aria-labelledby="related-title">
@@ -165,10 +143,19 @@ export default function WorksPage() {
                 <Link href="/services/range-hood">レンジフード・換気扇分解洗浄</Link>
               </li>
               <li>
+                <Link href="/services/bathroom-cleaning">福岡市の浴室クリーニング料金・作業範囲を見る</Link>
+              </li>
+              <li>
                 <Link href="/services/house-cleaning">ハウスクリーニング一式</Link>
               </li>
               <li>
+                <Link href="/areas/fukuoka">福岡市7区の対応エリア案内</Link>
+              </li>
+              <li>
                 <Link href="/business">退去後清掃・空室クリーニング</Link>
+              </li>
+              <li>
+                <Link href="/column">お役立ちコラム</Link>
               </li>
               <li>
                 <Link href="/#results">トップの施工前後写真</Link>

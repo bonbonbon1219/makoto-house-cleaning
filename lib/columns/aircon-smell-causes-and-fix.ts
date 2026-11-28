@@ -144,7 +144,7 @@ export const airconSmellCausesAndFix: ColumnArticle = {
     { href: "/booking", label: "希望日の空きをオンライン予約で確認する" },
   ],
   areaLinks: [
-    { href: "/areas/fukuoka", label: "福岡市のエアコン・ハウスクリーニング" },
+    { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
     { href: "/areas/kasuga", label: "春日市の対応" },
     { href: "/areas/nakagawa", label: "那珂川市の対応" },
   ],

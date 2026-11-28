@@ -125,14 +125,15 @@ export const rangeHoodSiroccoFanCleaning: ColumnArticle = {
   ],
   clusterLinks: [
     { href: "/services/range-hood", label: "福岡市周辺のレンジフード分解洗浄の料金・詳細を見る" },
+    { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
     { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
     { href: "/works/range-hood", label: "レンジフード洗浄の施工事例を見る" },
     { href: "/booking", label: "オンライン予約へ進む" },
   ],
   areaLinks: [
-    { href: "/areas/fukuoka", label: "福岡市のレンジフード・ハウスクリーニング" },
+    { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
     { href: "/areas/chikushino", label: "筑紫野市の対応" },
     { href: "/areas/itoshima", label: "糸島市の対応" },
   ],
-  relatedServiceSlugs: ["range-hood", "house-cleaning"],
+  relatedServiceSlugs: ["range-hood", "house-cleaning", "bathroom-cleaning"],
 };

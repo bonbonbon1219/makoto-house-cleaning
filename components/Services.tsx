@@ -10,7 +10,7 @@ const itemHref: Record<string, string> = {
   "キッチン全体（レンジフード・換気扇分解洗浄を含む）": "/services/range-hood",
   "レンジフード・換気扇分解洗浄（単品）": "/services/range-hood",
   "コンロまわり油汚れ除去": "/services/range-hood",
-  "浴室クリーニング": "/services/house-cleaning",
+  "浴室クリーニング": "/services/bathroom-cleaning",
   "トイレクリーニング": "/services/house-cleaning",
   "洗面台まわり": "/services/house-cleaning",
   "洗濯パンまわり": "/services/house-cleaning",
@@ -32,7 +32,11 @@ export function Services() {
             エアコンから水回り、バルコニーまで。福岡市周辺で、単品でも一式でもご依頼いただけます。
             詳しくは
             <Link href="/services/house-cleaning">ハウスクリーニング詳細</Link>
-            へ。退去後の空室清掃は
+            、浴室単体は
+            <Link href="/services/bathroom-cleaning">浴室クリーニング</Link>
+            へ。施工事例は
+            <Link href="/works">作業実績</Link>
+            、退去後の空室清掃は
             <Link href="/business">管理会社・オーナー様向けのご案内</Link>
             をご覧ください。
           </p>

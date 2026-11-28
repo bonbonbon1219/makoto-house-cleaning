@@ -6,6 +6,8 @@ export type SeoSection = {
   bullets?: string[];
 };
 
+export type SeoFaq = { q: string; a: string };
+
 export type SeoPage = {
   slug: string;
   title: string;
@@ -14,6 +16,11 @@ export type SeoPage = {
   lead: string;
   sections: SeoSection[];
   related: { href: string; label: string }[];
+  /** ヒーロー下の料金・特典バッジ */
+  pricePoints?: string[];
+  /** 指定時はデフォルトの電話ボタンの代わりに使う第2CTA */
+  secondaryCta?: { href: string; label: string };
+  faqs?: SeoFaq[];
 };
 
 const contactCta =
@@ -84,6 +91,7 @@ export const areaPages: SeoPage[] = [
       { href: "/works", label: "施工事例・作業実績" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
       { href: "/services/range-hood", label: "レンジフード分解洗浄詳細" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/areas/itoshima", label: "糸島市の対応" },
     ],
   },
@@ -389,6 +397,7 @@ export const servicePages: SeoPage[] = [
       { href: "/works/aircon-cleaning", label: "エアコンの施工事例" },
       { href: "/areas/fukuoka", label: "福岡市のエアコン洗浄" },
       { href: "/services/range-hood", label: "レンジフード分解洗浄" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
   },
@@ -427,7 +436,86 @@ export const servicePages: SeoPage[] = [
     related: [
       { href: "/works/range-hood", label: "レンジフードの施工事例" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
+      { href: "/#contact", label: "お問い合わせ" },
+    ],
+  },
+  {
+    slug: "bathroom-cleaning",
+    title: "浴室クリーニング（お風呂掃除）｜福岡市",
+    description:
+      "福岡市7区・春日市・那珂川市など周辺対応の浴室クリーニング（お風呂掃除）。カビ・水垢・鏡のウロコ・排水口までプロが丁寧に洗浄。13,200円〜（税込）。他メニューと2件以上で2,000円引き。オンライン予約・自動見積対応。",
+    h1: "浴室クリーニング（お風呂掃除）",
+    lead:
+      "福岡市7区・春日市・那珂川市など周辺エリア対応。皮脂・水垢・石鹸カス・黒カビまで、プロの洗剤と技術で丁寧にリセットします。",
+    pricePoints: ["13,200円〜（税込）", "他メニューと2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
+    sections: [
+      {
+        heading: "こんなお悩みにおすすめ",
+        bullets: [
+          "鏡の白いウロコ：日常掃除では落ちにくい水あかが目立つ",
+          "床やゴムパッキンの黒カビ：目地やパッキンまわりの黒ずみが気になる",
+          "排水口のぬめり・臭い：髪の毛や石鹸カスが溜まりやすい",
+          "エプロンまわりの汚れ：浴槽まわりのくすみやぬめりが残る",
+          "天井・壁のカビや水滴跡：換気が足りず汚れが定着しやすい",
+        ],
+      },
+      {
+        heading: "基本作業範囲と汚れ別アプローチ",
+        bullets: [
+          "浴槽・エプロン表面：皮脂や石鹸カスを中心に洗浄",
+          "天井・壁・床：カビや水滴跡を素材に合わせて丁寧に",
+          "鏡のウロコ・水栓金具：酸性系で水垢を落とし光沢を整える",
+          "排水口・換気扇カバー：ぬめりやホコリを除去",
+          "ドア・サッシ：手垢や水滴跡を拭き上げ",
+          "プロのこだわり：アルカリ性（皮脂・石鹸カス）・酸性（水垢・ウロコ）・塩素系（黒カビ）を、素材を傷めないよう使い分けて洗浄します",
+          "オプション・事前確認：エプロン内部の高圧洗浄や浴室乾燥機内部など、機種・状態により作業可否が分かれる項目は事前にお見積りします",
+        ],
+      },
+      {
+        heading: "料金・作業時間の目安",
+        bullets: [
+          "基本料金：13,200円〜（税込）",
+          "セット割：レンジフード・キッチン全体・トイレなどと2件以上で2,000円引き（壁掛けエアコンのみの台割とは別）",
+          "作業時間目安：約90〜120分（汚れ具合により前後）",
+        ],
+        paragraphs: [
+          "件数の合計目安は料金・かんたん自動見積で確認できます。汚れや機種で内容が変わる場合は、作業前にご説明します。",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "鏡のウロコやゴムパッキンの黒カビは完全に落ちますか？",
+        a: "多くの水垢・カビ汚れは改善できます。一方で、長年の色素沈着やゴムの経年劣化による変色は、洗浄だけでは元の色に戻らない場合があります。現場の状態を見ながら、無理のない範囲で仕上げます。",
+      },
+      {
+        q: "エプロン内部の掃除もお願いできますか？",
+        a: "機種や点検口の有無、内部の状態によります。対応できる場合は事前にお見積りします。標準メニューに含まれない作業としてご案内します。",
+      },
+      {
+        q: "追い焚き配管の洗浄は含まれますか？",
+        a: "含まれません。当店の浴室クリーニングは、浴槽・壁・床・鏡・水栓・排水口まわりなどの清掃が中心です。配管洗浄をご希望の場合は別途ご相談ください。",
+      },
+      {
+        q: "作業前にシャンプーボトルなどは片付けておく必要がありますか？",
+        a: "浴槽まわりや床に物が多い場合は、作業スペースを空けておいていただけると助かります。貴重品や割れ物はあらかじめ移動をお願いします。",
+      },
+      {
+        q: "換気扇やトイレとセットで頼むと安くなりますか？",
+        a: "はい。浴室とレンジフード・キッチン全体・トイレなど、壁掛け以外のメニューを2件以上組み合わせると2,000円引きです。合計目安はかんたん自動見積で確認できます。",
+      },
+    ],
+    related: [
+      { href: "/works/bathroom", label: "浴室クリーニングの施工事例を見る" },
+      { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄の料金を見る" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
+      { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
+      { href: "/booking", label: "浴室クリーニングをオンライン予約" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
   },
@@ -435,7 +523,7 @@ export const servicePages: SeoPage[] = [
     slug: "house-cleaning",
     title: "ハウスクリーニング一式（福岡市周辺）",
     description:
-      "福岡市周辺のハウスクリーニング。エアコン・キッチン・浴室・トイレなど単品から一式まで対応。真ハウスクリーニング。",
+      "福岡市周辺のハウスクリーニング。エアコン・キッチン・浴室・トイレなど単品から一式まで対応。",
     h1: "ハウスクリーニング一式",
     lead: "エアコンから水回り、バルコニーまで。単品でも、まとめての一式でもご依頼いただけます。",
     sections: [
@@ -465,6 +553,7 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/works", label: "施工事例・作業実績" },
       { href: "/business", label: "退去後清掃・空室クリーニング（管理会社・オーナー様）" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
@@ -476,6 +565,7 @@ export const servicePages: SeoPage[] = [
 export const serviceCluster = [
   { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
   { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄" },
+  { href: "/services/bathroom-cleaning", label: "浴室クリーニング" },
   { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
   { href: "/business", label: "退去後清掃・空室クリーニング" },
 ] as const;
@@ -491,8 +581,29 @@ export function areaServiceLinks(city: string) {
   return [
     { href: "/services/aircon-cleaning", label: `${city}のエアコンクリーニング` },
     { href: "/services/range-hood", label: `${city}のレンジフード・換気扇分解洗浄` },
+    { href: "/services/bathroom-cleaning", label: `${city}の浴室クリーニング` },
     { href: "/services/house-cleaning", label: `${city}のハウスクリーニング` },
     { href: "/business", label: `${city}の退去後清掃・空室クリーニング` },
+  ];
+}
+
+/** LocalBusiness / Service 用。福岡市本体＋7区を明示 */
+export function fukuokaAreaServed() {
+  return [
+    { "@type": "City", name: "福岡市" },
+    ...site.fukuokaWards.map((ward) => ({
+      "@type": "AdministrativeArea",
+      name: `福岡市${ward}`,
+    })),
+  ];
+}
+
+export function siteAreaServed() {
+  return [
+    ...fukuokaAreaServed(),
+    ...site.areas
+      .filter((name) => name !== "福岡市")
+      .map((name) => ({ "@type": "City", name })),
   ];
 }
 

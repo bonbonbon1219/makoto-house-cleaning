@@ -1,3 +1,4 @@
+import { siteAreaServed } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 
 export function LocalBusinessJsonLd() {
@@ -7,15 +8,12 @@ export function LocalBusinessJsonLd() {
     name: site.brandFull,
     alternateName: [site.brandEn, site.brandJa],
     description:
-      `${site.areas.join("・")}対応のエアコン洗浄・レンジフード分解洗浄・ハウスクリーニング`,
+      `${site.areas.join("・")}対応のエアコン洗浄・レンジフード分解洗浄・浴室クリーニング・ハウスクリーニング`,
     telephone: site.phone,
     ...(site.email ? { email: site.email } : {}),
     url: "https://makoto-hk.com/",
     image: "https://makoto-hk.com/brand/makoto-logo.png",
-    areaServed: site.areas.map((name) => ({
-      "@type": "City",
-      name,
-    })),
+    areaServed: siteAreaServed(),
     address: {
       "@type": "PostalAddress",
       postalCode: site.legal.postalCode,
@@ -42,10 +40,18 @@ export function LocalBusinessJsonLd() {
     knowsAbout: [
       "エアコンクリーニング",
       "レンジフード分解洗浄",
+      "浴室クリーニング",
       "ハウスクリーニング",
       "空室クリーニング",
       "施工事例",
       "福岡市",
+      "福岡市東区",
+      "福岡市博多区",
+      "福岡市中央区",
+      "福岡市南区",
+      "福岡市西区",
+      "福岡市城南区",
+      "福岡市早良区",
     ],
     subjectOf: {
       "@type": "CollectionPage",
@@ -70,6 +76,14 @@ export function LocalBusinessJsonLd() {
             "@type": "Service",
             name: "レンジフード・換気扇分解洗浄",
             url: "https://makoto-hk.com/services/range-hood",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "浴室クリーニング",
+            url: "https://makoto-hk.com/services/bathroom-cleaning",
           },
         },
         {

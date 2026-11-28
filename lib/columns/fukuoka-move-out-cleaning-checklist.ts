@@ -147,15 +147,16 @@ export const fukuokaMoveOutCleaningChecklist: ColumnArticle = {
   ],
   clusterLinks: [
     { href: "/business", label: "福岡市周辺の退去後清掃・空室クリーニング（管理会社・オーナー様）" },
+    { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
     { href: "/services/house-cleaning", label: "ハウスクリーニング一式の内容を見る" },
     { href: "/works/vacant-cleaning", label: "空室クリーニングの施工事例を見る" },
     { href: "/booking", label: "個人宅の空き確認はオンライン予約へ" },
   ],
   areaLinks: [
-    { href: "/areas/fukuoka", label: "福岡市のハウスクリーニング" },
+    { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
     { href: "/areas/kasuga", label: "春日市の対応" },
     { href: "/areas/nakagawa", label: "那珂川市の対応" },
   ],
-  relatedServiceSlugs: ["house-cleaning"],
+  relatedServiceSlugs: ["house-cleaning", "bathroom-cleaning"],
   relatedBusiness: true,
 };

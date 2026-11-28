@@ -4,6 +4,9 @@ export type WorkSection = {
   bullets?: string[];
 };
 
+/** 絞り込み用。福岡市7区は個別ページを量産せず、福岡市に集約する */
+export type WorkAreaKey = "fukuoka" | "kasuga" | "nakagawa" | "onojo" | "dazaifu" | "chikushino" | "itoshima";
+
 export type WorkCase = {
   slug: string;
   title: string;
@@ -14,6 +17,9 @@ export type WorkCase = {
   lead: string;
   serviceLabel: string;
   serviceHref: string;
+  /** 表示用（例: 福岡市周辺・春日市）。個人が特定できる番地は載せない */
+  areaLabel: string;
+  areaKey: WorkAreaKey;
   image: {
     src: string;
     width: number;
@@ -26,6 +32,17 @@ export type WorkCase = {
   faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
 };
+
+export const workAreaFilters: { key: WorkAreaKey | "all"; label: string }[] = [
+  { key: "all", label: "すべて" },
+  { key: "fukuoka", label: "福岡市" },
+  { key: "kasuga", label: "春日市" },
+  { key: "nakagawa", label: "那珂川市" },
+  { key: "onojo", label: "大野城市" },
+  { key: "dazaifu", label: "太宰府市" },
+  { key: "chikushino", label: "筑紫野市" },
+  { key: "itoshima", label: "糸島市" },
+];
 
 /** 現場の実写真による施工事例。架空の属性・件数は載せない。写真は編集済み原寸をそのまま使う。 */
 export const workCases: WorkCase[] = [
@@ -40,6 +57,8 @@ export const workCases: WorkCase[] = [
     lead: "壁掛けエアコンの分解洗浄後、前面パネルを開けた状態で撮影した現場写真です。クロスフローファンと熱交換器まわりに、ホコリやカビの付着が残っていないことを確認できます。写真は作業後の実物で、掲載用にトリミングした原寸をそのまま使っています。",
     serviceLabel: "エアコンクリーニング",
     serviceHref: "/services/aircon-cleaning",
+    areaLabel: "福岡市周辺",
+    areaKey: "fukuoka",
     image: {
       src: "/works/aircon-inside-after.jpg",
       width: 1024,
@@ -107,9 +126,11 @@ export const workCases: WorkCase[] = [
     ],
     related: [
       { href: "/services/aircon-cleaning", label: "福岡市周辺のエアコン分解洗浄の料金・詳細を見る" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/column/aircon-smell-causes-and-fix", label: "エアコンの臭い原因と対策のコラムを読む" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
       { href: "/areas/fukuoka", label: "福岡市のエアコン洗浄" },
+      { href: "/booking", label: "オンライン予約" },
       { href: "/works", label: "施工事例一覧" },
     ],
   },
@@ -124,6 +145,8 @@ export const workCases: WorkCase[] = [
     lead: "スリム型レンジフードとガラストップコンロまわりを洗浄したあとの現場写真です。フード本体の金属面やコンロ天板に、油の膜や飛び跳ねが残っていない状態を確認できます。掲載用に整えた原寸写真を、そのまま掲載しています。",
     serviceLabel: "レンジフード・換気扇分解洗浄",
     serviceHref: "/services/range-hood",
+    areaLabel: "福岡市周辺",
+    areaKey: "fukuoka",
     image: {
       src: "/works/kitchen-hood-after.png",
       width: 922,
@@ -189,9 +212,12 @@ export const workCases: WorkCase[] = [
     ],
     related: [
       { href: "/services/range-hood", label: "福岡市周辺のレンジフード分解洗浄の料金・詳細を見る" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/column/range-hood-sirocco-fan-cleaning", label: "シロッコファンと分解洗浄のコラムを読む" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
+      { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
+      { href: "/booking", label: "オンライン予約" },
       { href: "/works", label: "施工事例一覧" },
     ],
   },
@@ -205,7 +231,9 @@ export const workCases: WorkCase[] = [
     catchLine: "浴槽・床・水栓まわりまで、洗い上がりのユニットバスを撮影しています。",
     lead: "ユニットバス全体を清掃したあとの現場写真です。浴槽・床・壁パネル・鏡・シャワー水栓まわりの水垢や汚れを落とした状態を、そのまま残しています。カット済みの原寸写真を、追加のトリミングなしで掲載しています。",
     serviceLabel: "浴室クリーニング",
-    serviceHref: "/services/house-cleaning",
+    serviceHref: "/services/bathroom-cleaning",
+    areaLabel: "福岡市周辺",
+    areaKey: "fukuoka",
     image: {
       src: "/works/bathroom-after.jpg",
       width: 1024,
@@ -265,8 +293,11 @@ export const workCases: WorkCase[] = [
       },
     ],
     related: [
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式の内容を見る" },
+      { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
+      { href: "/booking", label: "オンライン予約" },
       { href: "/business", label: "退去後・空室クリーニング" },
       { href: "/works", label: "施工事例一覧" },
     ],
@@ -282,6 +313,8 @@ export const workCases: WorkCase[] = [
     lead: "退去後の空室で、キッチンまわりから居室・掃き出し窓側まで清掃したあとの現場写真です。家具のない状態で、床・建具・キッチン設備の仕上がりを確認できます。編集済みの原寸写真を、そのまま掲載しています。",
     serviceLabel: "退去後清掃・空室クリーニング",
     serviceHref: "/business",
+    areaLabel: "福岡市周辺",
+    areaKey: "fukuoka",
     image: {
       src: "/works/vacant-living-after.jpg",
       width: 1024,
@@ -345,7 +378,9 @@ export const workCases: WorkCase[] = [
       { href: "/business", label: "福岡市周辺の退去後清掃・空室クリーニング（管理会社・オーナー様）" },
       { href: "/column/fukuoka-move-out-cleaning-checklist", label: "退去後清掃チェックリストのコラムを読む" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
+      { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
       { href: "/works", label: "施工事例一覧" },
     ],
   },
@@ -353,6 +388,20 @@ export const workCases: WorkCase[] = [
 
 export function getWorkCase(slug: string) {
   return workCases.find((item) => item.slug === slug);
+}
+
+export function worksForService(serviceSlug: string) {
+  const href = `/services/${serviceSlug}`;
+  return workCases.filter((item) => item.serviceHref === href || item.slug === serviceSlug);
+}
+
+export function worksInFukuoka() {
+  return workCases.filter((item) => item.areaKey === "fukuoka");
+}
+
+export function filterWorkCases(areaKey: WorkAreaKey | "all") {
+  if (areaKey === "all") return workCases;
+  return workCases.filter((item) => item.areaKey === areaKey);
 }
 
 export const worksUpdatedAt = "2026年11月28日";

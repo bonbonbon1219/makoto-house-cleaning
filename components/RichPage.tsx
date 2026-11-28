@@ -1,19 +1,24 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { RelatedColumns } from "@/components/RelatedColumns";
 import {
   areaServiceLinks,
   areaSlugByName,
+  fukuokaAreaServed,
   serviceAreaLinks,
   serviceCluster,
+  siteAreaServed,
   type SeoPage,
   type SeoSection,
 } from "@/lib/seoContent";
 import { columnsForService } from "@/lib/columns";
+import { faqQuestion } from "@/lib/faq";
 import { site } from "@/lib/site";
+import { worksForService } from "@/lib/works";
 import styles from "./RichPage.module.css";
 
-export const richPageUpdatedAt = "2026年10月26日";
+export const richPageUpdatedAt = "2026年11月28日";
 
 type Crumb = { href?: string; label: string };
 
@@ -24,6 +29,8 @@ type LayoutProps = {
   lead: string;
   crumbs: Crumb[];
   jsonLd?: Record<string, unknown>[];
+  points?: string[];
+  secondaryCta?: { href: string; label: string };
   children: React.ReactNode;
 };
 
@@ -56,7 +63,17 @@ function isContactOnly(section: SeoSection) {
   return section.heading === "お問い合わせ" && !section.bullets?.length && (section.paragraphs?.length ?? 0) <= 1;
 }
 
-export function RichLayout({ kicker, title, catchLine, lead, crumbs, jsonLd = [], children }: LayoutProps) {
+export function RichLayout({
+  kicker,
+  title,
+  catchLine,
+  lead,
+  crumbs,
+  jsonLd = [],
+  points,
+  secondaryCta,
+  children,
+}: LayoutProps) {
   return (
     <>
       <BreadcrumbJsonLd
@@ -83,13 +100,26 @@ export function RichLayout({ kicker, title, catchLine, lead, crumbs, jsonLd = []
             <h1>{title}</h1>
             {catchLine ? <p className={styles.catch}>{catchLine}</p> : null}
             <p className={styles.lead}>{lead}</p>
+            {points?.length ? (
+              <ul className={styles.points}>
+                {points.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
             <div className={styles.actions}>
               <Link href="/booking" className="btn btn-primary">
                 オンライン予約
               </Link>
-              <a href={`tel:${site.phoneTel}`} className="btn btn-outline">
-                電話 {site.phone}
-              </a>
+              {secondaryCta ? (
+                <Link href={secondaryCta.href} className="btn btn-outline">
+                  {secondaryCta.label}
+                </Link>
+              ) : (
+                <a href={`tel:${site.phoneTel}`} className="btn btn-outline">
+                  電話 {site.phone}
+                </a>
+              )}
             </div>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
             <p className={styles.updated}>最終更新日：{richPageUpdatedAt}</p>
@@ -115,7 +145,9 @@ export function RichLayout({ kicker, title, catchLine, lead, crumbs, jsonLd = []
               {" · "}
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
-            <p className={styles.phoneNote}>{site.hours}</p>
+            <p className={styles.phoneNote}>
+              {site.phoneNote} · {site.hours}
+            </p>
           </section>
         </div>
       </article>
@@ -166,6 +198,9 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
   const city = Object.entries(areaSlugByName).find(([, slug]) => slug === page.slug)?.[0];
   const { catchLine, rest } = splitLead(page.lead);
   const path = `${parent.href}/${page.slug}`;
+  const relatedWorks = parent.href === "/services" ? worksForService(page.slug) : [];
+  const faqs = page.faqs ?? [];
+
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -179,8 +214,21 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       email: site.email,
       url: "https://makoto-hk.com",
     },
-    areaServed: city ? { "@type": "City", name: city } : site.areas.map((name) => ({ "@type": "City", name })),
+    areaServed: city === "福岡市" ? fukuokaAreaServed() : city ? { "@type": "City", name: city } : siteAreaServed(),
   };
+
+  const faqLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: faqQuestion(item.q),
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
 
   return (
     <RichLayout
@@ -188,16 +236,60 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       title={page.h1}
       catchLine={catchLine}
       lead={rest}
+      points={page.pricePoints}
+      secondaryCta={page.secondaryCta}
       crumbs={[
         { href: "/", label: "ホーム" },
         { href: parent.href, label: parent.label },
         { label: page.h1 },
       ]}
-      jsonLd={[serviceLd]}
+      jsonLd={[serviceLd, ...(faqLd ? [faqLd] : [])]}
     >
       {page.sections.map((section) => (
         <ContentSection key={section.heading} section={section} />
       ))}
+
+      {faqs.length > 0 ? (
+        <section className={styles.section} aria-labelledby="faq-title">
+          <h2 id="faq-title">よくある質問</h2>
+          <div className={styles.faqList}>
+            {faqs.map((item) => {
+              const q = faqQuestion(item.q);
+              return (
+                <details key={q} className={styles.faqItem}>
+                  <summary>{q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {relatedWorks.length > 0 ? (
+        <section className={styles.section} aria-labelledby="works-title">
+          <h2 id="works-title">関連する施工事例</h2>
+          <div className={styles.workCards}>
+            {relatedWorks.map((item) => (
+              <Link key={item.slug} href={`/works/${item.slug}`} className={`${styles.card} ${styles.cardLink}`}>
+                <div className={styles.workThumb}>
+                  <OptimizedImage
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={item.image.width}
+                    height={item.image.height}
+                    className={styles.workPhoto}
+                    sizes="(max-width: 720px) 100vw, 40vw"
+                    quality={90}
+                  />
+                </div>
+                <h3>{item.shortTitle}</h3>
+                <p>{item.catchLine}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {city ? (
         <section className={styles.section} aria-labelledby="menu-title">
@@ -219,7 +311,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
             <h2 id="area-title">対応エリア</h2>
             <p className={styles.intro}>{site.areas.join("・")}を中心に伺います。近隣もご相談ください。</p>
             <ul className={styles.menus}>
-              {serviceAreaLinks(page.h1).map((item) => (
+              {serviceAreaLinks(page.h1.replace(/（.*）$/, "")).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>
@@ -229,13 +321,14 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
           <section className={styles.section} aria-labelledby="related-title">
             <h2 id="related-title">関連するサービス</h2>
             <ul className={styles.menus}>
-              {serviceCluster
-                .filter((item) => item.href !== `/services/${page.slug}`)
-                .map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
+              {(page.related.length
+                ? page.related.filter((item) => item.href.startsWith("/services") || item.href === "/business")
+                : serviceCluster.filter((item) => item.href !== `/services/${page.slug}`)
+              ).map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
               <li>
                 <Link href="/services">サービス一覧</Link>
               </li>
