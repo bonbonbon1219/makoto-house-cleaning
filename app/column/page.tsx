@@ -7,8 +7,10 @@ import { columnArticles } from "@/lib/columns";
 import { site } from "@/lib/site";
 import styles from "./column.module.css";
 
-const h1 = "お悩み解決コラム・お掃除お役立ち情報｜福岡の真ハウスクリーニング";
-const metaTitle = "お悩み解決コラム・お掃除お役立ち情報";
+const h1 = "お悩み解決コラム";
+const catchLine = "福岡市周辺のエアコン・換気扇・水回りのお掃除お役立ち情報";
+/** layout の title.template（`%s｜真ハウスクリーニング`）と結合される */
+const metaTitle = "お悩み解決コラム";
 const description =
   "福岡市周辺のエアコン臭い・お掃除機能付き・レンジフード油汚れ・退去後清掃まで。真ハウスクリーニングが現場の分解洗浄の視点でまとめたお役立ちコラムです。";
 
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/column" },
   openGraph: {
-    title: h1,
+    title: `${metaTitle}｜${site.brandJa}`,
     description,
     type: "website",
   },
@@ -81,6 +83,7 @@ export default function ColumnIndexPage() {
           <header className={styles.hero}>
             <p className={styles.kicker}>Column</p>
             <h1>{h1}</h1>
+            <p className={styles.catch}>{catchLine}</p>
             <p className={styles.lead}>
               {site.areas.join("・")}
               でエアコン・レンジフード・水回り・空室清掃を行う当店が、よくあるお悩みを現場目線で解説します。予約や見積は各記事末尾、または
