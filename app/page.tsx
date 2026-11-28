@@ -5,6 +5,7 @@ import { Services } from "@/components/Services";
 import { Estimate } from "@/components/Estimate";
 import { Area } from "@/components/Area";
 import { Owner } from "@/components/Owner";
+import { HomeColumns } from "@/components/HomeColumns";
 import { Flow } from "@/components/Flow";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <Estimate />
       <Area />
       <Owner />
+      <HomeColumns />
       <Flow />
       <Faq />
       <Contact />

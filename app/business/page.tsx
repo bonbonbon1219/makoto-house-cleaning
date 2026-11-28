@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { BusinessInquiry } from "@/components/BusinessInquiry";
+import { RelatedColumns } from "@/components/RelatedColumns";
 import { businessFaqs } from "@/lib/businessPage";
+import { columnsForBusiness } from "@/lib/columns";
 import { areaSlugByName } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 import styles from "./business.module.css";
@@ -226,6 +228,11 @@ export default function BusinessPage() {
               ))}
             </div>
           </section>
+
+          <RelatedColumns
+            title="関連するお役立ち記事"
+            articles={columnsForBusiness()}
+          />
 
           <section className={styles.section} id="inquiry" aria-labelledby="inquiry-title">
             <h2 id="inquiry-title">管理会社・オーナー様のご相談</h2>

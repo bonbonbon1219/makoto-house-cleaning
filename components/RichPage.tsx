@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { RelatedColumns } from "@/components/RelatedColumns";
 import {
   areaServiceLinks,
   areaSlugByName,
@@ -8,6 +9,7 @@ import {
   type SeoPage,
   type SeoSection,
 } from "@/lib/seoContent";
+import { columnsForService } from "@/lib/columns";
 import { site } from "@/lib/site";
 import styles from "./RichPage.module.css";
 
@@ -239,6 +241,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
               </li>
             </ul>
           </section>
+          <RelatedColumns articles={columnsForService(page.slug)} />
         </>
       )}
     </RichLayout>

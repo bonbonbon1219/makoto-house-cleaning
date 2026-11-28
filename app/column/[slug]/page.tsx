@@ -1,0 +1,261 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { ColumnBlocks } from "@/components/ColumnBlocks";
+import {
+  categoryLabel,
+  formatJaDate,
+  readingMinutes,
+  tocFromBlocks,
+} from "@/lib/column";
+import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
+import { site } from "@/lib/site";
+import styles from "../column.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return columnArticles.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getColumnArticle(slug);
+  if (!article) return {};
+
+  return {
+    title: article.metaTitle,
+    description: article.description,
+    alternates: { canonical: `/column/${article.slug}` },
+    openGraph: {
+      title: article.metaTitle,
+      description: article.description,
+      type: "article",
+      publishedTime: `${article.publishedAt}T09:00:00+09:00`,
+      modifiedTime: `${article.updatedAt}T09:00:00+09:00`,
+      images: [{ url: "/brand/makoto-logo.png", width: 512, height: 512, alt: site.brandFull }],
+    },
+    twitter: {
+      card: "summary",
+      title: article.metaTitle,
+      description: article.description,
+      images: ["/brand/makoto-logo.png"],
+    },
+  };
+}
+
+export default async function ColumnArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const article = getColumnArticle(slug);
+  if (!article) notFound();
+
+  const minutes = readingMinutes(article);
+  const toc = tocFromBlocks(article.blocks);
+  const related = relatedColumns(article, 3);
+
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: `${article.publishedAt}T09:00:00+09:00`,
+    dateModified: `${article.updatedAt}T09:00:00+09:00`,
+    mainEntityOfPage: `https://makoto-hk.com/column/${article.slug}`,
+    image: ["https://makoto-hk.com/brand/makoto-logo.png"],
+    author: [
+      {
+        "@type": "Organization",
+        name: site.brandFull,
+        url: "https://makoto-hk.com/",
+      },
+      {
+        "@type": "Person",
+        name: site.legal.representative.replace(/\s+/g, ""),
+        jobTitle: "代表",
+        worksFor: {
+          "@type": "Organization",
+          name: site.brandFull,
+        },
+      },
+    ],
+    publisher: {
+      "@type": "Organization",
+      name: site.brandFull,
+      logo: {
+        "@type": "ImageObject",
+        url: "https://makoto-hk.com/brand/makoto-logo.png",
+      },
+    },
+    about: {
+      "@type": "HomeAndConstructionBusiness",
+      name: site.brandFull,
+      url: "https://makoto-hk.com/",
+      areaServed: site.areas.map((name) => ({ "@type": "City", name })),
+    },
+  };
+
+  const faqLd =
+    article.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: article.faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "ホーム", path: "/" },
+          { name: "お役立ちコラム", path: "/column" },
+          { name: article.title },
+        ]}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      {faqLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      ) : null}
+
+      <article className={styles.page}>
+        <div className="container">
+          <nav className={styles.crumbs} aria-label="パンくずリスト">
+            <ol>
+              <li>
+                <Link href="/">ホーム</Link>
+              </li>
+              <li>
+                <Link href="/column">お役立ちコラム</Link>
+              </li>
+              <li>
+                <span>{article.title}</span>
+              </li>
+            </ol>
+          </nav>
+
+          <header className={styles.hero}>
+            <p className={styles.kicker}>Column</p>
+            <span className={styles.badge}>{categoryLabel(article.category)}</span>
+            <h1>{article.title}</h1>
+            <p className={styles.meta}>
+              <span>
+                公開：
+                <time dateTime={article.publishedAt}>{formatJaDate(article.publishedAt)}</time>
+              </span>
+              <span>
+                更新：
+                <time dateTime={article.updatedAt}>{formatJaDate(article.updatedAt)}</time>
+              </span>
+              <span>読了目安：約{minutes}分</span>
+            </p>
+            <p className={styles.lead}>{article.lead}</p>
+          </header>
+
+          <div className={styles.layout}>
+            <aside>
+              <details className={styles.toc} open>
+                <summary>目次</summary>
+                <nav aria-label="記事の目次">
+                  <ul className={styles.tocNav}>
+                    {toc.map((item) => (
+                      <li key={item.id} className={item.level === 3 ? styles.tocH3 : undefined}>
+                        <a href={`#${item.id}`}>{item.text}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </details>
+            </aside>
+
+            <div>
+              <ColumnBlocks blocks={article.blocks} />
+
+              <section className={styles.section} aria-labelledby="faq-title">
+                <h2 id="faq-title">よくある疑問</h2>
+                <div className={styles.faqList}>
+                  {article.faqs.map((item) => (
+                    <details key={item.q} className={styles.faqItem}>
+                      <summary>{item.q}</summary>
+                      <p>{item.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+
+              <section className={styles.author} aria-labelledby="author-title">
+                <h2 id="author-title">この記事を書いた人・監修</h2>
+                <p>
+                  {site.brandFull}（{site.areas[0]}周辺対応・スタッフ
+                  {site.team.staffCount}
+                  名体制／代表 {site.legal.representative.replace(/\u3000/g, " ")}
+                  ）。エアコン・レンジフードの分解洗浄を中心に、現場で洗浄・清掃を行っています。会社の方針は
+                  <Link href="/about">会社概要</Link>
+                  をご覧ください。
+                </p>
+              </section>
+
+              <section className={styles.section} aria-labelledby="cluster-title">
+                <h2 id="cluster-title">関連サービス・エリア</h2>
+                <ul className={styles.links}>
+                  {article.clusterLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                  {article.areaLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              {related.length > 0 ? (
+                <section className={styles.section} aria-labelledby="related-title">
+                  <h2 id="related-title">同じカテゴリの関連コラム</h2>
+                  <ul className={styles.links}>
+                    {related.map((item) => (
+                      <li key={item.slug}>
+                        <Link href={`/column/${item.slug}`}>{item.title}</Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/column">お役立ちコラム一覧</Link>
+                    </li>
+                  </ul>
+                </section>
+              ) : null}
+
+              <section className={styles.finalCta} aria-labelledby="cta-title">
+                <h2 id="cta-title">予約・見積・お問い合わせ</h2>
+                <p className={styles.intro}>
+                  希望日の確認はオンライン予約、合計の目安はかんたん自動見積、内容の相談はお問い合わせからどうぞ。
+                </p>
+                <div className={styles.actions}>
+                  <Link href="/booking" className="btn btn-primary">
+                    オンライン予約
+                  </Link>
+                  <Link href="/#estimate" className="btn btn-outline">
+                    かんたん自動見積
+                  </Link>
+                  <Link href="/#contact" className="btn btn-outline">
+                    お問い合わせ
+                  </Link>
+                </div>
+                <p className={styles.phoneNote}>
+                  <a href={`tel:${site.phoneTel}`}>{site.phone}</a>
+                  <span> {site.phoneNote}</span>
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+    </>
+  );
+}

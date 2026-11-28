@@ -1,0 +1,403 @@
+.page {
+  padding: 1.5rem 0 4.5rem;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.crumbs a {
+  color: var(--teal-deep);
+}
+
+.hero h1 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.lead,
+.intro,
+.prose p {
+  margin: 1rem 0 0;
+  max-width: 42rem;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+}
+
+.tab {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ink);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabActive {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--fog);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s var(--ease);
+}
+
+.card:hover {
+  border-color: var(--teal);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.cardExcerpt {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.cardMeta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.section {
+  margin-top: 3rem;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  letter-spacing: 0.04em;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.toc {
+  border: 1px solid var(--line);
+  background: var(--fog);
+  padding: 0.85rem 1rem;
+}
+
+.toc summary {
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tocNav {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tocNav a {
+  color: var(--teal-deep);
+  font-size: 0.9rem;
+  text-underline-offset: 0.16em;
+}
+
+.tocH3 {
+  padding-left: 0.85rem;
+}
+
+.prose {
+  max-width: 42rem;
+}
+
+.prose h2 {
+  margin: 2.25rem 0 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0.9rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--teal);
+  background: var(--fog);
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--teal-deep);
+}
+
+.callout p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.tableWrap {
+  margin: 1.15rem 0 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 28rem;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.table th {
+  background: var(--panel-dark);
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 600;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.midCta {
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.midCta h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.midCta p {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.midCta a {
+  display: inline-block;
+  margin-top: 0.85rem;
+  color: var(--teal-deep);
+  font-weight: 700;
+  text-underline-offset: 0.16em;
+}
+
+.faqList {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.faqItem {
+  border: 1px solid var(--line);
+  background: var(--fog);
+  padding: 0.85rem 1rem;
+}
+
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.faqItem p {
+  margin: 0.65rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.author {
+  margin-top: 2.5rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--fog);
+}
+
+.author h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.author p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.author a {
+  color: var(--teal-deep);
+  text-underline-offset: 0.16em;
+}
+
+.links {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--teal-deep);
+  text-underline-offset: 0.16em;
+}
+
+.finalCta {
+  margin-top: 2.75rem;
+  padding: 1.35rem 1.25rem;
+  background: var(--fog);
+  border: 1px solid var(--line);
+}
+
+.finalCta h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.phoneNote {
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.empty {
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+
+  .toc summary {
+    pointer-events: none;
+    list-style: none;
+  }
+
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+}

@@ -44,10 +44,12 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={styles.section} aria-labelledby="works-title">
-        <h2 id="works-title">施工事例</h2>
+        <h2 id="works-title">施工事例・お役立ちコラム</h2>
         <p className={styles.intro}>
-          エアコン・レンジフード・浴室・空室の作業後写真は
+          作業後の実写真は
           <Link href="/works">施工事例・作業実績</Link>
+          、臭い・油汚れ・退去時のポイントは
+          <Link href="/column">お役立ちコラム</Link>
           で確認できます。
         </p>
       </section>
