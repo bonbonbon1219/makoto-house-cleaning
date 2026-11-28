@@ -157,22 +157,20 @@ export default async function ColumnArticlePage({ params }: Props) {
           </header>
 
           <div className={styles.layout}>
-            <aside>
-              <details className={styles.toc} open>
-                <summary>目次</summary>
-                <nav aria-label="記事の目次">
-                  <ul className={styles.tocNav}>
-                    {toc.map((item) => (
-                      <li key={item.id} className={item.level === 3 ? styles.tocH3 : undefined}>
-                        <a href={`#${item.id}`}>{item.text}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </details>
-            </aside>
+            <details className={styles.toc}>
+              <summary>目次</summary>
+              <nav aria-label="記事の目次">
+                <ul className={styles.tocNav}>
+                  {toc.map((item) => (
+                    <li key={item.id} className={item.level === 3 ? styles.tocH3 : undefined}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
 
-            <div>
+            <div className={styles.articleBody}>
               <ColumnBlocks blocks={article.blocks} />
 
               <section className={styles.section} aria-labelledby="faq-title">
