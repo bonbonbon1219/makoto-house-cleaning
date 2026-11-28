@@ -152,6 +152,7 @@ export default function WorksPage() {
                       height={item.image.height}
                       className={styles.photo}
                       sizes="(max-width: 720px) 100vw, 50vw"
+                      quality={90}
                     />
                   </div>
                   <div className={styles.cardBody}>

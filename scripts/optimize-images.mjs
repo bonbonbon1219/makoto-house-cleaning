@@ -28,6 +28,9 @@ const SKIP_NAMES = new Set([
   "makoto-logo-source.png",
 ]);
 
+/** 施工事例など、編集済みの原寸写真は変換・縮小しない */
+const SKIP_DIRS = new Set(["works"]);
+
 const EXT = new Set([".jpg", ".jpeg", ".png"]);
 
 async function walk(dir) {
@@ -36,6 +39,7 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
       files.push(...(await walk(full)));
       continue;
     }

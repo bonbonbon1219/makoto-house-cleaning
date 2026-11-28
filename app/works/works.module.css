@@ -131,14 +131,14 @@
 }
 
 .frame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
   background: var(--fog);
+  border-bottom: 1px solid var(--line);
 }
 
 .photo {
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .cardBody {
@@ -178,12 +178,10 @@
 
 .heroFigure {
   margin: 1.75rem 0 0;
+  min-width: 0;
 }
 
 .heroFrame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
   border: 1px solid var(--line);
   background: var(--fog);
 }
@@ -197,6 +195,39 @@
 
 .body {
   margin-top: 0.25rem;
+}
+
+.body h2 {
+  margin: 2rem 0 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  letter-spacing: 0.03em;
+}
+
+.body h2:first-child {
+  margin-top: 0;
+}
+
+.body ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.body li + li {
+  margin-top: 0.35rem;
+}
+
+.finalCta {
+  margin-top: 2.75rem;
+  padding: 1.35rem 1.25rem;
+  background: var(--fog);
+  border: 1px solid var(--line);
+}
+
+.finalCta h2 {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 .faqs {
@@ -240,10 +271,6 @@
 @media (min-width: 720px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .heroFrame {
-    aspect-ratio: 16 / 10;
   }
 }
 

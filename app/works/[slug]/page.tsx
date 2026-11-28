@@ -44,6 +44,11 @@ export default async function WorkCasePage({ params }: Props) {
   if (!item) notFound();
 
   const others = workCases.filter((entry) => entry.slug !== item.slug);
+  const imageFormat = item.image.src.endsWith(".png")
+    ? "image/png"
+    : item.image.src.endsWith(".webp")
+      ? "image/webp"
+      : "image/jpeg";
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -89,11 +94,21 @@ export default async function WorkCasePage({ params }: Props) {
     caption: item.image.caption,
     width: item.image.width,
     height: item.image.height,
-    encodingFormat: "image/webp",
+    encodingFormat: imageFormat,
     creator: {
       "@type": "Organization",
       name: site.brandFull,
     },
+  };
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: item.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
   };
 
   return (
@@ -107,6 +122,7 @@ export default async function WorkCasePage({ params }: Props) {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <article className={styles.page}>
         <div className="container">
@@ -155,7 +171,8 @@ export default async function WorkCasePage({ params }: Props) {
                   width={item.image.width}
                   height={item.image.height}
                   className={styles.photo}
-                  sizes="(max-width: 980px) 100vw, 48vw"
+                  sizes="(max-width: 980px) 100vw, 42vw"
+                  quality={92}
                   priority
                 />
               </div>
@@ -163,11 +180,34 @@ export default async function WorkCasePage({ params }: Props) {
             </figure>
           </div>
 
-          <section className={styles.section} aria-labelledby="body-title">
-            <h2 id="body-title">作業内容のポイント</h2>
-            <div className={styles.body}>
-              {item.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+          <div className={`content-measure ${styles.body}`}>
+            {item.sections.map((section) => (
+              <section key={section.heading} className={styles.section} aria-labelledby={section.heading}>
+                <h2 id={section.heading}>{section.heading}</h2>
+                {section.paragraphs?.map((paragraph) => (
+                  <p key={paragraph} className={styles.intro}>
+                    {paragraph}
+                  </p>
+                ))}
+                {section.bullets?.length ? (
+                  <ul>
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </div>
+
+          <section className={styles.section} aria-labelledby="faq-title">
+            <h2 id="faq-title">よくある質問</h2>
+            <div className={styles.faqs}>
+              {item.faqs.map((faq) => (
+                <section key={faq.q}>
+                  <h3>{faq.q}</h3>
+                  <p>{faq.a}</p>
+                </section>
               ))}
             </div>
           </section>
@@ -198,6 +238,28 @@ export default async function WorkCasePage({ params }: Props) {
                 <Link href="/works">施工事例一覧へ戻る</Link>
               </li>
             </ul>
+          </section>
+
+          <section className={styles.finalCta} aria-labelledby="cta-title">
+            <h2 id="cta-title">予約・見積・お問い合わせ</h2>
+            <p className={styles.intro}>
+              同じメニューのご依頼は、オンライン予約・かんたん自動見積・お問い合わせからどうぞ。
+            </p>
+            <div className={styles.actions}>
+              <Link href="/booking" className="btn btn-primary">
+                オンライン予約
+              </Link>
+              <Link href="/#estimate" className="btn btn-outline">
+                かんたん自動見積
+              </Link>
+              <Link href="/#contact" className="btn btn-outline">
+                お問い合わせ
+              </Link>
+            </div>
+            <p className={styles.phoneNote}>
+              <a href={`tel:${site.phoneTel}`}>{site.phone}</a>
+              <span> {site.phoneNote}</span>
+            </p>
           </section>
         </div>
       </article>
