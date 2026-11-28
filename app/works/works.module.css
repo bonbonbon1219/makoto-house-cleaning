@@ -51,7 +51,6 @@
 .intro,
 .body p {
   margin: 1rem 0 0;
-  max-width: 42rem;
   color: var(--ink-soft);
   line-height: 1.85;
 }

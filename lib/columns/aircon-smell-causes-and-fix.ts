@@ -3,7 +3,7 @@ import type { ColumnArticle } from "@/lib/column";
 export const airconSmellCausesAndFix: ColumnArticle = {
   slug: "aircon-smell-causes-and-fix",
   category: "aircon",
-  title: "エアコンの臭い原因はフィルター掃除だけでは足りない｜福岡の現場から",
+  title: "エアコンの臭い原因はフィルター掃除だけでは足りない",
   metaTitle: "エアコンの臭い原因と対策｜福岡の分解洗浄",
   description:
     "エアコンの酸っぱい臭い・カビ臭の原因は熱交換器と送風ファンにあります。フィルター掃除との違い、市販スプレーの注意、福岡の梅雨・長い冷房で内部が汚れやすい理由を分解洗浄の現場から解説します。",

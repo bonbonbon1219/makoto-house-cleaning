@@ -3,7 +3,7 @@ import type { ColumnArticle } from "@/lib/column";
 export const fukuokaMoveOutCleaningChecklist: ColumnArticle = {
   slug: "fukuoka-move-out-cleaning-checklist",
   category: "vacant",
-  title: "福岡の退去後清掃チェックリスト｜空室・原状回復で見られる汚れ",
+  title: "福岡の退去後清掃チェックリスト",
   metaTitle: "福岡の退去後清掃チェックリスト",
   description:
     "福岡の退去前・退去後クリーニングで見られやすい水回り・レンジフード・エアコン・建具の汚れを整理。管理会社・オーナー様向け空室清掃の発注ポイントと、1〜3月繁忙期の早め手配も現場目線で解説します。",

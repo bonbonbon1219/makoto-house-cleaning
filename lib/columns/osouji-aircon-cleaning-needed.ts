@@ -3,7 +3,7 @@ import type { ColumnArticle } from "@/lib/column";
 export const osoujiAirconCleaningNeeded: ColumnArticle = {
   slug: "osouji-aircon-cleaning-needed",
   category: "aircon",
-  title: "お掃除機能付きエアコンでもクリーニングは必要｜見分け方と料金",
+  title: "お掃除機能付きエアコンでもクリーニングは必要",
   metaTitle: "お掃除機能付きエアコンは掃除必要？",
   description:
     "お掃除機能付きエアコンは自動お掃除でも掃除不要ではありません。洗えるのは主にフィルターで、ファンや熱交換器にはカビが残ります。見分け方、料金16,500円〜、福岡市周辺での依頼タイミングを解説します。",

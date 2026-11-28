@@ -3,7 +3,7 @@ import type { ColumnArticle } from "@/lib/column";
 export const rangeHoodSiroccoFanCleaning: ColumnArticle = {
   slug: "range-hood-sirocco-fan-cleaning",
   category: "kitchen",
-  title: "レンジフードのシロッコファンは分解洗浄が効く｜油汚れと業者依頼",
+  title: "レンジフードのシロッコファンは分解洗浄が効く",
   metaTitle: "レンジフード分解洗浄とシロッコファン",
   description:
     "レンジフードの油汚れはシロッコファン内部に固着しやすいです。年末大掃除で挫折しやすい理由、洗剤選びの注意、プロ分解洗浄の単品9,900円〜／キッチン全体16,500円〜の違いを福岡の現場から解説します。",
