@@ -1,0 +1,14 @@
+---
+description: FAQの質問文は全角「？」で終わらせる。/works一覧にはFAQを置かない
+alwaysApply: true
+---
+
+# FAQの質問文
+
+よくある質問の質問文は、必ず全角「？」で終わる。半角 `?` は使わない。
+
+- データ（`q:`）にも「？」を付ける
+- 画面表示と FAQPage の JSON-LD では `faqQuestion()`（`lib/faq.ts`）を通す
+- 「ですか。」のように句点で終わらせない
+
+例外: `/works` 一覧ページには FAQ ブロックも FAQ 構造化データも置かない。各事例ページ（`/works/[slug]`）の FAQ は残してよい。

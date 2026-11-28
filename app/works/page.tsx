@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { site } from "@/lib/site";
-import { workCases, worksFaqs, worksUpdatedAt } from "@/lib/works";
+import { workCases, worksUpdatedAt } from "@/lib/works";
 import styles from "./works.module.css";
 
 const title = "施工事例・作業実績（福岡市周辺）";
@@ -72,17 +72,7 @@ export default function WorksPage() {
       caption: item.image.caption,
       width: item.image.width,
       height: item.image.height,
-      encodingFormat: "image/webp",
-    })),
-  };
-
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: worksFaqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      encodingFormat: item.image.src.endsWith(".png") ? "image/png" : "image/jpeg",
     })),
   };
 
@@ -96,7 +86,6 @@ export default function WorksPage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <article className={styles.page}>
         <div className="container">
@@ -162,18 +151,6 @@ export default function WorksPage() {
                     <span className={styles.more}>事例を見る</span>
                   </div>
                 </Link>
-              ))}
-            </div>
-          </section>
-
-          <section className={styles.section} aria-labelledby="faq-title">
-            <h2 id="faq-title">よくある質問</h2>
-            <div className={styles.faqs}>
-              {worksFaqs.map((item) => (
-                <section key={item.q}>
-                  <h3>{item.q}</h3>
-                  <p>{item.a}</p>
-                </section>
               ))}
             </div>
           </section>

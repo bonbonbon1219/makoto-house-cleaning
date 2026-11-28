@@ -10,6 +10,7 @@ import {
   tocFromBlocks,
 } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
+import { faqQuestion } from "@/lib/faq";
 import { site } from "@/lib/site";
 import styles from "../column.module.css";
 
@@ -102,7 +103,7 @@ export default async function ColumnArticlePage({ params }: Props) {
           "@type": "FAQPage",
           mainEntity: article.faqs.map((item) => ({
             "@type": "Question",
-            name: item.q,
+            name: faqQuestion(item.q),
             acceptedAnswer: { "@type": "Answer", text: item.a },
           })),
         }
@@ -176,12 +177,15 @@ export default async function ColumnArticlePage({ params }: Props) {
               <section className={styles.section} aria-labelledby="faq-title">
                 <h2 id="faq-title">よくある疑問</h2>
                 <div className={styles.faqList}>
-                  {article.faqs.map((item) => (
-                    <details key={item.q} className={styles.faqItem}>
-                      <summary>{item.q}</summary>
-                      <p>{item.a}</p>
-                    </details>
-                  ))}
+                  {article.faqs.map((item) => {
+                    const q = faqQuestion(item.q);
+                    return (
+                      <details key={q} className={styles.faqItem}>
+                        <summary>{q}</summary>
+                        <p>{item.a}</p>
+                      </details>
+                    );
+                  })}
                 </div>
               </section>
 

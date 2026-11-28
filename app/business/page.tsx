@@ -5,6 +5,7 @@ import { BusinessInquiry } from "@/components/BusinessInquiry";
 import { RelatedColumns } from "@/components/RelatedColumns";
 import { businessFaqs } from "@/lib/businessPage";
 import { columnsForBusiness } from "@/lib/columns";
+import { faqQuestion } from "@/lib/faq";
 import { areaSlugByName } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 import styles from "./business.module.css";
@@ -75,7 +76,7 @@ export default function BusinessPage() {
     "@type": "FAQPage",
     mainEntity: businessFaqs.map((item) => ({
       "@type": "Question",
-      name: item.q,
+      name: faqQuestion(item.q),
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
@@ -220,12 +221,15 @@ export default function BusinessPage() {
           <section className={styles.section} aria-labelledby="faq-title">
             <h2 id="faq-title">よくあるご相談</h2>
             <div className={styles.faqs}>
-              {businessFaqs.map((item) => (
-                <section key={item.q}>
-                  <h3>{item.q}</h3>
-                  <p>{item.a}</p>
-                </section>
-              ))}
+              {businessFaqs.map((item) => {
+                const q = faqQuestion(item.q);
+                return (
+                  <section key={q}>
+                    <h3>{q}</h3>
+                    <p>{item.a}</p>
+                  </section>
+                );
+              })}
             </div>
           </section>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { faqs } from "@/lib/site";
+import { faqQuestion } from "@/lib/faq";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import styles from "./Faq.module.css";
 
@@ -23,12 +24,15 @@ export function Faq() {
         </div>
 
         <div className={styles.list}>
-          {faqs.map((item) => (
-            <details key={item.q} className={styles.item}>
-              <summary className={styles.q}>{item.q}</summary>
-              <p className={styles.a}>{item.a}</p>
-            </details>
-          ))}
+          {faqs.map((item) => {
+            const q = faqQuestion(item.q);
+            return (
+              <details key={q} className={styles.item}>
+                <summary className={styles.q}>{q}</summary>
+                <p className={styles.a}>{item.a}</p>
+              </details>
+            );
+          })}
         </div>
       </div>
     </section>

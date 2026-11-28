@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { faqQuestion } from "@/lib/faq";
 import { areaServiceLinks } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 import styles from "./RichPage.module.css";
@@ -110,23 +111,23 @@ const bookingNotes = [
 
 const faqs = [
   {
-    q: "博多区のマンションでも頼めますか",
+    q: "博多区のマンションでも頼めますか？",
     a: "共用部のルールと駐車が分かれば伺えます。",
   },
   {
-    q: "お掃除機能付きかどうか自分で分かりますか",
+    q: "お掃除機能付きかどうか自分で分かりますか？",
     a: "型番か写真を送ってください。",
   },
   {
-    q: "2台頼むといくらですか",
+    q: "2台頼むといくらですか？",
     a: "通常の壁掛けなら8,800円と7,000円で、15,800円です。",
   },
   {
-    q: "換気扇も同じ日に洗えますか",
+    q: "換気扇も同じ日に洗えますか？",
     a: "できます。単品は9,900円〜です。",
   },
   {
-    q: "追加料金はいつ分かりますか",
+    q: "追加料金はいつ分かりますか？",
     a: "高所や特殊な機種などで変わる場合は、作業前に説明します。",
   },
 ] as const;
@@ -137,7 +138,7 @@ export function FukuokaArea() {
     "@type": "FAQPage",
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
-      name: item.q,
+      name: faqQuestion(item.q),
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
@@ -323,12 +324,15 @@ export function FukuokaArea() {
           <section className={styles.section} aria-labelledby="faq-title">
             <h2 id="faq-title">よくある質問</h2>
             <div className={styles.faqs}>
-              {faqs.map((item) => (
-                <section key={item.q}>
-                  <h3>{item.q}</h3>
-                  <p>{item.a}</p>
-                </section>
-              ))}
+              {faqs.map((item) => {
+                const q = faqQuestion(item.q);
+                return (
+                  <section key={q}>
+                    <h3>{q}</h3>
+                    <p>{item.a}</p>
+                  </section>
+                );
+              })}
             </div>
           </section>
 

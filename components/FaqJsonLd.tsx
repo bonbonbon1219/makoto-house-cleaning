@@ -1,3 +1,4 @@
+import { faqQuestion } from "@/lib/faq";
 import { faqs } from "@/lib/site";
 
 export function FaqJsonLd() {
@@ -6,7 +7,7 @@ export function FaqJsonLd() {
     "@type": "FAQPage",
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
-      name: item.q,
+      name: faqQuestion(item.q),
       acceptedAnswer: {
         "@type": "Answer",
         text: item.a,

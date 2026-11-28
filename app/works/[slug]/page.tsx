@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { faqQuestion } from "@/lib/faq";
 import { site } from "@/lib/site";
 import { getWorkCase, workCases, worksUpdatedAt } from "@/lib/works";
 import styles from "../works.module.css";
@@ -106,7 +107,7 @@ export default async function WorkCasePage({ params }: Props) {
     "@type": "FAQPage",
     mainEntity: item.faqs.map((faq) => ({
       "@type": "Question",
-      name: faq.q,
+      name: faqQuestion(faq.q),
       acceptedAnswer: { "@type": "Answer", text: faq.a },
     })),
   };
@@ -203,12 +204,15 @@ export default async function WorkCasePage({ params }: Props) {
           <section className={styles.section} aria-labelledby="faq-title">
             <h2 id="faq-title">よくある質問</h2>
             <div className={styles.faqs}>
-              {item.faqs.map((faq) => (
-                <section key={faq.q}>
-                  <h3>{faq.q}</h3>
-                  <p>{faq.a}</p>
-                </section>
-              ))}
+              {item.faqs.map((faq) => {
+                const q = faqQuestion(faq.q);
+                return (
+                  <section key={q}>
+                    <h3>{q}</h3>
+                    <p>{faq.a}</p>
+                  </section>
+                );
+              })}
             </div>
           </section>
 
