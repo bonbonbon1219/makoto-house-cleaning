@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { faqQuestion } from "@/lib/faq";
+import { imageLicenseFields } from "@/lib/imageMeta";
 import { site } from "@/lib/site";
 import { getWorkCase, workCases } from "@/lib/works";
 import styles from "../works.module.css";
@@ -96,10 +97,7 @@ export default async function WorkCasePage({ params }: Props) {
     width: item.image.width,
     height: item.image.height,
     encodingFormat: imageFormat,
-    creator: {
-      "@type": "Organization",
-      name: site.brandFull,
-    },
+    ...imageLicenseFields(),
   };
 
   const faqLd = {

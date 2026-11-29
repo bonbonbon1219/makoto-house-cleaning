@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { WorksAreaFilter } from "@/components/WorksAreaFilter";
+import { imageLicenseFields } from "@/lib/imageMeta";
 import { site } from "@/lib/site";
 import { workCases } from "@/lib/works";
 import styles from "./works.module.css";
@@ -73,6 +74,7 @@ export default function WorksPage() {
       width: item.image.width,
       height: item.image.height,
       encodingFormat: item.image.src.endsWith(".png") ? "image/png" : "image/jpeg",
+      ...imageLicenseFields(),
     })),
   };
 

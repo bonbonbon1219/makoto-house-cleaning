@@ -44,6 +44,7 @@ export const site = {
 
 export const legalNav = [
   { href: "/about", label: "会社概要" },
+  { href: "/image-license", label: "画像の利用について" },
   { href: "/privacy", label: "プライバシーポリシー" },
   { href: "/tokushoho", label: "特定商取引法に基づく表記" },
 ] as const;
