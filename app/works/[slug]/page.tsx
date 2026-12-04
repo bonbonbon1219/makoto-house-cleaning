@@ -180,7 +180,11 @@ export default async function WorkCasePage({ params }: Props) {
 
           <div className={`content-measure ${styles.body}`}>
             {item.sections.map((section) => (
-              <section key={section.heading} className={styles.section} aria-labelledby={section.heading}>
+              <section
+                key={section.heading}
+                className={`${styles.section} content-headings`}
+                aria-labelledby={section.heading}
+              >
                 <h2 id={section.heading}>{section.heading}</h2>
                 {section.paragraphs?.map((paragraph) => (
                   <p key={paragraph} className={styles.intro}>
@@ -198,7 +202,7 @@ export default async function WorkCasePage({ params }: Props) {
             ))}
           </div>
 
-          <section className={styles.section} aria-labelledby="faq-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
             <h2 id="faq-title">よくある質問</h2>
             <div className={styles.faqs}>
               {item.faqs.map((faq) => {
@@ -213,7 +217,7 @@ export default async function WorkCasePage({ params }: Props) {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="links-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="links-title">
             <h2 id="links-title">関連リンク</h2>
             <ul className={styles.related}>
               {item.related.map((link) => (
@@ -227,7 +231,7 @@ export default async function WorkCasePage({ params }: Props) {
             </ul>
           </section>
 
-          <section className={styles.section} aria-labelledby="other-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="other-title">
             <h2 id="other-title">ほかの施工事例</h2>
             <ul className={styles.other}>
               {others.map((entry) => (

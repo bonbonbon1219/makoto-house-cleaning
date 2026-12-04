@@ -29,7 +29,7 @@ export default function AreasIndexPage() {
         { label: "対応エリア" },
       ]}
     >
-      <section className={styles.section} aria-labelledby="city-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="city-title">
         <h2 id="city-title">市区町村別のご案内</h2>
         <div className={styles.cards}>
           {areaPages.map((page) => (
@@ -41,7 +41,7 @@ export default function AreasIndexPage() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="service-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="service-title">
         <h2 id="service-title">サービス詳細</h2>
         <ul className={styles.menus}>
           {services.map((item) => (

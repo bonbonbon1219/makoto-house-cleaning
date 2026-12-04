@@ -22,7 +22,7 @@ export default function ServicesIndexPage() {
         { label: "サービス一覧" },
       ]}
     >
-      <section className={styles.section} aria-labelledby="service-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="service-title">
         <h2 id="service-title">主なサービス</h2>
         <div className={styles.cards}>
           {servicePages.map((page) => (
@@ -34,7 +34,7 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="owner-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="owner-title">
         <h2 id="owner-title">不動産管理会社・オーナー様</h2>
         <p className={styles.intro}>
           退去後の空室清掃、原状回復の洗浄、エアコンとレンジフードの分解洗浄は
@@ -43,7 +43,7 @@ export default function ServicesIndexPage() {
         </p>
       </section>
 
-      <section className={styles.section} aria-labelledby="works-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
         <h2 id="works-title">施工事例・お役立ちコラム</h2>
         <p className={styles.intro}>
           作業後の実写真は
@@ -54,7 +54,7 @@ export default function ServicesIndexPage() {
         </p>
       </section>
 
-      <section className={styles.section} aria-labelledby="price-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="price-title">
         <h2 id="price-title">料金・かんたん自動見積</h2>
         <ul className={styles.menus}>
           <li>
@@ -63,7 +63,7 @@ export default function ServicesIndexPage() {
         </ul>
       </section>
 
-      <section className={styles.section} aria-labelledby="area-title">
+      <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
         <h2 id="area-title">対応エリア</h2>
         <p className={styles.intro}>{site.areas.join("・")}を中心に対応しています。</p>
         <ul className={styles.menus}>

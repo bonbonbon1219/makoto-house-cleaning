@@ -146,7 +146,7 @@ export default function BusinessPage() {
             </p>
           </header>
 
-          <section className={styles.section} aria-labelledby="stress-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="stress-title">
             <h2 id="stress-title">管理の現場で起きやすいこと</h2>
             <div className={styles.cards}>
               {stresses.map((item) => (
@@ -158,7 +158,7 @@ export default function BusinessPage() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="menu-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
             <h2 id="menu-title">受けられる作業</h2>
             <p className={styles.intro}>
               料金は間取りと汚れで変わるため、金額は載せていません。個人宅向けの
@@ -188,14 +188,14 @@ export default function BusinessPage() {
             </p>
           </section>
 
-          <section className={styles.section} aria-labelledby="scope-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="scope-title">
             <h2 id="scope-title">洗浄と清掃までです</h2>
             <p className={styles.intro}>
               クロスや床の張り替え、設備の交換、修理、残置物の処分は行いません。原状回復の「洗い」だけを、工事の前後で入れる形が向いています。
             </p>
           </section>
 
-          <section className={styles.section} aria-labelledby="flow-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="flow-title">
             <h2 id="flow-title">ご依頼の流れ</h2>
             <ol className={styles.steps}>
               {steps.map((step) => (
@@ -204,7 +204,7 @@ export default function BusinessPage() {
             </ol>
           </section>
 
-          <section className={styles.section} aria-labelledby="area-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
             <h2 id="area-title">対応エリア</h2>
             <p className={styles.intro}>
               福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市、那珂川市、大野城市、太宰府市、筑紫野市、糸島市へ伺います。エリア外は距離と日程でご相談ください。個人宅の空き確認は
@@ -220,7 +220,7 @@ export default function BusinessPage() {
             </ul>
           </section>
 
-          <section className={styles.section} aria-labelledby="faq-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
             <h2 id="faq-title">よくあるご相談</h2>
             <div className={styles.faqs}>
               {businessFaqs.map((item) => {
@@ -240,7 +240,7 @@ export default function BusinessPage() {
             articles={columnsForBusiness()}
           />
 
-          <section className={styles.section} id="inquiry" aria-labelledby="inquiry-title">
+          <section className={`${styles.section} content-headings`} id="inquiry" aria-labelledby="inquiry-title">
             <h2 id="inquiry-title">管理会社・オーナー様のご相談</h2>
             <p className={styles.intro}>
               個人のお客様用フォームとは別に受け付けます。物件が複数ある場合は、メッセージに棟数や希望の順番を書いてください。

@@ -405,6 +405,32 @@ html[data-theme="dark"] .btn-primary:hover {
   }
 }
 
+/*
+  本文見出し階層（案A：左アクセント）
+  対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
+  カード内・FAQ・CTA の見出しには付けない。
+*/
+.content-headings > h2 {
+  border-left: 4px solid var(--teal);
+  padding-left: 0.85rem;
+}
+
+.content-headings > h3 {
+  border-left: 2px solid var(--accent-mint);
+  padding-left: 0.75rem;
+  color: var(--teal-deep);
+}
+
+.content-headings > h4 {
+  margin: 1.15rem 0 0;
+  padding-left: calc(4px + 0.85rem);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

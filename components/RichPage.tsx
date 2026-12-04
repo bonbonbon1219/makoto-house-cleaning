@@ -160,7 +160,7 @@ function ContentSection({ section }: { section: SeoSection }) {
   if (!paragraphs.length && !steps.length && !section.bullets?.length) return null;
 
   return (
-    <section className={styles.section} aria-labelledby={section.heading}>
+    <section className={`${styles.section} content-headings`} aria-labelledby={section.heading}>
       <h2 id={section.heading}>{section.heading}</h2>
       {paragraphs.map((text) => (
         <p key={text} className={styles.intro}>
@@ -247,7 +247,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       ))}
 
       {faqs.length > 0 ? (
-        <section className={styles.section} aria-labelledby="faq-title">
+        <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
           <h2 id="faq-title">よくある質問</h2>
           <div className={styles.faqList}>
             {faqs.map((item) => {
@@ -264,7 +264,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       ) : null}
 
       {relatedWorks.length > 0 ? (
-        <section className={styles.section} aria-labelledby="works-title">
+        <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
           <h2 id="works-title">関連する施工事例</h2>
           <div className={styles.workCards}>
             {relatedWorks.map((item) => (
@@ -289,7 +289,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       ) : null}
 
       {city ? (
-        <section className={styles.section} aria-labelledby="menu-title">
+        <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
           <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
           <ul className={styles.menus}>
             {areaServiceLinks(city).map((item) => (
@@ -304,7 +304,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
         </section>
       ) : (
         <>
-          <section className={styles.section} aria-labelledby="area-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
             <h2 id="area-title">対応エリア</h2>
             <p className={styles.intro}>{site.areas.join("・")}を中心に伺います。近隣もご相談ください。</p>
             <ul className={styles.menus}>
@@ -315,7 +315,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
               ))}
             </ul>
           </section>
-          <section className={styles.section} aria-labelledby="related-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
             <h2 id="related-title">関連するサービス</h2>
             <ul className={styles.menus}>
               {(page.related.length

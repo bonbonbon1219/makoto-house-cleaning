@@ -4,7 +4,7 @@ import styles from "@/app/column/column.module.css";
 
 export function ColumnBlocks({ blocks }: { blocks: ColumnBlock[] }) {
   return (
-    <div className={styles.prose}>
+    <div className={`${styles.prose} content-headings`}>
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
         switch (block.type) {
@@ -21,6 +21,12 @@ export function ColumnBlocks({ blocks }: { blocks: ColumnBlock[] }) {
               <h3 key={key} id={block.id}>
                 {block.text}
               </h3>
+            );
+          case "h4":
+            return (
+              <h4 key={key} id={block.id}>
+                {block.text}
+              </h4>
             );
           case "ul":
             return (

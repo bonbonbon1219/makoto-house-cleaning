@@ -12,6 +12,7 @@ export type ColumnBlock =
   | { type: "p"; text: string }
   | { type: "h2"; id: string; text: string }
   | { type: "h3"; id: string; text: string }
+  | { type: "h4"; id: string; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "callout"; title: string; text: string }
@@ -48,7 +49,13 @@ export function plainTextLength(article: ColumnArticle) {
   const parts = [
     article.lead,
     ...article.blocks.flatMap((block) => {
-      if (block.type === "p" || block.type === "h2" || block.type === "h3" || block.type === "callout") {
+      if (
+        block.type === "p" ||
+        block.type === "h2" ||
+        block.type === "h3" ||
+        block.type === "h4" ||
+        block.type === "callout"
+      ) {
         return [block.type === "callout" ? `${block.title}${block.text}` : block.text];
       }
       if (block.type === "ul" || block.type === "ol") return block.items;
@@ -68,8 +75,15 @@ export function readingMinutes(article: ColumnArticle) {
 
 export function tocFromBlocks(blocks: ColumnBlock[]) {
   return blocks
-    .filter((block): block is Extract<ColumnBlock, { type: "h2" | "h3" }> => block.type === "h2" || block.type === "h3")
-    .map((block) => ({ id: block.id, text: block.text, level: block.type === "h2" ? 2 : 3 }));
+    .filter(
+      (block): block is Extract<ColumnBlock, { type: "h2" | "h3" | "h4" }> =>
+        block.type === "h2" || block.type === "h3" || block.type === "h4",
+    )
+    .map((block) => ({
+      id: block.id,
+      text: block.text,
+      level: block.type === "h2" ? 2 : block.type === "h3" ? 3 : 4,
+    }));
 }
 
 export function formatJaDate(iso: string) {

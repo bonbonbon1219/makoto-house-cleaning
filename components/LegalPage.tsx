@@ -29,7 +29,7 @@ export function LegalPage({ title, description, crumbs, children }: Props) {
           <p className={styles.lead}>{description}</p>
         </header>
 
-        <article className={`content-measure ${styles.article}`}>{children}</article>
+        <article className={`content-measure ${styles.article} content-headings`}>{children}</article>
       </div>
     </div>
   );

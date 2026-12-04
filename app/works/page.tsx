@@ -128,13 +128,13 @@ export default function WorksPage() {
             <p className={styles.phoneNote}>{site.phoneNote}</p>
           </header>
 
-          <section className={styles.section} aria-labelledby="cases-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="cases-title">
             <h2 id="cases-title">施工事例一覧</h2>
             <p className={styles.intro}>エリアで絞り込み、写真を選ぶと作業内容と関連メニューの詳細へ進めます。</p>
             <WorksAreaFilter cases={workCases} />
           </section>
 
-          <section className={styles.section} aria-labelledby="related-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
             <h2 id="related-title">関連ページ</h2>
             <ul className={styles.related}>
               <li>

@@ -254,7 +254,7 @@ export function FukuokaArea() {
             </figure>
           </header>
 
-          <section className={styles.section} aria-labelledby="request-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="request-title">
             <h2 id="request-title">福岡市で多い依頼</h2>
             <div className={styles.cards}>
               {requests.map((item) => (
@@ -266,7 +266,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="ward-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="ward-title">
             <h2 id="ward-title">福岡市7区のご案内</h2>
             <p className={styles.intro}>
               区ごとの傾向です。集合住宅では共用部のルールと室外機まわりに入れるかを、どの区でも確認します。
@@ -295,7 +295,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="price-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="price-title">
             <h2 id="price-title">料金の見方</h2>
             <p className={styles.intro}>
               水回りも、同じ訪問で受けられます。室外機洗浄や防カビのコートは、メニューにしていません。汚れや機種で金額が変わるときは、作業前に説明します。
@@ -331,7 +331,7 @@ export function FukuokaArea() {
             </p>
           </section>
 
-          <section className={styles.section} aria-labelledby="flow-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="flow-title">
             <h2 id="flow-title">当日の流れ</h2>
             <p className={styles.intro}>
               壁掛け1台でおよそ60〜90分、お掃除機能付きはそれより長くなります。
@@ -357,7 +357,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="booking-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="booking-title">
             <h2 id="booking-title">予約のときにあると助かるもの</h2>
             <div className={styles.cards}>
               {bookingNotes.map((item) => (
@@ -369,7 +369,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="faq-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
             <h2 id="faq-title">よくある質問</h2>
             <div className={styles.faqs}>
               {faqs.map((item) => {
@@ -384,7 +384,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="works-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
             <h2 id="works-title">福岡市内の施工事例</h2>
             {fukuokaWorks.length > 0 ? (
               <>
@@ -421,7 +421,7 @@ export function FukuokaArea() {
             )}
           </section>
 
-          <section className={styles.section} aria-labelledby="menu-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
             <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
             <ul className={styles.menus}>
               {areaServiceLinks("福岡市").map((item) => (
@@ -435,7 +435,7 @@ export function FukuokaArea() {
             </ul>
           </section>
 
-          <section className={styles.section} aria-labelledby="contact-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="contact-title">
             <h2 id="contact-title">予約・お問い合わせ</h2>
             <p className={styles.intro}>
               希望日の空きはオンライン予約で確認できます。内容の相談はお問い合わせ、電話、メールでも受けています。

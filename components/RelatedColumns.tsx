@@ -12,7 +12,7 @@ export function RelatedColumns({
   if (articles.length === 0) return null;
 
   return (
-    <section className={styles.section} aria-labelledby="related-columns-title">
+    <section className={`${styles.section} content-headings`} aria-labelledby="related-columns-title">
       <h2 id="related-columns-title">{title}</h2>
       <p className={styles.intro}>現場の視点でまとめたお悩み解決コラムです。</p>
       <div className={styles.grid}>
