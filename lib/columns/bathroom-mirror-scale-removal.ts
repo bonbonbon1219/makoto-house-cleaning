@@ -77,7 +77,7 @@ export const bathroomMirrorScaleRemoval: ColumnArticle = {
       type: "figure",
       ...illust(
         "/illustrations/col-mirror-citric.jpg",
-        "鏡のウロコにクエン酸パックをするイメージイラスト",
+        "浴室の鏡に白いウロコが付いた状態のイメージイラスト",
       ),
     },
     {
