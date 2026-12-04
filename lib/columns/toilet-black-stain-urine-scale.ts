@@ -16,7 +16,7 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     "黒ずみ・黄ばみ・尿石は原因が違う。家庭洗剤で落ちる範囲と限界、トイレクリーニング5,500円〜と浴室セットまで解説します。",
   eyecatch: illust(
     "/illustrations/col-toilet-eyecatch.jpg",
-    "日本の住宅トイレの説明用イラスト。便器まわりの汚れが気になる状態のイメージ",
+    "日本の住宅トイレ（個室）。温水洗浄便座付き便器のイメージ",
   ),
   blocks: [
     {
