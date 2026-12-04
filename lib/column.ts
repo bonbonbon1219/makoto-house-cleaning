@@ -8,6 +8,14 @@ export const columnCategories = [
 
 export type ColumnCategoryId = Exclude<(typeof columnCategories)[number]["id"], "all">;
 
+export type ColumnFigure = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+};
+
 export type ColumnBlock =
   | { type: "p"; text: string }
   | { type: "h2"; id: string; text: string }
@@ -17,7 +25,8 @@ export type ColumnBlock =
   | { type: "ol"; items: string[] }
   | { type: "callout"; title: string; text: string }
   | { type: "table"; headers: string[]; rows: string[][] }
-  | { type: "cta"; title: string; text: string; href: string; label: string };
+  | { type: "cta"; title: string; text: string; href: string; label: string }
+  | ({ type: "figure" } & ColumnFigure);
 
 export type ColumnFaq = { q: string; a: string };
 
@@ -31,6 +40,8 @@ export type ColumnArticle = {
   updatedAt: string;
   lead: string;
   excerpt: string;
+  /** 記事上部のイメージイラスト（実写ではない説明用） */
+  eyecatch?: ColumnFigure;
   blocks: ColumnBlock[];
   faqs: ColumnFaq[];
   clusterLinks: { href: string; label: string }[];
@@ -61,6 +72,7 @@ export function plainTextLength(article: ColumnArticle) {
       if (block.type === "ul" || block.type === "ol") return block.items;
       if (block.type === "table") return [...block.headers, ...block.rows.flat()];
       if (block.type === "cta") return [block.title, block.text, block.label];
+      if (block.type === "figure") return [block.alt, block.caption ?? ""];
       return [];
     }),
     ...article.faqs.flatMap((faq) => [faq.q, faq.a]),

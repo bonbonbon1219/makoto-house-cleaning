@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const bathroomMirrorScaleRemoval: ColumnArticle = {
   slug: "bathroom-mirror-scale-removal",
@@ -13,6 +14,10 @@ export const bathroomMirrorScaleRemoval: ColumnArticle = {
     "お風呂の鏡に白いウロコ状の汚れが残り、クエン酸パックでも落ちない——という相談は水回りでよく聞きます。結論から言うと、薄い水垢はクエン酸でも改善しやすい一方、固着したシリカ系のスケールや長年積み重なった複合汚れは、家庭用の弱酸性洗剤だけでは落ちにくいです。この記事では原因の見分けと、自宅で試せる範囲・やってはいけない掃除・プロの浴室クリーニングの目安を整理します。",
   excerpt:
     "鏡の白いウロコはクエン酸で落ちる範囲と限界がある。カルシウム・石鹸カスの複合汚れと、浴室クリーニング13,200円〜のプロ洗浄まで解説します。",
+  eyecatch: illust(
+    "/illustrations/col-mirror-eyecatch.jpg",
+    "ユニットバスの鏡に白いウロコが付いたイメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -67,6 +72,13 @@ export const bathroomMirrorScaleRemoval: ColumnArticle = {
       type: "h2",
       id: "citric-acid",
       text: "自宅で試せるクエン酸パックの手順と限界",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-mirror-citric.jpg",
+        "鏡のウロコにクエン酸パックをするイメージイラスト",
+      ),
     },
     {
       type: "p",

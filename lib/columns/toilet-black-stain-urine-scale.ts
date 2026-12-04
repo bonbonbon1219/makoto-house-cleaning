@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const toiletBlackStainUrineScale: ColumnArticle = {
   slug: "toilet-black-stain-urine-scale",
@@ -13,6 +14,10 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     "便器の内側が黄ばむ、フチの裏が黒い、床まわりの黒ずみが取れない——トイレの汚れは「毎日拭いているのに残る」ことが多い場所です。結論から言うと、表面の軽い汚れは家庭用洗剤でも改善しやすい一方、尿石や長年固着した黒ずみは、こすり続けるだけでは落ちにくく、素材を傷めるリスクもあります。この記事では汚れの見分けと、自宅で試せる範囲・やってはいけない掃除・プロのトイレクリーニングの目安を整理します。",
   excerpt:
     "黒ずみ・黄ばみ・尿石は原因が違う。家庭洗剤で落ちる範囲と限界、トイレクリーニング5,500円〜と浴室セットまで解説します。",
+  eyecatch: illust(
+    "/illustrations/col-toilet-eyecatch.jpg",
+    "日本の住宅トイレの説明用イラスト。便器まわりの汚れが気になる状態のイメージ",
+  ),
   blocks: [
     {
       type: "h2",
@@ -41,6 +46,13 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
       type: "h3",
       id: "urine-scale",
       text: "①尿石（黄ばみ・白いざらつき）",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-toilet-urine-scale.jpg",
+        "便器内側に残る黄ばみ・尿石のイメージイラスト",
+      ),
     },
     {
       type: "p",
@@ -144,6 +156,13 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
         ["レンジフード・換気扇分解洗浄（単品）", "9,900円〜"],
         ["壁掛け以外と2件以上のセット割", "2,000円引き"],
       ],
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-toilet-set-bath.jpg",
+        "トイレと浴室を同じ日にまとめる水回りのイメージイラスト",
+      ),
     },
     {
       type: "cta",

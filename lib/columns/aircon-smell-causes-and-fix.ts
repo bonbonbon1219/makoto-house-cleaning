@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const airconSmellCausesAndFix: ColumnArticle = {
   slug: "aircon-smell-causes-and-fix",
@@ -13,6 +14,10 @@ export const airconSmellCausesAndFix: ColumnArticle = {
     "エアコンをつけた瞬間に酸っぱい臭い、カビ臭、ホコリっぽい臭いがするとき、原因のほとんどはフィルター表面ではなく、熱交換器と送風ファン側にあります。福岡は湿度が高く、冷房シーズンが長いため、内部の湿気が残りやすい地域です。この記事では、臭いの正体と、自分でできる範囲・プロの分解洗浄が向くケースを整理します。",
   excerpt:
     "酸っぱい臭い・カビ臭の主因は熱交換器と送風ファン。フィルター掃除だけでは足りない理由と、福岡の湿度環境での対策を解説します。",
+  eyecatch: illust(
+    "/illustrations/col-aircon-smell-eyecatch.jpg",
+    "パネルを開けた日本の壁掛けエアコンと臭いのイメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -31,6 +36,13 @@ export const airconSmellCausesAndFix: ColumnArticle = {
       type: "h2",
       id: "real-cause",
       text: "臭いの主戦場は熱交換器と送風ファン",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/aircon-fan-dirt.jpg",
+        "吹き出し口奥のクロスフローファンに汚れが付いたイメージイラスト",
+      ),
     },
     {
       type: "p",

@@ -25,6 +25,18 @@ export function Featured() {
           </p>
         </div>
 
+        <figure className={styles.mood}>
+          <OptimizedImage
+            src="/illustrations/home-featured.jpg"
+            alt="エアコンとレンジフードの分解洗浄を示す説明用イラスト"
+            width={1280}
+            height={720}
+            className={styles.moodImg}
+            sizes="(max-width: 900px) 100vw, 1100px"
+          />
+          <figcaption>説明用のイメージイラストです（実写ではありません）。現場の仕上がりは施工事例の実写真をご覧ください。</figcaption>
+        </figure>
+
         <div className={styles.list}>
           {featuredServices.map((service, index) => {
             const photo = photos[service.id];

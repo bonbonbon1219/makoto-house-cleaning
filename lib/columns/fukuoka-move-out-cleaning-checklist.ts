@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const fukuokaMoveOutCleaningChecklist: ColumnArticle = {
   slug: "fukuoka-move-out-cleaning-checklist",
@@ -13,6 +14,10 @@ export const fukuokaMoveOutCleaningChecklist: ColumnArticle = {
     "賃貸の退去前後は、次の内見で見られる汚れが残っていないかが焦点になります。福岡市周辺でも、水回り・キッチンの油・エアコン内部・建具の隅が指摘されやすいポイントです。この記事では、入居者側の退去前チェックと、管理会社・オーナー様が空室清掃を発注するときの実務ポイントをまとめます。",
   excerpt:
     "退去前後で見られやすい汚れ箇所と、空室清掃の発注・繁忙期（1〜3月）の早め手配のポイントを解説します。",
+  eyecatch: illust(
+    "/illustrations/col-vacant-eyecatch.jpg",
+    "退去後の空室リビングを整えたイメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -27,6 +32,13 @@ export const fukuokaMoveOutCleaningChecklist: ColumnArticle = {
       type: "h3",
       id: "wet-areas",
       text: "水回り（浴室・トイレ・洗面）",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-vacant-water.jpg",
+        "退去時にチェックしやすい水回りまわりのイメージイラスト",
+      ),
     },
     {
       type: "ul",

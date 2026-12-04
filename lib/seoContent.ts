@@ -1,3 +1,4 @@
+import { illust } from "@/lib/illustrations";
 import { site } from "@/lib/site";
 
 export type SeoSection = {
@@ -7,6 +8,14 @@ export type SeoSection = {
 };
 
 export type SeoFaq = { q: string; a: string };
+
+export type SeoIllustration = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+};
 
 export type SeoPage = {
   slug: string;
@@ -21,6 +30,8 @@ export type SeoPage = {
   /** 指定時はデフォルトの電話ボタンの代わりに使う第2CTA */
   secondaryCta?: { href: string; label: string };
   faqs?: SeoFaq[];
+  /** 説明用イラスト（実写ではない。サービス理解の補助） */
+  illustration?: SeoIllustration;
 };
 
 const contactCta =
@@ -367,6 +378,10 @@ export const servicePages: SeoPage[] = [
       "福岡市周辺のエアコンクリーニング。壁掛け8,800円／2台目〜7,000円。お掃除機能付き16,500円〜・業務用天井埋め込み22,000円〜。",
     h1: "エアコンクリーニング",
     lead: "吹き出し口のカビ・ホコリや嫌な臭いが気になるエアコンを、高圧洗浄で内部まで洗い上げます。福岡市周辺に対応しています。",
+    illustration: illust(
+      "/illustrations/aircon-panel-filters.jpg",
+      "日本の壁掛けエアコンを開けた状態の説明用イラスト",
+    ),
     sections: [
       {
         heading: "こんな症状はありませんか",
@@ -408,6 +423,10 @@ export const servicePages: SeoPage[] = [
       "福岡市周辺のレンジフード・換気扇分解洗浄。油汚れの固まった内部まで分解洗浄。単品9,900円〜、キッチン全体16,500円〜。",
     h1: "レンジフード・換気扇分解洗浄",
     lead: "カバーを開けた内部のシロッコファンまで分解し、油汚れを洗い上げます。単品でも、キッチン全体でもご依頼いただけます。",
+    illustration: illust(
+      "/illustrations/svc-range-hood.jpg",
+      "レンジフードを開けて内部ファンが見える説明用イラスト",
+    ),
     sections: [
       {
         heading: "分解洗浄が向いているケース",
@@ -449,6 +468,10 @@ export const servicePages: SeoPage[] = [
     h1: "浴室クリーニング（お風呂掃除）",
     lead:
       "福岡市7区・春日市・那珂川市など周辺エリア対応。皮脂・水垢・石鹸カス・黒カビまで、プロの洗剤と技術で丁寧にリセットします。",
+    illustration: illust(
+      "/illustrations/unit-bath-clean.jpg",
+      "清潔な日本のユニットバスの説明用イラスト",
+    ),
     pricePoints: ["13,200円〜（税込）", "他メニューと2件以上で2,000円引き"],
     secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
@@ -527,6 +550,10 @@ export const servicePages: SeoPage[] = [
       "福岡市周辺のハウスクリーニング。エアコン・キッチン・浴室・トイレなど単品から一式まで対応。",
     h1: "ハウスクリーニング一式",
     lead: "エアコンから水回り、バルコニーまで。単品でも、まとめての一式でもご依頼いただけます。",
+    illustration: illust(
+      "/illustrations/svc-house-cleaning.jpg",
+      "エアコン・キッチン・水回りをまとめたハウスクリーニングのイメージイラスト",
+    ),
     sections: [
       {
         heading: "メニュー例",

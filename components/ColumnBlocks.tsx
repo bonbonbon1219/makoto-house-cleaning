@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ColumnBlock } from "@/lib/column";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import styles from "@/app/column/column.module.css";
 
 export function ColumnBlocks({ blocks }: { blocks: ColumnBlock[] }) {
@@ -83,6 +84,20 @@ export function ColumnBlocks({ blocks }: { blocks: ColumnBlock[] }) {
                 <p>{block.text}</p>
                 <Link href={block.href}>{block.label}</Link>
               </aside>
+            );
+          case "figure":
+            return (
+              <figure key={key} className={styles.figure}>
+                <OptimizedImage
+                  src={block.src}
+                  alt={block.alt}
+                  width={block.width}
+                  height={block.height}
+                  className={styles.figureImg}
+                  sizes="(max-width: 900px) 100vw, 720px"
+                />
+                {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+              </figure>
             );
           default:
             return null;

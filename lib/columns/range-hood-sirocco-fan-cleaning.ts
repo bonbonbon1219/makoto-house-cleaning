@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const rangeHoodSiroccoFanCleaning: ColumnArticle = {
   slug: "range-hood-sirocco-fan-cleaning",
@@ -13,6 +14,10 @@ export const rangeHoodSiroccoFanCleaning: ColumnArticle = {
     "レンジフードのフィルターを洗っても、すぐに油臭い・吸引力が弱いと感じるときは、奥のシロッコファンに油が固まっていることが多いです。年末の大掃除でカバーを開けて手が止まる場所でもあります。この記事では、自分で落とせる範囲の限界と、分解洗浄を頼むときの料金の見方を整理します。",
   excerpt:
     "シロッコファンの固着油汚れ、洗剤の注意点、単品9,900円〜とキッチン全体16,500円〜の違いを解説します。",
+  eyecatch: illust(
+    "/illustrations/col-hood-eyecatch.jpg",
+    "レンジフード内部の油汚れを示すイメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -31,6 +36,13 @@ export const rangeHoodSiroccoFanCleaning: ColumnArticle = {
       type: "h2",
       id: "diy-limit",
       text: "自分で洗うときの限界と注意点",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-hood-sirocco.jpg",
+        "取り外したシロッコファンのイメージイラスト",
+      ),
     },
     {
       type: "h3",

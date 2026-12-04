@@ -29,6 +29,13 @@ type LayoutProps = {
   jsonLd?: Record<string, unknown>[];
   points?: string[];
   secondaryCta?: { href: string; label: string };
+  illustration?: {
+    src: string;
+    alt: string;
+    caption?: string;
+    width: number;
+    height: number;
+  };
   children: React.ReactNode;
 };
 
@@ -70,6 +77,7 @@ export function RichLayout({
   jsonLd = [],
   points,
   secondaryCta,
+  illustration,
   children,
 }: LayoutProps) {
   return (
@@ -98,6 +106,20 @@ export function RichLayout({
             <h1>{title}</h1>
             {catchLine ? <p className={styles.catch}>{catchLine}</p> : null}
             <p className={styles.lead}>{lead}</p>
+            {illustration ? (
+              <figure className={styles.illustration}>
+                <OptimizedImage
+                  src={illustration.src}
+                  alt={illustration.alt}
+                  width={illustration.width}
+                  height={illustration.height}
+                  className={styles.illustrationImg}
+                  sizes="(max-width: 900px) 100vw, 900px"
+                  priority
+                />
+                {illustration.caption ? <figcaption>{illustration.caption}</figcaption> : null}
+              </figure>
+            ) : null}
             {points?.length ? (
               <ul className={styles.points}>
                 {points.map((item) => (
@@ -124,7 +146,7 @@ export function RichLayout({
 
           {children}
 
-          <section className={styles.section} aria-labelledby="contact-title">
+          <section className={`${styles.section} content-headings`} aria-labelledby="contact-title">
             <h2 id="contact-title">予約・お問い合わせ</h2>
             <p className={styles.intro}>
               希望日の空きはオンライン予約で確認できます。内容の相談はお問い合わせ、電話、メールでも受けています。
@@ -235,6 +257,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       lead={rest}
       points={page.pricePoints}
       secondaryCta={page.secondaryCta}
+      illustration={page.illustration}
       crumbs={[
         { href: "/", label: "ホーム" },
         { href: parent.href, label: parent.label },

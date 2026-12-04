@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const osoujiAirconCleaningNeeded: ColumnArticle = {
   slug: "osouji-aircon-cleaning-needed",
@@ -13,6 +14,10 @@ export const osoujiAirconCleaningNeeded: ColumnArticle = {
     "「お掃除機能が付いているから、クリーニングはいらない」と思っている方は少なくありません。実際に自動で動いているのは、主にフィルターまわりのホコリ取りです。ファンや熱交換器までは自動では洗えません。この記事では、お掃除機能付きの仕組み、自宅の機種の見分け方、プロ洗浄の料金と時間の目安を整理します。",
   excerpt:
     "自動お掃除はフィルター中心。内部のカビ対策には分解洗浄が必要な理由と、16,500円〜の目安、見分け方を解説します。",
+  eyecatch: illust(
+    "/illustrations/col-osouji-eyecatch.jpg",
+    "お掃除機能付きエアコンの内部イメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -27,6 +32,13 @@ export const osoujiAirconCleaningNeeded: ColumnArticle = {
       type: "callout",
       title: "現場でよくあるパターン",
       text: "ダストボックスは空にしているのに臭いがある、という相談です。フィルター側はメンテできていても、熱交換器とファンに汚れが残っている典型例です。",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-osouji-dustbox.jpg",
+        "ダストボックスのホコリを捨てるイメージイラスト",
+      ),
     },
     {
       type: "h2",

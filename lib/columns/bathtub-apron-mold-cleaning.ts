@@ -1,4 +1,5 @@
 import type { ColumnArticle } from "@/lib/column";
+import { illust } from "@/lib/illustrations";
 
 export const bathtubApronMoldCleaning: ColumnArticle = {
   slug: "bathtub-apron-mold-cleaning",
@@ -13,6 +14,10 @@ export const bathtubApronMoldCleaning: ColumnArticle = {
     "床や排水口は掃除しているのに、お風呂がムワッと臭う・小さなコバエが気になる——そんなとき、原因が「浴槽エプロン内部」にあるケースがあります。結論から言うと、見える場所をきれいにしても臭いが残る場合、エプロンの内側に溜まったカビやヘドロ状の汚れが関与していることが多いです。この記事ではエプロンとは何か、自分で外すリスク、プロに任せる判断材料を整理します。",
   excerpt:
     "見える場所を掃除しても臭う・コバエが出るときは浴槽エプロン内部を疑う。取り外しのリスクと浴室クリーニングの目安を解説します。",
+  eyecatch: illust(
+    "/illustrations/col-apron-eyecatch.jpg",
+    "ユニットバスの浴槽エプロンまわりのイメージイラスト",
+  ),
   blocks: [
     {
       type: "h2",
@@ -36,6 +41,13 @@ export const bathtubApronMoldCleaning: ColumnArticle = {
       type: "h2",
       id: "what-is-apron",
       text: "浴槽エプロンとは？なぜ汚れや黒カビが溜まりやすいのか",
+    },
+    {
+      type: "figure",
+      ...illust(
+        "/illustrations/col-apron-inside-hint.jpg",
+        "浴槽エプロン内側に湿気や汚れが溜まりやすいイメージの断面イラスト",
+      ),
     },
     {
       type: "p",

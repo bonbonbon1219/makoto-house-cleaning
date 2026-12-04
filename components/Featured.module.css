@@ -2,6 +2,27 @@
   background: var(--fog);
 }
 
+.mood {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.moodImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.mood figcaption {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
 .list {
   display: grid;
   gap: 1.25rem;

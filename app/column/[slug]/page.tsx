@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnBlocks } from "@/components/ColumnBlocks";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { categoryLabel, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
@@ -138,6 +139,20 @@ export default async function ColumnArticlePage({ params }: Props) {
             <span className={styles.badge}>{categoryLabel(article.category)}</span>
             <h1>{article.title}</h1>
             <p className={styles.lead}>{article.lead}</p>
+            {article.eyecatch ? (
+              <figure className={styles.eyecatch}>
+                <OptimizedImage
+                  src={article.eyecatch.src}
+                  alt={article.eyecatch.alt}
+                  width={article.eyecatch.width}
+                  height={article.eyecatch.height}
+                  className={styles.eyecatchImg}
+                  sizes="(max-width: 900px) 100vw, 900px"
+                  priority
+                />
+                {article.eyecatch.caption ? <figcaption>{article.eyecatch.caption}</figcaption> : null}
+              </figure>
+            ) : null}
           </header>
 
           <div className={styles.layout}>
