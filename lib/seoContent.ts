@@ -510,6 +510,7 @@ export const servicePages: SeoPage[] = [
     ],
     related: [
       { href: "/works/bathroom", label: "浴室クリーニングの施工事例を見る" },
+      { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
       { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄の料金を見る" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
@@ -552,8 +553,19 @@ export const servicePages: SeoPage[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        q: "トイレだけ単品で頼めますか？",
+        a: "できます。トイレクリーニングは税込5,500円〜です。浴室など壁掛け以外のメニューと2件以上組み合わせると2,000円引きです。合計目安はかんたん自動見積で確認できます。",
+      },
+      {
+        q: "トイレの黒ずみや尿石は落ちますか？",
+        a: "多くの尿石・黒ずみは改善できます。一方で、ゴムパッキンの経年変色や陶器の深い傷に入った汚れは、洗浄だけでは元の状態に戻らない場合があります。",
+      },
+    ],
     related: [
       { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
+      { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
       { href: "/works", label: "施工事例・作業実績" },
       { href: "/business", label: "退去後清掃・空室クリーニング（管理会社・オーナー様）" },
       { href: "/#pricing", label: "料金・かんたん自動見積" },
