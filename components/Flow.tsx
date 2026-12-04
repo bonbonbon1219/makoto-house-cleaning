@@ -21,7 +21,6 @@ export function Flow() {
             className={styles.moodImg}
             sizes="(max-width: 900px) 100vw, 1100px"
           />
-          <figcaption>説明用のイメージイラストです（実写ではありません）。</figcaption>
         </figure>
 
         <ol className={styles.list}>

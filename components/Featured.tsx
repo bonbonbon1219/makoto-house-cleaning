@@ -34,7 +34,6 @@ export function Featured() {
             className={styles.moodImg}
             sizes="(max-width: 900px) 100vw, 1100px"
           />
-          <figcaption>説明用のイメージイラストです（実写ではありません）。現場の仕上がりは施工事例の実写真をご覧ください。</figcaption>
         </figure>
 
         <div className={styles.list}>

@@ -30,7 +30,7 @@ export type SeoPage = {
   /** 指定時はデフォルトの電話ボタンの代わりに使う第2CTA */
   secondaryCta?: { href: string; label: string };
   faqs?: SeoFaq[];
-  /** 説明用イラスト（実写ではない。サービス理解の補助） */
+  /** サービス理解用の画像（イラストまたは現場写真） */
   illustration?: SeoIllustration;
 };
 
@@ -423,10 +423,12 @@ export const servicePages: SeoPage[] = [
       "福岡市周辺のレンジフード・換気扇分解洗浄。油汚れの固まった内部まで分解洗浄。単品9,900円〜、キッチン全体16,500円〜。",
     h1: "レンジフード・換気扇分解洗浄",
     lead: "カバーを開けた内部のシロッコファンまで分解し、油汚れを洗い上げます。単品でも、キッチン全体でもご依頼いただけます。",
-    illustration: illust(
-      "/illustrations/svc-range-hood.jpg",
-      "レンジフードを開けて内部ファンが見える説明用イラスト",
-    ),
+    illustration: {
+      src: "/works/kitchen-hood-after.png",
+      alt: "スリム型レンジフードとガラストップコンロまわりを洗浄したあとの現場写真",
+      width: 922,
+      height: 786,
+    },
     sections: [
       {
         heading: "分解洗浄が向いているケース",
