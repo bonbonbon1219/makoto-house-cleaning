@@ -103,6 +103,7 @@ export const areaPages: SeoPage[] = [
       { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
       { href: "/services/range-hood", label: "レンジフード分解洗浄詳細" },
       { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "福岡市のトイレクリーニング料金・作業範囲を見る" },
       { href: "/areas/itoshima", label: "糸島市の対応" },
     ],
   },
@@ -535,12 +536,96 @@ export const servicePages: SeoPage[] = [
     ],
     related: [
       { href: "/works/bathroom", label: "浴室クリーニングの施工事例を見る" },
+      { href: "/services/toilet-cleaning", label: "福岡市のトイレクリーニング料金・作業範囲を見る" },
       { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
       { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄の料金を見る" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
       { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
       { href: "/booking", label: "浴室クリーニングをオンライン予約" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
+      { href: "/#contact", label: "お問い合わせ" },
+    ],
+  },
+  {
+    slug: "toilet-cleaning",
+    title: "トイレクリーニング｜福岡市",
+    description:
+      "福岡市7区・春日市・那珂川市など周辺対応のトイレクリーニング。便器・フチ裏・タンク外装・床まわりの尿石・黒ずみ洗浄。5,500円〜（税込）。浴室などと2件以上で2,000円引き。オンライン予約・自動見積対応。",
+    h1: "トイレクリーニング",
+    lead:
+      "福岡市7区・春日市・那珂川市など周辺エリア対応。便器の黄ばみ・フチ裏の黒ずみ・床まわりの飛び跳ね汚れまで、洗剤を使い分けて丁寧に仕上げます。",
+    illustration: illust(
+      "/illustrations/col-toilet-eyecatch.jpg",
+      "日本の住宅トイレ（個室）。温水洗浄便座付き便器のイメージ",
+    ),
+    pricePoints: ["5,500円〜（税込）", "他メニューと2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
+    sections: [
+      {
+        heading: "こんなお悩みにおすすめ",
+        bullets: [
+          "便器内側の黄ばみ・尿石：流しても線やざらつきが残る",
+          "フチ裏の黒ずみ・ぬめり：日常のブラシでは届きにくい",
+          "床・壁の飛び跳ね汚れ：便器はきれいに見えても周囲がくすむ",
+          "入居前後・来客前にトイレだけ整えたい",
+          "浴室と同じ日に水回りをまとめたい",
+        ],
+      },
+      {
+        heading: "基本作業範囲",
+        bullets: [
+          "便器内外・フチ裏：尿石や黒ずみを、汚れに合わせて洗浄",
+          "温水洗浄便座まわり：外装と取り合いを中心に拭き上げ（機種により裏側も確認）",
+          "タンク外装・手洗い部：水あかや手垢を落とす",
+          "床・壁の手の届く範囲：飛び跳ね汚れを仕上げる",
+          "プロのこだわり：黄ばみ・尿石寄りと黒カビ・ぬめり寄りで洗剤を分け、陶器やパッキンを傷めすぎないよう接触時間を管理します",
+        ],
+        paragraphs: [
+          "タンク内部のパーツ分解や、床下・配管側までの清掃は標準メニューに含めていません。陶器の経年変色、ゴムパッキンの劣化色、深い傷に入った汚れは、洗浄だけでは元の色に戻らない場合があります。現場では「落とせる汚れ」と「素材そのものの変化」を分けて説明します。",
+        ],
+      },
+      {
+        heading: "料金・作業時間の目安",
+        bullets: [
+          "基本料金：5,500円〜（税込）",
+          "セット割：浴室・レンジフード・キッチン全体などと2件以上で2,000円引き（壁掛けエアコンのみの台割とは別）",
+          "作業時間目安：約40〜70分（汚れ具合により前後）",
+        ],
+        paragraphs: [
+          "件数の合計目安は料金・かんたん自動見積で確認できます。汚れや機種で内容が変わる場合は、作業前にご説明します。",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "トイレだけ単品で頼めますか？",
+        a: "できます。トイレクリーニングは税込5,500円〜です。浴室など壁掛け以外のメニューと2件以上組み合わせると2,000円引きです。合計目安はかんたん自動見積で確認できます。",
+      },
+      {
+        q: "市販洗剤で落ちない黄ばみや尿石は改善しますか？",
+        a: "多くの尿石・黄ばみは改善できます。何年も固着したものや、陶器の深い傷に入った汚れは輪郭が残る場合があります。無理に研磨で削らず、現場の状態を見ながら仕上げます。",
+      },
+      {
+        q: "ゴムパッキンの黒は必ずきれいになりますか？",
+        a: "表面のカビやぬめりは改善しやすいです。一方で、ゴム自体の経年変色は洗浄だけでは元の色に戻らない場合があります。",
+      },
+      {
+        q: "タンク内部の分解洗浄は含まれますか？",
+        a: "含まれません。標準は便器内外・フチ裏・タンク外装・床・壁の手の届く範囲が中心です。内部パーツの分解が必要な場合は、別途ご相談ください。",
+      },
+      {
+        q: "浴室と同じ日に頼むと安くなりますか？",
+        a: "はい。浴室やレンジフードなど、壁掛け以外のメニューを2件以上組み合わせると2,000円引きです。合計目安はかんたん自動見積、予約はオンライン予約からどうぞ。",
+      },
+    ],
+    related: [
+      { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
+      { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
+      { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
+      { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄の料金を見る" },
+      { href: "/areas/fukuoka", label: "福岡市7区の対応エリア案内" },
+      { href: "/booking", label: "トイレクリーニングをオンライン予約" },
       { href: "/#estimate", label: "料金・かんたん自動見積" },
       { href: "/#contact", label: "お問い合わせ" },
     ],
@@ -585,14 +670,15 @@ export const servicePages: SeoPage[] = [
     faqs: [
       {
         q: "トイレだけ単品で頼めますか？",
-        a: "できます。トイレクリーニングは税込5,500円〜です。浴室など壁掛け以外のメニューと2件以上組み合わせると2,000円引きです。合計目安はかんたん自動見積で確認できます。",
+        a: "できます。トイレ単体の内容・料金はトイレクリーニングのページで確認できます。税込5,500円〜で、浴室などと2件以上組み合わせると2,000円引きです。",
       },
       {
-        q: "トイレの黒ずみや尿石は落ちますか？",
-        a: "多くの尿石・黒ずみは改善できます。一方で、ゴムパッキンの経年変色や陶器の深い傷に入った汚れは、洗浄だけでは元の状態に戻らない場合があります。",
+        q: "水回りだけまとめて頼めますか？",
+        a: "できます。浴室・トイレ・キッチンなどを同じ日に組み合わせる依頼が多いです。合計目安はかんたん自動見積で確認できます。",
       },
     ],
     related: [
+      { href: "/services/toilet-cleaning", label: "福岡市のトイレクリーニング料金・作業範囲を見る" },
       { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
       { href: "/works", label: "施工事例・作業実績" },
@@ -607,6 +693,7 @@ export const serviceCluster = [
   { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
   { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄" },
   { href: "/services/bathroom-cleaning", label: "浴室クリーニング" },
+  { href: "/services/toilet-cleaning", label: "トイレクリーニング" },
   { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
   { href: "/business", label: "退去後清掃・空室クリーニング" },
 ] as const;
@@ -623,6 +710,7 @@ export function areaServiceLinks(city: string) {
     { href: "/services/aircon-cleaning", label: `${city}のエアコンクリーニング` },
     { href: "/services/range-hood", label: `${city}のレンジフード・換気扇分解洗浄` },
     { href: "/services/bathroom-cleaning", label: `${city}の浴室クリーニング` },
+    { href: "/services/toilet-cleaning", label: `${city}のトイレクリーニング` },
     { href: "/services/house-cleaning", label: `${city}のハウスクリーニング` },
     { href: "/business", label: `${city}の退去後清掃・空室クリーニング` },
   ];

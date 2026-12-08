@@ -11,7 +11,7 @@ const itemHref: Record<string, string> = {
   "レンジフード・換気扇分解洗浄（単品）": "/services/range-hood",
   "コンロまわり油汚れ除去": "/services/range-hood",
   "浴室クリーニング": "/services/bathroom-cleaning",
-  "トイレクリーニング": "/services/house-cleaning",
+  "トイレクリーニング": "/services/toilet-cleaning",
   "洗面台まわり": "/services/house-cleaning",
   "洗濯パンまわり": "/services/house-cleaning",
   "バルコニー清掃": "/services/house-cleaning",
@@ -34,6 +34,8 @@ export function Services() {
             <Link href="/services/house-cleaning">ハウスクリーニング詳細</Link>
             、浴室単体は
             <Link href="/services/bathroom-cleaning">浴室クリーニング</Link>
+            、トイレ単体は
+            <Link href="/services/toilet-cleaning">トイレクリーニング</Link>
             へ。施工事例は
             <Link href="/works">作業実績</Link>
             、退去後の空室清掃は

@@ -168,12 +168,12 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
       type: "cta",
       title: "水回りをまとめて頼むとき",
       text: "トイレ単品でも依頼できます。浴室と一緒だとセット割の対象になりやすく、同日で水回りを整えやすいです。",
-      href: "/services/bathroom-cleaning",
-      label: "福岡市の浴室クリーニングの作業範囲・料金を見る",
+      href: "/services/toilet-cleaning",
+      label: "福岡市のトイレクリーニングの作業範囲・料金を見る",
     },
     {
       type: "p",
-      text: "エアコンやキッチンも含めて家全体を整えたい場合は、ハウスクリーニング一式のメニューから内容を確認できます。退去前後の空室は、管理会社・オーナー様向けのページからご相談ください。",
+      text: "浴室とまとめる場合は浴室クリーニング、エアコンやキッチンも含めて家全体を整えたい場合はハウスクリーニング一式のメニューから内容を確認できます。退去前後の空室は、管理会社・オーナー様向けのページからご相談ください。",
     },
     {
       type: "h2",
@@ -220,8 +220,9 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     },
   ],
   clusterLinks: [
-    { href: "/services/house-cleaning", label: "ハウスクリーニング一式（トイレ含む）のメニューを見る" },
+    { href: "/services/toilet-cleaning", label: "福岡市のトイレクリーニングの作業範囲・料金を見る" },
     { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニングの作業範囲・料金を見る" },
+    { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
     { href: "/works/bathroom", label: "水回り（浴室）の施工事例を見る" },
     { href: "/#estimate", label: "かんたん自動見積で合計目安を出す" },
     { href: "/booking", label: "オンライン予約で希望日の空きを確認する" },
@@ -231,5 +232,5 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     { href: "/areas/kasuga", label: "春日市の対応" },
     { href: "/areas/nakagawa", label: "那珂川市の対応" },
   ],
-  relatedServiceSlugs: ["house-cleaning", "bathroom-cleaning"],
+  relatedServiceSlugs: ["toilet-cleaning", "bathroom-cleaning", "house-cleaning"],
 };

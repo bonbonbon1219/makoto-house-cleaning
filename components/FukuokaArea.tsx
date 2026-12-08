@@ -97,7 +97,7 @@ const prices = [
   },
   {
     title: "トイレ 5,500円〜",
-    body: "税込。",
+    body: "税込。詳しくはトイレクリーニングのページへ。",
   },
 ] as const;
 
@@ -284,6 +284,9 @@ export function FukuokaArea() {
                       <Link href="/services/bathroom-cleaning">浴室クリーニング</Link>
                     </li>
                     <li>
+                      <Link href="/services/toilet-cleaning">トイレクリーニング</Link>
+                    </li>
+                    <li>
                       <Link href="/services/range-hood">レンジフード分解洗浄</Link>
                     </li>
                     <li>
@@ -325,6 +328,8 @@ export function FukuokaArea() {
               <Link href="/#pricing">料金・かんたん自動見積</Link>
               、浴室単体の内容は
               <Link href="/services/bathroom-cleaning">福岡市の浴室クリーニング料金・作業範囲</Link>
+              、トイレ単体は
+              <Link href="/services/toilet-cleaning">福岡市のトイレクリーニング料金・作業範囲</Link>
               、作業後の実写真は
               <Link href="/works">施工事例</Link>
               で確認できます。

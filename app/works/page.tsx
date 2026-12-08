@@ -147,6 +147,9 @@ export default function WorksPage() {
                 <Link href="/services/bathroom-cleaning">福岡市の浴室クリーニング料金・作業範囲を見る</Link>
               </li>
               <li>
+                <Link href="/services/toilet-cleaning">福岡市のトイレクリーニング料金・作業範囲を見る</Link>
+              </li>
+              <li>
                 <Link href="/services/house-cleaning">ハウスクリーニング一式</Link>
               </li>
               <li>

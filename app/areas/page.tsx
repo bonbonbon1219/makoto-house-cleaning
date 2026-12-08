@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 const services = [
   { href: "/services/aircon-cleaning", label: "エアコンクリーニング" },
   { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄" },
+  { href: "/services/bathroom-cleaning", label: "浴室クリーニング" },
+  { href: "/services/toilet-cleaning", label: "トイレクリーニング" },
   { href: "/services/house-cleaning", label: "ハウスクリーニング一式" },
   { href: "/business", label: "退去後清掃・空室クリーニング" },
 ] as const;

@@ -90,6 +90,14 @@ export function LocalBusinessJsonLd() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            name: "トイレクリーニング",
+            url: "https://makoto-hk.com/services/toilet-cleaning",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
             name: "ハウスクリーニング一式",
             url: "https://makoto-hk.com/services/house-cleaning",
           },
