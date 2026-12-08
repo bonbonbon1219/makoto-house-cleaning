@@ -555,10 +555,12 @@ export const servicePages: SeoPage[] = [
     h1: "トイレクリーニング",
     lead:
       "福岡市7区・春日市・那珂川市など周辺エリア対応。便器の黄ばみ・フチ裏の黒ずみ・床まわりの飛び跳ね汚れまで、洗剤を使い分けて丁寧に仕上げます。",
-    illustration: illust(
-      "/illustrations/col-toilet-eyecatch.jpg",
-      "日本の住宅トイレ（個室）。温水洗浄便座付き便器のイメージ",
-    ),
+    illustration: {
+      src: "/works/toilet-after.jpg",
+      alt: "洗浄後の日本の住宅トイレ。温水洗浄便座付き便器とタンク手洗い部の現場写真",
+      width: 1024,
+      height: 768,
+    },
     pricePoints: ["5,500円〜（税込）", "他メニューと2件以上で2,000円引き"],
     secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
