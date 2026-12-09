@@ -1,22 +1,11 @@
 import { site } from "@/lib/site";
-import { OptimizedImage } from "@/components/OptimizedImage";
+import { HeroMedia } from "@/components/HeroMedia";
 import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-brand">
-      <div className={styles.media} aria-hidden="true">
-        <OptimizedImage
-          src="/hero-kitchen.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={styles.image}
-        />
-        <div className={styles.shade} />
-        <div className={styles.wash} />
-      </div>
+      <HeroMedia />
 
       <div className={`container ${styles.content}`}>
         <p id="hero-brand" className={styles.brand}>

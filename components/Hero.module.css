@@ -10,12 +10,74 @@
 .media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity 1.4s ease,
+    transform 6.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.slideActive {
+  opacity: 1;
+  transform: scale(1.045);
 }
 
 .image {
   object-fit: cover;
   object-position: center 40%;
-  animation: drift 18s ease-in-out alternate infinite;
+}
+
+.slideMeta {
+  position: absolute;
+  right: max(calc((100% - var(--max)) / 2), 1.25rem);
+  bottom: clamp(1.4rem, 3vw, 2.25rem);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(8, 22, 26, 0.52);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.slideLabel {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.dotActive {
+  width: 18px;
+  background: #fff;
 }
 
 .shade {
@@ -136,5 +198,20 @@
   .actions .btn,
   .call {
     width: 100%;
+  }
+
+  .slideMeta {
+    top: 1rem;
+    right: 1rem;
+    bottom: auto;
+    padding: 0.36rem 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slideActive {
+    transition: none;
+    transform: none;
   }
 }
