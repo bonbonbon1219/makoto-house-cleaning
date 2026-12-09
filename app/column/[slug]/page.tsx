@@ -193,10 +193,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               <section className={`${styles.author} content-headings`} aria-labelledby="author-title">
                 <h2 id="author-title">この記事を書いた人・監修</h2>
                 <p>
-                  {site.brandFull}（{site.areas[0]}周辺対応・スタッフ
-                  {site.team.staffCount}
-                  名体制／代表 {site.legal.representative.replace(/\u3000/g, " ")}
-                  ）。エアコン・レンジフードの分解洗浄を中心に、現場で洗浄・清掃を行っています。会社の方針は
+                  真（Makoto）ハウスクリーニング（{site.areas[0]}周辺対応）。エアコン・レンジフードの分解洗浄を中心に、現場で洗浄・清掃を行っています。会社の方針は
                   <Link href="/about">会社概要</Link>
                   をご覧ください。
                 </p>
