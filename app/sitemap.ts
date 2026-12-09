@@ -7,8 +7,8 @@ const base = "https://makoto-hk.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-10-20");
-  const refreshed = new Date("2026-11-28");
-  const worksUpdated = new Date("2026-11-28");
+  const refreshed = new Date("2026-12-10");
+  const worksUpdated = new Date("2026-12-10");
   const columnUpdated = new Date("2026-12-04");
 
   const staticPages: MetadataRoute.Sitemap = [

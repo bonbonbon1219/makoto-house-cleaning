@@ -706,6 +706,7 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/works/toilet-cleaning", label: "トイレクリーニングの施工事例を見る" },
       { href: "/column/toilet-black-stain-urine-scale", label: "トイレの黒ずみ・尿石が落ちない理由を読む" },
       { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },
       { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
