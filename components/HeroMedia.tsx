@@ -33,7 +33,7 @@ const SLIDES: Slide[] = [
   },
 ];
 
-const INTERVAL_MS = 6000;
+const INTERVAL_MS = 4200;
 
 export function HeroMedia() {
   const [active, setActive] = useState(0);
@@ -46,8 +46,8 @@ export function HeroMedia() {
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", onChange);
 
-    // 初期表示（LCP）を邪魔しないよう、2枚目以降は少し遅らせて読み込む
-    const timer = window.setTimeout(() => setReady(true), 2200);
+    // 初期表示（LCP）を邪魔しないよう、2枚目以降は1秒後から先読みする
+    const timer = window.setTimeout(() => setReady(true), 1000);
 
     return () => {
       mq.removeEventListener("change", onChange);
@@ -79,7 +79,8 @@ export function HeroMedia() {
                 alt=""
                 fill
                 priority={index === 0}
-                quality={index === 0 ? 75 : 65}
+                loading="eager"
+                quality={index === 0 ? 75 : 68}
                 sizes="100vw"
                 className={styles.image}
                 style={{ objectPosition: slide.position }}
