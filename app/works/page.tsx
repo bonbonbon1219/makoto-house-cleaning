@@ -9,7 +9,7 @@ import styles from "./works.module.css";
 
 const title = "施工事例・作業実績（福岡市周辺）";
 const description =
-  "福岡市・春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市のエアコン洗浄・レンジフード・浴室・空室クリーニングの施工事例。現場の実写真で仕上がりを確認できます。";
+  "福岡市・春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市のエアコン洗浄・レンジフード・浴室・空室クリーニングの施工事例。作業後の写真で仕上がりを確認できます。";
 
 export const metadata: Metadata = {
   title,
@@ -105,7 +105,7 @@ export default function WorksPage() {
           <header className={styles.hero}>
             <p className={styles.kicker}>Works</p>
             <h1>{title}</h1>
-            <p className={styles.catch}>現場の実写真で、洗い上がりの状態をそのまま残しています。</p>
+            <p className={styles.catch}>エアコン・レンジフード・浴室・空室の作業後写真を掲載しています。</p>
             <p className={styles.lead}>
               {site.areas.join("・")}
               で行ったエアコン洗浄、レンジフード、浴室、空室クリーニングの作業後写真です。個人が特定できる情報は載せていません。料金の目安は各事例、または
@@ -113,8 +113,8 @@ export default function WorksPage() {
               から確認できます。
             </p>
             <ul className={styles.points}>
-              <li>現場の実写真</li>
-              <li>作業後の仕上がり中心</li>
+              <li>作業後の写真</li>
+              <li>仕上がりを確認できる事例</li>
               <li>住所・氏名は非公開</li>
             </ul>
             <div className={styles.actions}>

@@ -306,8 +306,8 @@ export function Contact() {
           <p className={styles.kicker}>Contact</p>
           <h2 className={styles.title}>お問い合わせ・無料相談</h2>
           <p className={styles.lead}>
-            右側（スマホでは下）のフォームからそのまま送信できます。メニュー・台数・ご希望日が分かるとスムーズです。
-            エアコンの型番や汚れ箇所の写真があると、よりスムーズにご案内できます。
+            右側（スマホでは下）のフォームからそのまま送信できます。メニュー・台数・ご希望日が分かるとご案内が早いです。
+            エアコンの型番や汚れ箇所の写真があればあわせてお送りください。
           </p>
 
           <div className={styles.direct}>
@@ -412,7 +412,7 @@ export function Contact() {
           <div className={styles.field}>
             <span id={photosHelpId}>写真（任意）</span>
             <p className={styles.fieldHelp}>
-              エアコンのメーカー・型番シールや、クリーニング箇所の写真があるとスムーズです。jpg / png /
+              エアコンのメーカー・型番シールや、クリーニング箇所の写真があると確認が早くなります。jpg / png /
               webp、最大{MAX_PHOTOS}枚。送信時に自動で軽量化します。
             </p>
             <div className={styles.photoActions}>

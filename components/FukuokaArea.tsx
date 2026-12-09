@@ -42,7 +42,7 @@ const wards = [
   {
     id: "chuo",
     title: "中央区",
-    body: "天神・薬院・大濠周辺など、集合住宅と店舗が混在するエリアです。壁掛けのほか業務用エアコン、退去後の空室清掃の依頼があります。共用部ルールと駐車場所の確認がスムーズな当日につながります。",
+    body: "天神・薬院・大濠周辺など、集合住宅と店舗が混在するエリアです。壁掛けのほか業務用エアコン、退去後の空室清掃の依頼があります。共用部のルールと駐車場所を事前に確認しておくと当日が早いです。",
   },
   {
     id: "minami",
@@ -330,7 +330,7 @@ export function FukuokaArea() {
               <Link href="/services/bathroom-cleaning">福岡市の浴室クリーニング料金・作業範囲</Link>
               、トイレ単体は
               <Link href="/services/toilet-cleaning">福岡市のトイレクリーニング料金・作業範囲</Link>
-              、作業後の実写真は
+              、作業後の写真は
               <Link href="/works">施工事例</Link>
               で確認できます。
             </p>
@@ -394,7 +394,7 @@ export function FukuokaArea() {
             {fukuokaWorks.length > 0 ? (
               <>
                 <p className={styles.intro}>
-                  福岡市周辺で行った作業後の実写真です。個人が特定できる住所は載せていません。事例は順次追加します。
+                  福岡市周辺で行った作業後の写真です（個人を特定できる住所は載せていません）。
                 </p>
                 <div className={styles.workCards}>
                   {fukuokaWorks.map((item) => (

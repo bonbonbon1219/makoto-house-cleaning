@@ -39,14 +39,14 @@ export default function ServicesIndexPage() {
         <p className={styles.intro}>
           退去後の空室清掃、原状回復の洗浄、エアコンとレンジフードの分解洗浄は
           <Link href="/business">管理会社・オーナー様向けのページ</Link>
-          からご相談ください。金額は物件ごとに見積もりし、ページには出していません。
+          からご相談ください。物件ごとに個別でお見積りします。
         </p>
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
         <h2 id="works-title">施工事例・お役立ちコラム</h2>
         <p className={styles.intro}>
-          作業後の実写真は
+          作業後の写真は
           <Link href="/works">施工事例・作業実績</Link>
           、臭い・油汚れ・退去時のポイントは
           <Link href="/column">お役立ちコラム</Link>

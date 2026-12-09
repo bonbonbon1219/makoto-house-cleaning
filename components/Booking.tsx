@@ -518,7 +518,7 @@ export function Booking() {
                   <div className={styles.label}>
                     <span id={photosHelpId}>写真（任意）</span>
                     <p className={styles.fieldHelp}>
-                      型番シールや汚れ箇所の写真があるとスムーズです。jpg / png / webp、最大{MAX_PHOTOS}
+                      型番シールや汚れ箇所の写真があると確認が早くなります。jpg / png / webp、最大{MAX_PHOTOS}
                       枚。送信時に自動で軽量化します。
                     </p>
                     <div className={styles.photoActions}>
