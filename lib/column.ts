@@ -1,3 +1,5 @@
+import { stripInlineLinks } from "@/lib/inlineLinks";
+
 export const columnCategories = [
   { id: "all", label: "すべて" },
   { id: "aircon", label: "エアコン" },
@@ -78,7 +80,7 @@ export function plainTextLength(article: ColumnArticle) {
     }),
     ...article.faqs.flatMap((faq) => [faq.q, faq.a]),
   ];
-  return parts.join("").replace(/\s+/g, "").length;
+  return stripInlineLinks(parts.join("")).replace(/\s+/g, "").length;
 }
 
 /** 日本語の読了目安（約500字/分） */

@@ -8,6 +8,7 @@ import { LinkedText } from "@/components/LinkedText";
 import { categoryLabel, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
+import { stripInlineLinks } from "@/lib/inlineLinks";
 import { site } from "@/lib/site";
 import styles from "../column.module.css";
 
@@ -100,7 +101,7 @@ export default async function ColumnArticlePage({ params }: Props) {
           mainEntity: article.faqs.map((item) => ({
             "@type": "Question",
             name: faqQuestion(item.q),
-            acceptedAnswer: { "@type": "Answer", text: item.a },
+            acceptedAnswer: { "@type": "Answer", text: stripInlineLinks(item.a) },
           })),
         }
       : null;
@@ -174,7 +175,7 @@ export default async function ColumnArticlePage({ params }: Props) {
             </details>
 
             <div className={`content-measure ${styles.articleBody}`}>
-              <ColumnBlocks blocks={article.blocks} />
+              <ColumnBlocks blocks={article.blocks} currentPath={`/column/${article.slug}`} />
 
               <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
                 <h2 id="faq-title">よくある疑問</h2>

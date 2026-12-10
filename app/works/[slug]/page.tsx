@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { LinkedText } from "@/components/LinkedText";
 import { faqQuestion } from "@/lib/faq";
+import { stripInlineLinks } from "@/lib/inlineLinks";
 import { imageLicenseFields } from "@/lib/imageMeta";
 import { site } from "@/lib/site";
 import { getWorkCase, workCases } from "@/lib/works";
@@ -106,7 +108,7 @@ export default async function WorkCasePage({ params }: Props) {
     mainEntity: item.faqs.map((faq) => ({
       "@type": "Question",
       name: faqQuestion(faq.q),
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+      acceptedAnswer: { "@type": "Answer", text: stripInlineLinks(faq.a) },
     })),
   };
 
@@ -188,7 +190,7 @@ export default async function WorkCasePage({ params }: Props) {
                 <h2 id={section.heading}>{section.heading}</h2>
                 {section.paragraphs?.map((paragraph) => (
                   <p key={paragraph} className={styles.intro}>
-                    {paragraph}
+                    <LinkedText text={paragraph} currentPath={`/works/${item.slug}`} />
                   </p>
                 ))}
                 {section.bullets?.length ? (
@@ -210,7 +212,9 @@ export default async function WorkCasePage({ params }: Props) {
                 return (
                   <section key={q}>
                     <h3>{q}</h3>
-                    <p>{faq.a}</p>
+                    <p>
+                      <LinkedText text={faq.a} currentPath={`/works/${item.slug}`} />
+                    </p>
                   </section>
                 );
               })}

@@ -1,16 +1,21 @@
 import Link from "next/link";
 import type { ColumnBlock } from "@/lib/column";
+import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import styles from "@/app/column/column.module.css";
 
-export function ColumnBlocks({ blocks }: { blocks: ColumnBlock[] }) {
+export function ColumnBlocks({ blocks, currentPath }: { blocks: ColumnBlock[]; currentPath?: string }) {
   return (
     <div className={`${styles.prose} content-headings`}>
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
         switch (block.type) {
           case "p":
-            return <p key={key}>{block.text}</p>;
+            return (
+              <p key={key}>
+                <LinkedText text={block.text} currentPath={currentPath} />
+              </p>
+            );
           case "h2":
             return (
               <h2 key={key} id={block.id}>

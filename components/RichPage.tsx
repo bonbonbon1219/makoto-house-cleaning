@@ -15,6 +15,7 @@ import {
 } from "@/lib/seoContent";
 import { columnsForService } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
+import { stripInlineLinks } from "@/lib/inlineLinks";
 import { site } from "@/lib/site";
 import { worksForService } from "@/lib/works";
 import styles from "./RichPage.module.css";
@@ -175,7 +176,7 @@ export function RichLayout({
   );
 }
 
-function ContentSection({ section }: { section: SeoSection }) {
+function ContentSection({ section, currentPath }: { section: SeoSection; currentPath: string }) {
   if (isContactOnly(section)) return null;
   const pieces = (section.paragraphs ?? []).map(flowFromParagraph);
   const steps = pieces.flatMap((piece) => piece.steps ?? []);
@@ -187,7 +188,7 @@ function ContentSection({ section }: { section: SeoSection }) {
       <h2 id={section.heading}>{section.heading}</h2>
       {paragraphs.map((text) => (
         <p key={text} className={styles.intro}>
-          <LinkedText text={text} />
+          <LinkedText text={text} currentPath={currentPath} />
         </p>
       ))}
       {steps.length ? (
@@ -245,7 +246,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
           mainEntity: faqs.map((item) => ({
             "@type": "Question",
             name: faqQuestion(item.q),
-            acceptedAnswer: { "@type": "Answer", text: item.a },
+            acceptedAnswer: { "@type": "Answer", text: stripInlineLinks(item.a) },
           })),
         }
       : null;
@@ -267,7 +268,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       jsonLd={[serviceLd, ...(faqLd ? [faqLd] : [])]}
     >
       {page.sections.map((section) => (
-        <ContentSection key={section.heading} section={section} />
+        <ContentSection key={section.heading} section={section} currentPath={path} />
       ))}
 
       {faqs.length > 0 ? (

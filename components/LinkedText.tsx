@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { INLINE_LINK_PATTERN } from "@/lib/inlineLinks";
 
 type LinkRule = {
   phrase: string;
@@ -25,13 +26,37 @@ type Props = {
   currentPath?: string;
 };
 
+function parseInlineLinks(text: string, usedHrefs: Set<string>, currentPath?: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK_PATTERN)) {
+    const [whole, anchor, href] = match;
+    const start = match.index ?? 0;
+    if (start > last) nodes.push(text.slice(last, start));
+    if (href === currentPath || usedHrefs.has(href)) {
+      nodes.push(anchor);
+    } else {
+      usedHrefs.add(href);
+      nodes.push(
+        <Link key={`inline-${href}-${start}`} href={href} className="text-link">
+          {anchor}
+        </Link>,
+      );
+    }
+    last = start + whole.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
 /**
  * 本文・FAQ回答内のサイト内ページ言及を自然な内部リンクに変換する。
+ * `[アンカー](/path)` の明示リンクを先に処理し、残りの文字列に定型フレーズのリンクを当てる。
  * 1段落・1回答につき同じ href は最大1回まで。
  */
 export function LinkedText({ text, currentPath }: Props) {
   const usedHrefs = new Set<string>();
-  let nodes: ReactNode[] = [text];
+  let nodes: ReactNode[] = parseInlineLinks(text, usedHrefs, currentPath);
 
   for (const rule of RULES) {
     if (currentPath && rule.href === currentPath) continue;

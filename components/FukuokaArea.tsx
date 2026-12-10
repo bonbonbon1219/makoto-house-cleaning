@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { faqQuestion } from "@/lib/faq";
 import { areaServiceLinks, fukuokaAreaServed } from "@/lib/seoContent";
@@ -12,7 +13,7 @@ const title = "福岡市のエアコン・ハウスクリーニング";
 const requests = [
   {
     title: "カビ臭い、冷えが弱い",
-    body: "使い始めにカビ臭い、以前より冷えが弱い、フィルターは掃除しているのにすぐ汚れる、という相談が多いです。",
+    body: "使い始めにカビ臭い、以前より冷えが弱い、フィルターは掃除しているのにすぐ汚れる、という相談が多いです。分解して洗ったあとの内部は[エアコンクリーニングの施工事例](/works/aircon-cleaning)に写真を載せています。",
   },
   {
     title: "西区・早良区の戸建て",
@@ -24,7 +25,7 @@ const requests = [
   },
   {
     title: "換気扇や浴室も同じ日",
-    body: "キッチンの換気扇や浴室を、エアコンと同じ日に頼むこともあります。",
+    body: "キッチンの換気扇や浴室を、エアコンと同じ日に頼むこともあります。換気扇を外して洗った仕上がりは[レンジフード・キッチンの施工事例](/works/range-hood)で見られます。",
   },
 ] as const;
 
@@ -260,7 +261,9 @@ export function FukuokaArea() {
               {requests.map((item) => (
                 <section key={item.title} className={styles.card}>
                   <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+                  <p>
+                    <LinkedText text={item.body} currentPath="/areas/fukuoka" />
+                  </p>
                 </section>
               ))}
             </div>

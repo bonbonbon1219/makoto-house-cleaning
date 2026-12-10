@@ -191,7 +191,7 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     },
     {
       type: "p",
-      text: "対応エリアは福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市です。浴室の施工事例も、水回りをまとめるときの参考になります。",
+      text: "対応エリアは福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市です。フチ裏や手洗い部を洗ったあとの写真は、[トイレクリーニングの施工事例](/works/toilet-cleaning)に載せています。",
     },
     {
       type: "cta",
@@ -208,7 +208,7 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     },
     {
       q: "塩素系洗剤とクエン酸は一緒に使っても大丈夫ですか？",
-      a: "いいえ。混ぜると有毒ガスが発生する危険があります。種類を変えるときは、前の洗剤をしっかり流してからにしてください。",
+      a: "混ぜると有毒ガスが発生する危険があるため、一緒には使わないでください。種類を変えるときは、前の洗剤をしっかり流してからにしてください。",
     },
     {
       q: "トイレと浴室を同じ日に頼むと安くなりますか？",
@@ -223,6 +223,7 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     { href: "/services/toilet-cleaning", label: "福岡市のトイレクリーニングの作業範囲・料金を見る" },
     { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニングの作業範囲・料金を見る" },
     { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
+    { href: "/works/toilet-cleaning", label: "トイレクリーニングの施工事例を見る" },
     { href: "/works/bathroom", label: "水回り（浴室）の施工事例を見る" },
     { href: "/#estimate", label: "かんたん自動見積で合計目安を出す" },
     { href: "/booking", label: "オンライン予約で希望日の空きを確認する" },
