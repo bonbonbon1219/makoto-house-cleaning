@@ -4,7 +4,7 @@ export const windowSashScreenCleaning: ColumnArticle = {
   slug: "window-sash-screen-cleaning",
   category: "window",
   title: "窓ガラス・サッシ・網戸の汚れが落ちない理由と掃除のコツ",
-  metaTitle: "窓ガラス・サッシ・網戸の掃除方法｜黄砂・結露カビの落とし方と料金目安（福岡市）",
+  metaTitle: "窓ガラス・サッシ・網戸の掃除方法｜黄砂・結露カビ対策",
   description:
     "福岡市周辺で多い黄砂・砂埃・結露カビによる窓ガラス・サッシ・網戸の汚れ。自分で落とせる範囲と失敗しやすいポイント、業者に頼むときの料金目安（掃き出し窓5,000円・腰高窓2,000円・小窓1,500円）を現場目線でまとめました。",
   publishedAt: "2026-12-10",
