@@ -12,6 +12,7 @@ const itemHref: Record<string, string> = {
   "コンロまわり油汚れ除去": "/services/range-hood",
   "浴室クリーニング": "/services/bathroom-cleaning",
   "トイレクリーニング": "/services/toilet-cleaning",
+  "窓ガラス・サッシ・網戸クリーニング": "/services/window-cleaning",
   "洗面台まわり": "/services/house-cleaning",
   "洗濯パンまわり": "/services/house-cleaning",
   "バルコニー清掃": "/services/house-cleaning",

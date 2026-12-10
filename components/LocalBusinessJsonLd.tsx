@@ -98,6 +98,14 @@ export function LocalBusinessJsonLd() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            name: "窓ガラス・サッシ・網戸クリーニング",
+            url: "https://makoto-hk.com/services/window-cleaning",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
             name: "ハウスクリーニング一式",
             url: "https://makoto-hk.com/services/house-cleaning",
           },
