@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnBlocks } from "@/components/ColumnBlocks";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { LinkedText } from "@/components/LinkedText";
 import { categoryLabel, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
@@ -183,7 +184,9 @@ export default async function ColumnArticlePage({ params }: Props) {
                     return (
                       <details key={q} className={styles.faqItem}>
                         <summary>{q}</summary>
-                        <p>{item.a}</p>
+                        <p>
+                          <LinkedText text={item.a} currentPath={`/column/${article.slug}`} />
+                        </p>
                       </details>
                     );
                   })}

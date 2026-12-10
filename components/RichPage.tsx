@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { LinkedText } from "@/components/LinkedText";
 import { RelatedColumns } from "@/components/RelatedColumns";
 import {
   areaServiceLinks,
@@ -186,7 +187,7 @@ function ContentSection({ section }: { section: SeoSection }) {
       <h2 id={section.heading}>{section.heading}</h2>
       {paragraphs.map((text) => (
         <p key={text} className={styles.intro}>
-          {text}
+          <LinkedText text={text} />
         </p>
       ))}
       {steps.length ? (
@@ -278,7 +279,9 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
               return (
                 <details key={q} className={styles.faqItem}>
                   <summary>{q}</summary>
-                  <p>{item.a}</p>
+                  <p>
+                    <LinkedText text={item.a} currentPath={`${parent.href}/${page.slug}`} />
+                  </p>
                 </details>
               );
             })}
