@@ -2,7 +2,7 @@ import type { ColumnArticle } from "@/lib/column";
 
 export const windowSashScreenCleaning: ColumnArticle = {
   slug: "window-sash-screen-cleaning",
-  category: "bathroom",
+  category: "window",
   title: "窓ガラス・サッシ・網戸の汚れが落ちない理由と掃除のコツ",
   metaTitle: "窓ガラス・サッシ・網戸の掃除方法｜黄砂・結露カビの落とし方と料金目安（福岡市）",
   description:

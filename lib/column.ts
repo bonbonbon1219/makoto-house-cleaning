@@ -4,6 +4,7 @@ export const columnCategories = [
   { id: "kitchen", label: "換気扇・キッチン" },
   { id: "bathroom", label: "浴室・水回り" },
   { id: "vacant", label: "退去・法人向け" },
+  { id: "window", label: "窓・サッシ" },
 ] as const;
 
 export type ColumnCategoryId = Exclude<(typeof columnCategories)[number]["id"], "all">;
