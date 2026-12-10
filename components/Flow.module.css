@@ -30,15 +30,28 @@
 
 .num {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 3.1rem;
+  height: 3.1rem;
   border-radius: 50%;
   background: var(--teal);
   color: #fff;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.95rem;
+  line-height: 1;
+  gap: 0.12rem;
+}
+
+.numLabel {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.88;
+}
+
+.numValue {
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
