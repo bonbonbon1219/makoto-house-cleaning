@@ -6,6 +6,7 @@ import { fukuokaMoveOutCleaningChecklist } from "./fukuoka-move-out-cleaning-che
 import { osoujiAirconCleaningNeeded } from "./osouji-aircon-cleaning-needed";
 import { rangeHoodSiroccoFanCleaning } from "./range-hood-sirocco-fan-cleaning";
 import { toiletBlackStainUrineScale } from "./toilet-black-stain-urine-scale";
+import { windowSashScreenCleaning } from "./window-sash-screen-cleaning";
 
 export const columnArticles: ColumnArticle[] = [
   airconSmellCausesAndFix,
@@ -15,6 +16,7 @@ export const columnArticles: ColumnArticle[] = [
   bathroomMirrorScaleRemoval,
   bathtubApronMoldCleaning,
   toiletBlackStainUrineScale,
+  windowSashScreenCleaning,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
 
 export function getColumnArticle(slug: string) {

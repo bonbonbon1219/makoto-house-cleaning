@@ -920,6 +920,7 @@ export const servicePages: SeoPage[] = [
       },
     ],
     related: [
+      { href: "/column/window-sash-screen-cleaning", label: "窓ガラス・サッシ・網戸の掃除のコツと料金目安を読む" },
       { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
       { href: "/services/range-hood", label: "レンジフード・換気扇分解洗浄の料金を見る" },
       { href: "/services/bathroom-cleaning", label: "福岡市の浴室クリーニング料金・作業範囲を見る" },

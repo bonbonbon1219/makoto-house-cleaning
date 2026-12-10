@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-10-20");
   const refreshed = new Date("2026-12-10");
   const worksUpdated = new Date("2026-12-10");
-  const columnUpdated = new Date("2026-12-04");
+  const columnUpdated = new Date("2026-12-10");
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified, changeFrequency: "weekly", priority: 1 },
