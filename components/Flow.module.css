@@ -2,49 +2,51 @@
   background: var(--paper);
 }
 
-.mood {
-  margin: 0 0 1.5rem;
-  padding: 0;
-  min-width: 0;
-}
-
-.moodImg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  background: var(--fog);
-}
-
-.mood figcaption {
-  margin: 0.55rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-  line-height: 1.6;
-}
-
 .list {
   display: grid;
-  gap: 0;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
 .item {
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem 1.6rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(8, 22, 26, 0.05);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
 }
 
 .num {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.arrow {
+  display: none;
   color: var(--teal);
-  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
 }
 
 .title {
@@ -57,41 +59,29 @@
 .text {
   margin: 0.6rem 0 0;
   color: var(--ink-soft);
-  max-width: 26rem;
   line-height: 1.8;
 }
 
 @media (min-width: 900px) {
   .list {
     grid-template-columns: repeat(4, 1fr);
-    border-top: none;
+    gap: 1.1rem;
   }
 
-  .item {
-    padding: 0 1.5rem 0 0;
-    border-bottom: none;
-    border-right: 1px solid var(--line);
-    position: relative;
-  }
-
-  .item:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .item::before {
-    content: "";
+  .arrow {
+    display: block;
     position: absolute;
-    top: 0.45rem;
-    right: 0;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--teal);
-    transform: translateX(50%);
+    top: 2.1rem;
+    right: -1.45rem;
+    z-index: 1;
+    width: 1.8rem;
+    text-align: center;
+    color: var(--teal);
+    font-size: 1.1rem;
+    line-height: 1;
   }
 
-  .item:last-child::before {
+  .item:last-child .arrow {
     display: none;
   }
 }

@@ -1,4 +1,3 @@
-import { OptimizedImage } from "@/components/OptimizedImage";
 import { flowSteps } from "@/lib/site";
 import styles from "./Flow.module.css";
 
@@ -12,21 +11,17 @@ export function Flow() {
           <p className="section-lead">初めての方も、この4ステップで完了します。</p>
         </div>
 
-        <figure className={styles.mood}>
-          <OptimizedImage
-            src="/illustrations/home-flow.jpg"
-            alt="訪問清掃の準備を示す説明用イラスト"
-            width={1280}
-            height={720}
-            className={styles.moodImg}
-            sizes="(max-width: 900px) 100vw, 1100px"
-          />
-        </figure>
-
         <ol className={styles.list}>
-          {flowSteps.map((step) => (
+          {flowSteps.map((step, index) => (
             <li key={step.step} className={styles.item}>
-              <span className={styles.num}>{step.step}</span>
+              <div className={styles.head}>
+                <span className={styles.num}>{step.step}</span>
+                {index < flowSteps.length - 1 ? (
+                  <span className={styles.arrow} aria-hidden="true">
+                    →
+                  </span>
+                ) : null}
+              </div>
               <h3 className={styles.title}>{step.title}</h3>
               <p className={styles.text}>{step.text}</p>
             </li>
