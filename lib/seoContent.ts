@@ -115,6 +115,8 @@ export const areaPages: SeoPage[] = [
     h1: "春日市のエアコン・ハウスクリーニング",
     lead:
       "春日市は拠点の那珂川市に隣接しているため、日程を調整しやすいエリアです。住宅街での複数台エアコンや、キッチンまわりの同時依頼が多い地域です。",
+    pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "レンジフード 9,900円〜", "水回り2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
       {
         heading: "春日市で選ばれる理由",
@@ -153,8 +155,13 @@ export const areaPages: SeoPage[] = [
     related: [
       { href: "/areas/nakagawa", label: "那珂川市の対応" },
       { href: "/areas/onojo", label: "大野城市の対応" },
-      { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
-      { href: "/#contact", label: "お問い合わせ" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
+      { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/works", label: "施工事例・作業実績" },
+      { href: "/booking", label: "オンライン予約で空き日を確認する" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
     ],
   },
   {
@@ -213,6 +220,8 @@ export const areaPages: SeoPage[] = [
     h1: "大野城市のエアコン・ハウスクリーニング",
     lead:
       "大野城市は那珂川市・春日市に隣接し、JR沿線の住宅地からのご依頼が多いエリアです。複数台の壁掛けエアコンをまとめて頼むケースが中心です。",
+    pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "レンジフード 9,900円〜", "水回り2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
       {
         heading: "大野城市での作業イメージ",
@@ -241,8 +250,13 @@ export const areaPages: SeoPage[] = [
     related: [
       { href: "/areas/dazaifu", label: "太宰府市の対応" },
       { href: "/areas/kasuga", label: "春日市の対応" },
-      { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
-      { href: "/#contact", label: "お問い合わせ" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
+      { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/works", label: "施工事例・作業実績" },
+      { href: "/booking", label: "オンライン予約で空き日を確認する" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
     ],
   },
   {
@@ -253,6 +267,8 @@ export const areaPages: SeoPage[] = [
     h1: "太宰府市のエアコン・ハウスクリーニング",
     lead:
       "太宰府市は住宅地と観光地が近いため、一般家庭のエアコン依頼に加え、店舗の換気まわりのご相談も受けています。道幅や駐車の条件を先に共有いただけると安心です。",
+    pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "レンジフード 9,900円〜", "水回り2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
       {
         heading: "太宰府市で気をつけていること",
@@ -282,8 +298,13 @@ export const areaPages: SeoPage[] = [
     related: [
       { href: "/areas/chikushino", label: "筑紫野市の対応" },
       { href: "/areas/onojo", label: "大野城市の対応" },
-      { href: "/services/range-hood", label: "レンジフード分解洗浄詳細" },
-      { href: "/#contact", label: "お問い合わせ" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
+      { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/works", label: "施工事例・作業実績" },
+      { href: "/booking", label: "オンライン予約で空き日を確認する" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
     ],
   },
   {
@@ -294,12 +315,14 @@ export const areaPages: SeoPage[] = [
     h1: "筑紫野市のエアコン・ハウスクリーニング",
     lead:
       "筑紫野市は太宰府市・那珂川市に近く、二日市駅周辺のマンションや郊外の一戸建てからの依頼に対応します。日程は近隣エリアと合わせて調整しやすい地域です。",
+    pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "レンジフード 9,900円〜", "水回り2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
       {
         heading: "筑紫野市での対応範囲",
         paragraphs: [
           "二日市・筑紫・原田・山家など、市内各所へ伺います。郊外で目印が分かりにくい場合は、マンション名・アパート名や地図アプリの共有があると助かります。",
-          "一戸建てでは室外機まわりの作業スペース確保、マンションでは共用部ルールの確認がポイントです。",
+          "一戸建てではエアコン真下の作業スペース確保、マンションでは共用部ルールの確認がポイントです。",
         ],
       },
       {
@@ -320,8 +343,13 @@ export const areaPages: SeoPage[] = [
     related: [
       { href: "/areas/dazaifu", label: "太宰府市の対応" },
       { href: "/areas/kasuga", label: "春日市の対応" },
-      { href: "/#pricing", label: "料金・かんたん自動見積" },
-      { href: "/#contact", label: "お問い合わせ" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
+      { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/works", label: "施工事例・作業実績" },
+      { href: "/booking", label: "オンライン予約で空き日を確認する" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
     ],
   },
   {
@@ -332,6 +360,8 @@ export const areaPages: SeoPage[] = [
     h1: "糸島市のエアコン・ハウスクリーニング",
     lead:
       "糸島市は拠点から距離があるため、前原エリアを中心に日程を合わせたうえで伺います。海沿いや郊外の戸建てでは、駐車できる場所を事前に教えていただけると助かります。",
+    pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "キッチン全体 16,500円〜", "水回り2件以上で2,000円引き"],
+    secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
       {
         heading: "糸島市でお願いしたいこと",
@@ -364,9 +394,14 @@ export const areaPages: SeoPage[] = [
     ],
     related: [
       { href: "/areas/fukuoka", label: "福岡市の対応" },
-      { href: "/services/aircon-cleaning", label: "エアコンクリーニング詳細" },
-      { href: "/services/house-cleaning", label: "ハウスクリーニング詳細" },
-      { href: "/#contact", label: "お問い合わせ" },
+      { href: "/services/aircon-cleaning", label: "エアコンクリーニングの料金・機種を見る" },
+      { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
+      { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
+      { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/services/house-cleaning", label: "ハウスクリーニング一式のメニューを見る" },
+      { href: "/works", label: "施工事例・作業実績" },
+      { href: "/booking", label: "オンライン予約で空き日を確認する" },
+      { href: "/#estimate", label: "料金・かんたん自動見積" },
     ],
   },
 ];
