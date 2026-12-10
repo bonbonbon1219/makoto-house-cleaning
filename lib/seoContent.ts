@@ -841,6 +841,12 @@ export const servicePages: SeoPage[] = [
     h1: "窓ガラス・サッシ・網戸クリーニング",
     lead:
       "福岡市7区・春日市・那珂川市など周辺エリアに対応しています。黄砂や砂埃で曇った窓ガラス、溝に溜まった泥や結露カビ、黒ずんだ網戸までまとめて洗い上げます。",
+    illustration: {
+      src: "/illustrations/svc-window-cleaning.jpg",
+      alt: "掃き出し窓のガラス・サッシ・網戸がきれいに透き通った日本のリビング",
+      width: 1024,
+      height: 576,
+    },
     pricePoints: [
       "掃き出し窓 1枠 5,000円",
       "腰高窓 1枠 2,000円",
