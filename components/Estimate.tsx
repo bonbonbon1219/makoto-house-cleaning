@@ -24,7 +24,10 @@ function initialQty(): QtyState {
 
 function priceLabel(item: (typeof estimateItems)[number]) {
   const amount = item.unitPrice.toLocaleString("ja-JP");
-  return item.pricingType === "wallAc" ? `${amount}円` : `${amount}円〜`;
+  if (item.pricingType === "wallAc" || item.pricingType === "window") {
+    return `${amount}円`;
+  }
+  return `${amount}円〜`;
 }
 
 function ItemRow({
@@ -86,6 +89,8 @@ export function Estimate() {
     let totalSets = 0;
     let wallAcQty = 0;
     let otherQty = 0;
+    let windowQty = 0;
+    let windowSubtotal = 0;
     const lines: { id: string; name: string; qty: number; amount: number; detail: string }[] = [];
     const kitchenQty = qty.kitchen ?? 0;
 
@@ -94,9 +99,9 @@ export function Estimate() {
 
       const n = qty[item.id] ?? 0;
       if (n <= 0) continue;
-      totalSets += n;
 
       if (item.pricingType === "wallAc") {
+        totalSets += n;
         wallAcQty += n;
         const amount = calcWallAcTotal(n);
         subtotal += amount;
@@ -110,7 +115,20 @@ export function Estimate() {
               ? `基本 ${yen(estimateRules.wallAcFirst)}`
               : `1台目${yen(estimateRules.wallAcFirst)}＋2台目以降${yen(estimateRules.wallAcExtra)}×${n - 1}`,
         });
+      } else if (item.pricingType === "window") {
+        windowQty += n;
+        const amount = item.unitPrice * n;
+        windowSubtotal += amount;
+        subtotal += amount;
+        lines.push({
+          id: item.id,
+          name: item.name,
+          qty: n,
+          amount,
+          detail: `${yen(item.unitPrice)} × ${n}枠`,
+        });
       } else {
+        totalSets += n;
         otherQty += n;
         const amount = item.unitPrice * n;
         subtotal += amount;
@@ -131,6 +149,12 @@ export function Estimate() {
     const discount = calcSetDiscount(totalSets, hasNonWallAc);
     const total = Math.max(0, subtotal - discount);
 
+    const nonWindowQty = wallAcQty + otherQty;
+    const windowMinShortfall =
+      windowQty > 0 && nonWindowQty === 0 && windowSubtotal < estimateRules.windowOnlyMin
+        ? estimateRules.windowOnlyMin - windowSubtotal
+        : 0;
+
     let discountLabel = "";
     if (discount === estimateRules.setDiscountTwo) {
       discountLabel = `2件以上で${yen(estimateRules.setDiscountTwo)}引き`;
@@ -138,7 +162,15 @@ export function Estimate() {
       discountLabel = "2台目から7,000円で計算しています";
     }
 
-    return { lines, subtotal, discount, discountLabel, total, totalSets };
+    return {
+      lines,
+      subtotal,
+      discount,
+      discountLabel,
+      total,
+      totalSets,
+      windowMinShortfall,
+    };
   }, [qty]);
 
   function update(id: string, next: number) {
@@ -203,8 +235,10 @@ export function Estimate() {
     ["wall-ac", "auto-ac", "ceiling-ac"].includes(item.id),
   );
   const wetItems = estimateItems.filter((item) => ["bath", "toilet"].includes(item.id));
+  const windowItems = estimateItems.filter((item) => item.group === "window");
   const kitchenParent = estimateItems.find((item) => item.id === "kitchen");
   const kitchenChild = estimateItems.find((item) => item.id === "range-hood");
+  const canProceed = summary.lines.length > 0 && summary.windowMinShortfall === 0;
 
   return (
     <section id="pricing" className={`section ${styles.section}`}>
@@ -257,6 +291,22 @@ export function Estimate() {
                 onChange={(next) => update(item.id, next)}
               />
             ))}
+
+            {windowItems.length > 0 ? (
+              <div className={styles.kitchenGroup}>
+                <p className={styles.groupLabel}>
+                  窓ガラス・サッシ・網戸（窓のみは5,000円〜／セット割対象外）
+                </p>
+                {windowItems.map((item) => (
+                  <ItemRow
+                    key={item.id}
+                    item={item}
+                    value={qty[item.id] ?? 0}
+                    onChange={(next) => update(item.id, next)}
+                  />
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <aside className={styles.summary} aria-live="polite">
@@ -298,6 +348,12 @@ export function Estimate() {
               </div>
             </dl>
 
+            {summary.windowMinShortfall > 0 ? (
+              <p className={styles.lock}>
+                窓のみのご依頼は合計5,000円〜です。あと{yen(summary.windowMinShortfall)}
+                分追加するか、エアコン・水回りなど他メニューと合わせてお選びください。
+              </p>
+            ) : null}
             {summary.discountLabel ? <p className={styles.note}>{summary.discountLabel}</p> : null}
             <p className={styles.note}>
               表示は税込です。汚れ・機種により変わる場合は、作業前にご説明します。
@@ -306,7 +362,7 @@ export function Estimate() {
               type="button"
               className={`btn btn-primary ${styles.cta}`}
               onClick={goBooking}
-              disabled={summary.lines.length === 0}
+              disabled={!canProceed}
             >
               この内容で予約する
             </button>
@@ -314,7 +370,7 @@ export function Estimate() {
               type="button"
               className={`btn ${styles.cta}`}
               onClick={goContact}
-              disabled={summary.lines.length === 0}
+              disabled={!canProceed}
             >
               この内容で問い合わせる
             </button>

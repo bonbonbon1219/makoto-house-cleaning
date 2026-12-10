@@ -202,12 +202,37 @@ export const estimateItems = [
     hint: "",
     group: "default" as const,
   },
+  {
+    id: "window-large",
+    name: "掃き出し窓（1枠）",
+    unitPrice: 5000,
+    pricingType: "window" as const,
+    hint: "床まである大きい窓（ガラス両面・サッシ・網戸）",
+    group: "window" as const,
+  },
+  {
+    id: "window-medium",
+    name: "腰高窓（1枠）",
+    unitPrice: 2000,
+    pricingType: "window" as const,
+    hint: "腰の高さから上の窓（ガラス両面・サッシ・網戸）",
+    group: "window" as const,
+  },
+  {
+    id: "window-small",
+    name: "小窓（1枠）",
+    unitPrice: 1500,
+    pricingType: "window" as const,
+    hint: "トイレ・浴室・階段などの小窓",
+    group: "window" as const,
+  },
 ] as const;
 
 export const estimateRules = {
   wallAcFirst: 8800,
   wallAcExtra: 7000,
   setDiscountTwo: 2000,
+  windowOnlyMin: 5000,
 } as const;
 
 export function calcWallAcTotal(qty: number) {
