@@ -93,6 +93,9 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <Link href="/search" className={styles.searchBtn} aria-label="サイト内検索" onClick={closeMenu}>
+            <SearchIcon />
+          </Link>
           <ThemeToggle />
           <a href={`tel:${site.phoneTel}`} className={styles.phone}>
             <span className={styles.phoneIcon} aria-hidden="true">
@@ -151,6 +154,14 @@ export function Header() {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link href="/search" className={styles.panelLink} onClick={closeMenu}>
+                      <span className={styles.iconWrap} aria-hidden="true">
+                        <SearchIcon />
+                      </span>
+                      <span>サイト内検索</span>
+                    </Link>
+                  </li>
                 </ul>
                 <a href={`tel:${site.phoneTel}`} className={styles.panelPhone} onClick={closeMenu}>
                   <PhoneIcon />
@@ -303,6 +314,15 @@ function CloseGlyph() {
   return (
     <svg viewBox="0 0 24 24" className={styles.menuGlyph}>
       <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={styles.icon} aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
