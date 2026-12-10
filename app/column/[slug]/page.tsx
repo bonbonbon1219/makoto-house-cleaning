@@ -61,22 +61,11 @@ export default async function ColumnArticlePage({ params }: Props) {
     dateModified: `${article.updatedAt}T09:00:00+09:00`,
     mainEntityOfPage: `https://makoto-hk.com/column/${article.slug}`,
     image: ["https://makoto-hk.com/brand/makoto-logo.png"],
-    author: [
-      {
-        "@type": "Organization",
-        name: site.brandFull,
-        url: "https://makoto-hk.com/",
-      },
-      {
-        "@type": "Person",
-        name: site.legal.representative.replace(/\s+/g, ""),
-        jobTitle: "代表",
-        worksFor: {
-          "@type": "Organization",
-          name: site.brandFull,
-        },
-      },
-    ],
+    author: {
+      "@type": "Organization",
+      name: site.brandFull,
+      url: "https://makoto-hk.com/",
+    },
     publisher: {
       "@type": "Organization",
       name: site.brandFull,
@@ -195,11 +184,14 @@ export default async function ColumnArticlePage({ params }: Props) {
               </section>
 
               <section className={`${styles.author} content-headings`} aria-labelledby="author-title">
-                <h2 id="author-title">この記事を書いた人・監修</h2>
+                <h2 id="author-title">この記事を書いた人</h2>
                 <p>
-                  真（Makoto）ハウスクリーニング（{site.areas[0]}周辺対応）。エアコン・レンジフードの分解洗浄を中心に、現場で洗浄・清掃を行っています。会社の方針は
+                  <strong>{site.brandJa}（那珂川市）</strong>
+                </p>
+                <p>
+                  代表を含むスタッフ4名が、{site.areas[0]}周辺の現場で作業しています。会社の情報は
                   <Link href="/about">会社概要</Link>
-                  をご覧ください。
+                  にまとめています。
                 </p>
               </section>
 
