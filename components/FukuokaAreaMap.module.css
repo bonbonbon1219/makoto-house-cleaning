@@ -1,0 +1,11 @@
+.figure {
+  margin: 0 0 2rem;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #dcecee;
+}

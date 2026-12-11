@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FukuokaAreaMap } from "@/components/FukuokaAreaMap";
 import { RichLayout } from "@/components/RichPage";
 import styles from "@/components/RichPage.module.css";
 import { areaPages } from "@/lib/seoContent";
@@ -31,6 +32,10 @@ export default function AreasIndexPage() {
         { label: "対応エリア" },
       ]}
     >
+      <div className="content-measure">
+        <FukuokaAreaMap />
+      </div>
+
       <section className={`${styles.section} content-headings`} aria-labelledby="city-title">
         <h2 id="city-title">市区町村別のご案内</h2>
         <div className={styles.cards}>
