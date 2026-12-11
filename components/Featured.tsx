@@ -27,10 +27,10 @@ export function Featured() {
 
         <figure className={styles.mood}>
           <OptimizedImage
-            src="/illustrations/home-featured.jpg"
-            alt="エアコンとレンジフードの分解洗浄を示す説明用イラスト"
-            width={1280}
-            height={720}
+            src="/illustrations/home-popular-ldk.jpg"
+            alt="レンジフード付きキッチンと壁掛けエアコンがある明るいリビングダイニング"
+            width={1024}
+            height={576}
             className={styles.moodImg}
             sizes="(max-width: 900px) 100vw, 1100px"
           />
