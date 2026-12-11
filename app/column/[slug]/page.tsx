@@ -23,6 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getColumnArticle(slug);
   if (!article) return {};
 
+  const image = article.eyecatch;
+  const ogImage = image
+    ? { url: image.src, width: image.width, height: image.height, alt: image.alt }
+    : { url: "/brand/makoto-logo.png", width: 512, height: 512, alt: site.brandFull };
+
   return {
     title: article.metaTitle,
     description: article.description,
@@ -33,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: `${article.publishedAt}T09:00:00+09:00`,
       modifiedTime: `${article.updatedAt}T09:00:00+09:00`,
-      images: [{ url: "/brand/makoto-logo.png", width: 512, height: 512, alt: site.brandFull }],
+      images: [ogImage],
     },
     twitter: {
-      card: "summary",
+      card: image ? "summary_large_image" : "summary",
       title: article.metaTitle,
       description: article.description,
-      images: ["/brand/makoto-logo.png"],
+      images: [image ? image.src : "/brand/makoto-logo.png"],
     },
   };
 }
@@ -60,7 +65,7 @@ export default async function ColumnArticlePage({ params }: Props) {
     datePublished: `${article.publishedAt}T09:00:00+09:00`,
     dateModified: `${article.updatedAt}T09:00:00+09:00`,
     mainEntityOfPage: `https://makoto-hk.com/column/${article.slug}`,
-    image: ["https://makoto-hk.com/brand/makoto-logo.png"],
+    image: [article.eyecatch ? `https://makoto-hk.com${article.eyecatch.src}` : "https://makoto-hk.com/brand/makoto-logo.png"],
     author: {
       "@type": "Organization",
       name: site.brandFull,
