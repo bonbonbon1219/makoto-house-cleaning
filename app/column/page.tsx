@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnList } from "@/components/ColumnList";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { columnArticles } from "@/lib/columns";
 import { site } from "@/lib/site";
 import styles from "./column.module.css";
@@ -85,6 +86,17 @@ export default function ColumnIndexPage() {
               <Link href="/booking">オンライン予約</Link>
               からどうぞ。
             </p>
+            <figure className={styles.eyecatch}>
+              <OptimizedImage
+                src="/illustrations/column-index-hero.jpg"
+                alt="エアコン・レンジフード・浴室の汚れに悩む女性のイメージ"
+                width={1024}
+                height={576}
+                className={styles.eyecatchImg}
+                sizes="(max-width: 900px) 100vw, 900px"
+                priority
+              />
+            </figure>
           </header>
 
           <ColumnList articles={columnArticles} />
