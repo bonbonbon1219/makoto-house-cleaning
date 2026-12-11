@@ -1,0 +1,54 @@
+---
+description: Google公式の画像SEOベストプラクティスとCore Web Vitalsに基づく画像ルール
+alwaysApply: true
+---
+
+# 画像SEO対策ルール（必須）
+
+このサイトに画像を載せるときは、Google 検索セントラル「Google 画像検索 SEO ベスト プラクティス」および web.dev の基準を満たすこと。
+
+## 1. HTMLでの埋め込みとクロール性
+
+- **標準の `<img>`（`OptimizedImage` / `next/image`）で表示する**。CSS の `background-image` は Google 画像検索のインデックス対象にならないため、意味のある写真・図解には使わない
+- インライン `<svg>` を使う場合は、必ず `role="img"` と `<title>`・`aria-labelledby` を付ける
+- 同じ画像を複数ページで使うときは、同じ URL で参照してキャッシュを再利用させる
+
+## 2. ファイル名（英語・ハイフン区切り・内容が分かる名前）
+
+- `IMG00023.jpg`・`image1.jpg`・日本語ファイル名のまま保存しない
+- 半角英小文字とハイフンで、被写体が分かる簡潔な名前にする
+  - 良い例：`svc-bathroom-cleaning.jpg`、`col-toilet-urine-scale.jpg`、`aircon-inside-after.jpg`
+- 拡張子は実際のファイル形式と一致させる
+
+## 3. 代替テキスト（`alt`）
+
+- **画面が見えない人にも内容が伝わる、具体的で簡潔な日本語**を書く
+- キーワードを不自然に羅列しない（スパム判定の対象）
+- 「イラスト」「イメージ」「実写ではありません」など制作都合の文言を入れない（`natural-japanese`）
+- 装飾だけのアイコン・ロゴ横の飾りなど、情報を持たない画像は `alt=""` にする
+- 画像がリンクになっている場合、`alt` がアンカーテキストとして扱われるため、リンク先の内容が分かる文にする
+- 画像は関連する本文のすぐ近くに配置する
+
+## 4. 優先画像（`og:image` と構造化データの `image`）
+
+Google 公式の指針どおり、ページを代表する画像を優先画像として指定する。
+
+- 記事やサービスに代表画像（`eyecatch` / `illustration` / `image`）がある場合は、**サイトのロゴ（`/brand/makoto-logo.png`）ではなく、そのページ固有の代表画像**を `og:image` と JSON-LD の `image` に指定する
+- テキストだらけの画像や極端な縦長・横長の画像は代表画像にしない
+- 施工事例写真（`/works/[slug]`）には `ImageObject` の `contentUrl`・`license`・`creditText`・`copyrightNotice`・`acquireLicensePage` を付ける（`lib/imageMeta.ts`）
+
+## 5. 速度・画質・Core Web Vitals（LCP / CLS）
+
+- **形式と配信**：`next.config.ts` の `formats: ["image/avif", "image/webp"]` により、`OptimizedImage` 経由で AVIF → WebP → JPEG/PNG を自動配信する
+- **`qualities` の制限**：`next.config.ts` に登録済みの品質値（`68, 70, 75, 78, 85, 90, 92`）以外は指定しない（400エラーになる）
+- **CLS 防止**：すべての画像に実際の縦横比と一致する `width` と `height` を必ず指定し、CSS は `width: 100%; height: auto` にする
+- **LCP 最適化**：ファーストビューの代表画像だけ `priority`（遅延読み込みなし）を付け、それ以外の画面外画像はデフォルトの `loading="lazy"` にする
+- **レスポンシブ配信**：表示幅に合った `sizes` 属性を必ず指定し、スマホに不要な巨大画像を配信しない
+- **施工事例写真（`public/works/`）**：編集済み原寸をそのまま掲載し、勝手にトリミング（`object-fit: cover` 等）や過度な圧縮をしない（`content-width`）
+
+## 根拠
+
+- [Google 画像検索 SEO ベスト プラクティス](https://developers.google.com/search/docs/appearance/google-images?hl=ja)
+- [Google 画像検索の画像メタデータ（構造化データ・IPTC）](https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata?hl=ja)
+- [web.dev: Image performance](https://web.dev/learn/performance/image-performance)
+- [web.dev: Key performance issues（LCP・CLS）](https://web.dev/learn/images/performance-issues)
