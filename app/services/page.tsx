@@ -1,14 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { RichLayout } from "@/components/RichPage";
 import styles from "@/components/RichPage.module.css";
 import { areaPages, servicePages } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 
+const HERO_IMAGE = {
+  src: "/illustrations/services-index-hero.jpg",
+  width: 1024,
+  height: 576,
+  alt: "清掃後の明るいリビングと、エアコン・レンジフード・浴室・トイレのクリーニング対応箇所",
+};
+
 export const metadata: Metadata = {
   title: "サービス一覧",
   description: `エアコンクリーニング・レンジフード分解洗浄・ハウスクリーニングなど、${site.brandJa}のサービス一覧。`,
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: "サービス一覧",
+    description: `エアコンクリーニング・レンジフード分解洗浄・ハウスクリーニングなど、${site.brandJa}のサービス一覧。`,
+    type: "website",
+    images: [
+      {
+        url: HERO_IMAGE.src,
+        width: HERO_IMAGE.width,
+        height: HERO_IMAGE.height,
+        alt: HERO_IMAGE.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [HERO_IMAGE.src],
+  },
 };
 
 export default function ServicesIndexPage() {
@@ -22,6 +47,18 @@ export default function ServicesIndexPage() {
         { label: "サービス一覧" },
       ]}
     >
+      <figure className={styles.illustration}>
+        <OptimizedImage
+          src={HERO_IMAGE.src}
+          alt={HERO_IMAGE.alt}
+          width={HERO_IMAGE.width}
+          height={HERO_IMAGE.height}
+          sizes="(max-width: 960px) 100vw, 1120px"
+          priority
+          className={styles.illustrationImg}
+        />
+      </figure>
+
       <section className={`${styles.section} content-headings`} aria-labelledby="service-title">
         <h2 id="service-title">主なサービス</h2>
         <div className={styles.cards}>
