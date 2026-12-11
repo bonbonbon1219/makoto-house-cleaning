@@ -3,6 +3,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { faqQuestion } from "@/lib/faq";
+import { stripInlineLinks } from "@/lib/inlineLinks";
 import { areaServiceLinks, fukuokaAreaServed } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 import { worksInFukuoka } from "@/lib/works";
@@ -132,23 +133,23 @@ const bookingNotes = [
 const faqs = [
   {
     q: "博多区のマンションでも頼めますか？",
-    a: "共用部のルールと駐車が分かれば伺えます。",
+    a: "博多区をはじめ福岡市7区のマンションへ伺っています。来客用駐車場の有無や、エレベーター・共用部の養生ルールを予約時にお知らせいただけると段取りが組みやすいです。敷地内に止められない場合は近くのコインパーキングを利用します。",
   },
   {
     q: "お掃除機能付きかどうか自分で分かりますか？",
-    a: "型番か写真を送ってください。",
+    a: "リモコンの「内部クリーン」表示だけでは判断できない機種が多いため、室内機の底面や側面にある型番シール、または本体とリモコンの写真を予約時かお問い合わせフォームから送っていただければこちらで確認します。見分け方の目安は[お掃除機能付きエアコンのコラム](/column/osouji-aircon-cleaning-needed)にもまとめています。",
   },
   {
     q: "2台頼むといくらですか？",
-    a: "通常の壁掛けなら8,800円と7,000円で、15,800円です。",
+    a: "通常の壁掛けエアコン2台なら、1台目8,800円＋2台目7,000円で合計15,800円（税込）です。3台目以降も1台7,000円になります。お掃除機能付き（16,500円〜）と混在する場合の合計目安は、かんたん自動見積で確認できます。",
   },
   {
     q: "換気扇も同じ日に洗えますか？",
-    a: "レンジフード単品でも9,900円〜（税込）で承ります。",
+    a: "同じ日にまとめて作業できます。レンジフード・換気扇分解洗浄は単品9,900円〜、コンロやシンクも含むキッチン全体は16,500円〜（税込）です。浴室やトイレなど壁掛けエアコン以外のメニューと2件以上組み合わせると2,000円引きになります。",
   },
   {
     q: "追加料金はいつ分かりますか？",
-    a: "高所や特殊な機種などで変わる場合は、作業前に説明します。",
+    a: "高所設置や特殊な機種などで基本料金から変わる場合は、作業を始める前に金額と理由を説明してから進めます。事前の説明なく勝手に追加請求することはありません。型番や設置場所の写真を先に送っていただけると、当日までの確認が早いです。",
   },
 ] as const;
 
@@ -161,7 +162,7 @@ export function FukuokaArea() {
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
       name: faqQuestion(item.q),
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      acceptedAnswer: { "@type": "Answer", text: stripInlineLinks(item.a) },
     })),
   };
 
@@ -385,7 +386,9 @@ export function FukuokaArea() {
                 return (
                   <section key={q}>
                     <h3>{q}</h3>
-                    <p>{item.a}</p>
+                    <p>
+                      <LinkedText text={item.a} currentPath="/areas/fukuoka" />
+                    </p>
                   </section>
                 );
               })}
