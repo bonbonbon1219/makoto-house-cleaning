@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { BusinessInquiry } from "@/components/BusinessInquiry";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { RelatedColumns } from "@/components/RelatedColumns";
 import { businessFaqs } from "@/lib/businessPage";
 import { columnsForBusiness } from "@/lib/columns";
@@ -128,6 +129,17 @@ export default function BusinessPage() {
             <p className={styles.lead}>
               福岡市と周辺の賃貸空室を、退去後に清掃します。原状回復のうち洗浄だけ、エアコンとレンジフードの分解洗浄、1室だけのスポットも受けています。清掃の外注先をお探しの管理会社、工務店、リフォーム会社からのご相談もこちらです。
             </p>
+            <figure className={styles.heroFigure}>
+              <OptimizedImage
+                src="/illustrations/business-vacant-room.jpg"
+                alt="キッチン・エアコン・掃き出し窓まわりまで清掃された賃貸マンションの空室リビング"
+                width={1024}
+                height={576}
+                className={styles.heroImg}
+                sizes="(max-width: 900px) 100vw, 900px"
+                priority
+              />
+            </figure>
             <ul className={styles.points}>
               <li>1室から対応</li>
               <li>空室は立ち会いなしも可</li>

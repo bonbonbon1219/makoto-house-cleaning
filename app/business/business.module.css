@@ -51,6 +51,17 @@
   line-height: 1.85;
 }
 
+.heroFigure {
+  margin: 1.35rem 0 0;
+}
+
+.heroImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
 .points {
   display: flex;
   flex-wrap: wrap;
