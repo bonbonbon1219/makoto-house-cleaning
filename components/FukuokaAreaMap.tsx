@@ -91,10 +91,10 @@ export function FukuokaAreaMap() {
             fill="#1e7b79"
           />
 
-          {/* 那珂川市（拠点） */}
+          {/* 那珂川市 */}
           <path
             d="M456,335 L485,355 L540,342 L565,368 L572,442 L538,488 L482,478 L452,438 Z"
-            fill="#0d5755"
+            fill="#479c99"
           />
 
           {/* 春日市 */}
@@ -142,18 +142,8 @@ export function FukuokaAreaMap() {
           <text x="705" y="314" fontSize="16">太宰府市</text>
           <text x="662" y="426" fontSize="18">筑紫野市</text>
 
-          {/* 那珂川市（拠点） */}
-          <text x="514" y="438" fontSize="18">那珂川市</text>
-        </g>
-
-        {/* 拠点ピン（那珂川市道善） */}
-        <g transform="translate(514, 392)">
-          <circle cx="0" cy="0" r="11" fill="#ffffff" />
-          <circle cx="0" cy="0" r="6" fill="#d97706" />
-          <rect x="-46" y="-36" width="92" height="22" rx="11" fill="#ffffff" stroke="#0d5755" strokeWidth="1.5" />
-          <text x="0" y="-21" textAnchor="middle" fill="#0d5755" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
-            拠点（道善）
-          </text>
+          {/* 那珂川市 */}
+          <text x="514" y="422" fontSize="18">那珂川市</text>
         </g>
 
         {/* タイトルカード（左上） */}
@@ -169,15 +159,12 @@ export function FukuokaAreaMap() {
 
         {/* 凡例（左下） */}
         <g transform="translate(26, 480)">
-          <rect x="0" y="0" width="372" height="72" rx="8" fill="#ffffff" fillOpacity="0.94" stroke="#cfe0e0" strokeWidth="1.2" />
+          <rect x="0" y="0" width="318" height="72" rx="8" fill="#ffffff" fillOpacity="0.94" stroke="#cfe0e0" strokeWidth="1.2" />
           <rect x="16" y="16" width="14" height="14" rx="3" fill="#196f6d" />
           <text x="38" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">福岡市（7区）</text>
 
           <rect x="148" y="16" width="14" height="14" rx="3" fill="#479c99" />
           <text x="170" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">近隣6市</text>
-
-          <circle cx="250" cy="23" r="6" fill="#d97706" stroke="#0d5755" strokeWidth="2" />
-          <text x="264" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">拠点（那珂川市）</text>
 
           <text x="16" y="54" fill="#526063" fontSize="12" fontFamily="sans-serif">
             ※対応エリア外の近隣地域もお気軽にご相談ください
