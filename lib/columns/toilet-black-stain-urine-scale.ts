@@ -14,10 +14,12 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     "便器の内側が黄ばむ、フチの裏が黒い、床まわりの黒ずみが取れない——毎日拭いていても、トイレの汚れは少しずつ残っていきます。表面の軽い汚れは市販の洗剤で落ちますが、尿石や長年こびりついた黒ずみは、こするだけでは落ちにくく素材を傷めることもあります。汚れの見分け方と、自宅でできる範囲・避けたい掃除・プロに頼むときの目安をまとめました。",
   excerpt:
     "黒ずみ・黄ばみ・尿石は原因が違う。家庭洗剤で落ちる範囲と限界、トイレクリーニング5,500円〜と浴室セットまで解説します。",
-  eyecatch: illust(
-    "/illustrations/col-toilet-eyecatch.jpg",
-    "日本の住宅トイレ（個室）。温水洗浄便座付き便器のイメージ",
-  ),
+  eyecatch: {
+    src: "/illustrations/col-toilet-eyecatch-new.jpg",
+    alt: "床の黒ずみやタンク手洗い部・壁まわりの汚れが目立つ住宅トイレ",
+    width: 1024,
+    height: 576,
+  },
   blocks: [
     {
       type: "h2",
