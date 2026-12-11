@@ -35,14 +35,10 @@ export function FukuokaAreaMap() {
           <path d="M0,335 L165,370 L320,405 L445,480 L555,535 L725,576 L0,576 Z" />
         </g>
 
-        {/* 周辺エリアの控えめな地名 */}
-        <g fill="#8c887d" fontSize="14" fontWeight="500" fontFamily="sans-serif">
-          <text x="155" y="95" fill="#5e878b" fontSize="15" letterSpacing="0.18em">玄界灘</text>
-          <text x="360" y="168" fill="#5e878b" fontSize="14" letterSpacing="0.14em">博多湾</text>
-          <text x="790" y="130">粕屋・古賀方面</text>
-          <text x="835" y="340">飯塚・朝倉方面</text>
-          <text x="170" y="495">佐賀方面</text>
-          <text x="695" y="545">小郡・鳥栖方面</text>
+        {/* 海の表記 */}
+        <g fill="#5e878b" fontSize="14" fontWeight="500" fontFamily="sans-serif">
+          <text x="155" y="95" fontSize="15" letterSpacing="0.18em">玄界灘</text>
+          <text x="360" y="168" fontSize="14" letterSpacing="0.14em">博多湾</text>
         </g>
 
         {/* 対応エリア本体 */}
