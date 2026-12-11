@@ -49,10 +49,10 @@ export const toiletBlackStainUrineScale: ColumnArticle = {
     },
     {
       type: "figure",
-      ...illust(
-        "/illustrations/col-toilet-urine-scale.jpg",
-        "便器内側に残る黄ばみ・尿石のイメージイラスト",
-      ),
+      src: "/illustrations/col-toilet-urine-scale-new.jpg",
+      alt: "便器のフチ裏に固着した尿石と水際まわりの黒ずみ",
+      width: 1024,
+      height: 576,
     },
     {
       type: "p",
