@@ -530,10 +530,12 @@ export const servicePages: SeoPage[] = [
       "福岡市7区・春日市・那珂川市など周辺対応のエアコンクリーニング。壁掛け8,800円、2台目から7,000円（税込）。お掃除機能付き16,500円〜、業務用天井埋め込み22,000円〜。",
     h1: "エアコンクリーニング",
     lead: "吹き出し口のカビやホコリ、つけたときの臭いが気になるエアコンを分解して高圧洗浄します。福岡市7区と近隣6市に対応しています。",
-    illustration: illust(
-      "/illustrations/aircon-panel-filters.jpg",
-      "日本の壁掛けエアコンを開けた状態の説明用イラスト",
-    ),
+    illustration: {
+      src: "/illustrations/svc-aircon-cleaning.jpg",
+      alt: "壁掛けエアコンが設置された明るい日本のリビング",
+      width: 1024,
+      height: 576,
+    },
     pricePoints: ["壁掛け 8,800円／2台目〜7,000円（税込）", "お掃除機能付き・業務用も対応"],
     secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
