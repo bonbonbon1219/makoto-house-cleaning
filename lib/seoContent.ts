@@ -880,10 +880,12 @@ export const servicePages: SeoPage[] = [
     h1: "ハウスクリーニング一式",
     lead:
       "エアコン、キッチン、浴室、トイレなど、気になる場所を同じ日にまとめて依頼できます。単品でも、複数をまとめても対応しています。何から頼むか迷うときは、家の中で一番気になる場所から相談してください。",
-    illustration: illust(
-      "/illustrations/svc-house-cleaning.jpg",
-      "エアコン・キッチン・水回りをまとめたハウスクリーニングのイメージイラスト",
-    ),
+    illustration: {
+      src: "/illustrations/svc-house-cleaning-new.jpg",
+      alt: "エアコンのある居室・キッチン・浴室・トイレの4箇所をまとめたハウスクリーニング",
+      width: 1024,
+      height: 576,
+    },
     pricePoints: ["壁掛けエアコン 8,800円〜（税込）", "浴室 13,200円〜", "キッチン全体 16,500円〜", "2件以上で2,000円引き"],
     secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
