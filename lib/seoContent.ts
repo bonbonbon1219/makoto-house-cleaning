@@ -706,10 +706,12 @@ export const servicePages: SeoPage[] = [
     h1: "浴室クリーニング（お風呂掃除）",
     lead:
       "福岡市7区・春日市・那珂川市など周辺エリアに対応しています。浴槽の皮脂汚れ、鏡の白いウロコ、床やパッキンの黒カビまで、汚れに合わせて洗い上げます。",
-    illustration: illust(
-      "/illustrations/unit-bath-clean.jpg",
-      "清潔な日本のユニットバスのイラスト",
-    ),
+    illustration: {
+      src: "/illustrations/svc-bathroom-cleaning.jpg",
+      alt: "鏡・浴槽・水栓まわりが清潔なユニットバス",
+      width: 1024,
+      height: 576,
+    },
     pricePoints: ["13,200円〜（税込）", "他メニューと2件以上で2,000円引き"],
     secondaryCta: { href: "/#estimate", label: "かんたん自動見積" },
     sections: [
