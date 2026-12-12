@@ -439,7 +439,16 @@ html[data-theme="dark"] .btn-primary:hover {
   本文見出し（薄い帯＋ガラスのツヤ）
   対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
   H1・カード内・FAQ・CTA・トップの section-title には付けない。
+  見出し＋本文を1セットとし、セットの終わりにティール破線を置く（見出しと本文のあいだには線を入れない）。
 */
+:root {
+  --heading-set-rule: 1px dashed rgba(10, 110, 98, 0.45);
+}
+
+html[data-theme="dark"] {
+  --heading-set-rule: 1px dashed rgba(61, 184, 166, 0.4);
+}
+
 .content-headings > h2,
 .content-headings > h3 {
   position: relative;
@@ -508,6 +517,19 @@ html[data-theme="dark"] .content-headings > h3::before {
     rgba(61, 184, 166, 0.14) 58%,
     transparent 72%
   );
+}
+
+/* 同一ブロック内の次の H2 直前＝前セットの終わり */
+.content-headings > h2:not(:first-of-type) {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: var(--heading-set-rule);
+}
+
+/* section ごとに分かれているとき：セクション末尾 */
+section.content-headings:not(:last-of-type) {
+  padding-bottom: 1.5rem;
+  border-bottom: var(--heading-set-rule);
 }
 
 @media (prefers-reduced-motion: reduce) {
