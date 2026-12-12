@@ -14,7 +14,7 @@ export function RelatedColumns({
 
   return (
     <section className={`${styles.section} content-headings`} aria-labelledby="related-columns-title">
-      <h2 id="related-columns-title">{title}</h2>
+      <h2 id="related-columns-title" className="head-guide">{title}</h2>
       <p className={styles.intro}>現場の視点でまとめたお悩み解決コラムです。</p>
       <ThumbCardGrid>
         {articles.map((item) => (

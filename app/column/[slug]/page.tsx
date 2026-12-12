@@ -172,7 +172,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               <ColumnBlocks blocks={article.blocks} currentPath={`/column/${article.slug}`} />
 
               <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-                <h2 id="faq-title">よくある疑問</h2>
+                <h2 id="faq-title" className="head-quiet">よくある疑問</h2>
                 <div className={styles.faqList}>
                   {article.faqs.map((item) => {
                     const q = faqQuestion(item.q);
@@ -189,7 +189,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               </section>
 
               <section className={`${styles.author} content-headings`} aria-labelledby="author-title">
-                <h2 id="author-title">この記事を書いた人</h2>
+                <h2 id="author-title" className="head-guide">この記事を書いた人</h2>
                 <p>
                   <strong>{site.brandJa}（那珂川市）</strong>
                 </p>
@@ -201,7 +201,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               </section>
 
               <section className={`${styles.section} content-headings`} aria-labelledby="cluster-title">
-                <h2 id="cluster-title">関連サービス・エリア</h2>
+                <h2 id="cluster-title" className="head-guide">関連サービス・エリア</h2>
                 <ul className={`${styles.links} link-list`}>
                   {article.clusterLinks.map((link) => (
                     <li key={link.href}>
@@ -218,7 +218,7 @@ export default async function ColumnArticlePage({ params }: Props) {
 
               {related.length > 0 ? (
                 <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
-                  <h2 id="related-title">同じカテゴリの関連コラム</h2>
+                  <h2 id="related-title" className="head-guide">同じカテゴリの関連コラム</h2>
                   <ul className={`${styles.links} link-list`}>
                     {related.map((item) => (
                       <li key={item.slug}>

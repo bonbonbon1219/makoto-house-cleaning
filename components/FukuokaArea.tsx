@@ -380,7 +380,7 @@ export function FukuokaArea() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title">よくある質問</h2>
+            <h2 id="faq-title" className="head-quiet">よくある質問</h2>
             <div className={styles.faqs}>
               {faqs.map((item) => {
                 const q = faqQuestion(item.q);
@@ -397,7 +397,7 @@ export function FukuokaArea() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
-            <h2 id="works-title">福岡市内の施工事例</h2>
+            <h2 id="works-title" className="head-guide">福岡市内の施工事例</h2>
             {fukuokaWorks.length > 0 ? (
               <>
                 <p className={styles.intro}>
@@ -426,7 +426,7 @@ export function FukuokaArea() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
-            <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
+            <h2 id="menu-title" className="head-guide">このエリアでよく依頼されるメニュー</h2>
             <ThumbCardGrid>
               {areaServiceLinks("福岡市").map((item) => {
                 const thumb = destinationThumb(item.href);
@@ -450,7 +450,7 @@ export function FukuokaArea() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="contact-title">
-            <h2 id="contact-title">予約・お問い合わせ</h2>
+            <h2 id="contact-title" className="head-quiet">予約・お問い合わせ</h2>
             <p className={styles.intro}>
               希望日の空きはオンライン予約で確認できます。内容の相談はお問い合わせ、電話、メールでも受けています。
             </p>

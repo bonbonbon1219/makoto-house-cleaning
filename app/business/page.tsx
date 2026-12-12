@@ -219,7 +219,7 @@ export default function BusinessPage() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
-            <h2 id="area-title">対応エリア</h2>
+            <h2 id="area-title" className="head-guide">対応エリア</h2>
             <p className={styles.intro}>
               福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市、那珂川市、大野城市、太宰府市、筑紫野市、糸島市へ伺います。エリア外は距離と日程でご相談ください。個人宅の空き確認は
               <Link href="/booking">オンライン予約</Link>
@@ -235,7 +235,7 @@ export default function BusinessPage() {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title">よくあるご相談</h2>
+            <h2 id="faq-title" className="head-quiet">よくあるご相談</h2>
             <div className={styles.faqs}>
               {businessFaqs.map((item) => {
                 const q = faqQuestion(item.q);
@@ -255,7 +255,7 @@ export default function BusinessPage() {
           />
 
           <section className={`${styles.section} content-headings`} id="inquiry" aria-labelledby="inquiry-title">
-            <h2 id="inquiry-title">管理会社・オーナー様のご相談</h2>
+            <h2 id="inquiry-title" className="head-quiet">管理会社・オーナー様のご相談</h2>
             <p className={styles.intro}>
               個人のお客様用フォームとは別に受け付けます。物件が複数ある場合は、メッセージに棟数や希望の順番を書いてください。
             </p>

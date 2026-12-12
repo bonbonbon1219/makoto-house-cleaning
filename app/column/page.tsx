@@ -102,7 +102,7 @@ export default function ColumnIndexPage() {
           <ColumnList articles={columnArticles} />
 
           <section className={`${styles.section} content-headings`} aria-labelledby="links-title">
-            <h2 id="links-title">関連ページ</h2>
+            <h2 id="links-title" className="head-guide">関連ページ</h2>
             <ul className={`${styles.links} link-list`}>
               <li>
                 <Link href="/services">サービス一覧</Link>

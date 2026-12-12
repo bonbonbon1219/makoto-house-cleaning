@@ -76,7 +76,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="owner-title">
-        <h2 id="owner-title">退去後清掃など管理会社・オーナー向け</h2>
+        <h2 id="owner-title" className="head-guide">退去後清掃など管理会社・オーナー向け</h2>
         <p className={styles.intro}>
           退去後の空室清掃、原状回復の洗浄、エアコンとレンジフードの分解洗浄は
           <Link href="/business">管理会社・オーナー様向けのページ</Link>
@@ -85,7 +85,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
-        <h2 id="works-title">作業後の写真とお役立ちコラム</h2>
+        <h2 id="works-title" className="head-guide">作業後の写真とお役立ちコラム</h2>
         <p className={styles.intro}>
           作業後の写真は
           <Link href="/works">施工事例・作業実績</Link>
@@ -96,7 +96,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="price-title">
-        <h2 id="price-title">料金目安とかんたん自動見積</h2>
+        <h2 id="price-title" className="head-guide">料金目安とかんたん自動見積</h2>
         <ul className={`${styles.menus} link-list`}>
           <li>
             <Link href="/#pricing">料金・かんたん自動見積</Link>
@@ -105,7 +105,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
-        <h2 id="area-title">福岡市周辺の対応エリア</h2>
+        <h2 id="area-title" className="head-guide">福岡市周辺の対応エリア</h2>
         <p className={styles.intro}>{site.areas.join("・")}を中心に対応しています。</p>
         <ul className={`${styles.menus} link-list`}>
           {areaPages.map((page) => (

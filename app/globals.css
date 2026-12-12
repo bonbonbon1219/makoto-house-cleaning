@@ -436,9 +436,10 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 /*
-  本文見出し（角丸の薄い帯＋ガラスのツヤ／文字幅）
+  本文見出し（役割で3型）
   対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
-  H1・カード内・FAQ・CTA・トップの section-title には付けない。
+  H2: 本題＝帯＋ガラス（既定）／案内＝head-guide（帯だけ）／FAQ・予約＝head-quiet（下線）
+  H1・カード内・FAQ質問・CTA・トップの section-title には付けない。
 */
 .content-headings > h2 {
   position: relative;
@@ -471,6 +472,29 @@ html[data-theme="dark"] .btn-primary:hover {
     transparent 72%
   );
   pointer-events: none;
+}
+
+/* 案内・関連：帯だけ（ガラスなし） */
+.content-headings > h2.head-guide {
+  padding: 0.55rem 0.95rem;
+  background: var(--teal-soft);
+}
+
+.content-headings > h2.head-guide::before {
+  content: none;
+}
+
+/* FAQ・予約：下線だけ */
+.content-headings > h2.head-quiet {
+  overflow: visible;
+  padding: 0.15rem 0.1rem 0.35rem;
+  border-radius: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--teal-deep) 28%, transparent);
+  background: transparent;
+}
+
+.content-headings > h2.head-quiet::before {
+  content: none;
 }
 
 /* H3：薄い帯だけ（ガラスのツヤなし・文字幅） */

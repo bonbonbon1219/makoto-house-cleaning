@@ -71,7 +71,7 @@ export default function AboutPage() {
         <li>{site.areas.join("・")}を中心に、地域の暮らしに寄り添います</li>
       </ul>
 
-      <h2>主要サービス</h2>
+      <h2 className="head-guide">主要サービス</h2>
       <ul>
         <li>
           <Link href="/#featured">レンジフード・換気扇分解洗浄／エアコン洗浄</Link>
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </li>
       </ul>
 
-      <h2>お問い合わせ</h2>
+      <h2 className="head-quiet">お問い合わせ</h2>
       <p>
         ご相談・お見積りは
         <Link href="/#contact">お問い合わせフォーム</Link>

@@ -205,7 +205,7 @@ export default async function WorkCasePage({ params }: Props) {
           </div>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title">よくある質問</h2>
+            <h2 id="faq-title" className="head-quiet">よくある質問</h2>
             <div className={styles.faqs}>
               {item.faqs.map((faq) => {
                 const q = faqQuestion(faq.q);
@@ -222,7 +222,7 @@ export default async function WorkCasePage({ params }: Props) {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="links-title">
-            <h2 id="links-title">関連リンク</h2>
+            <h2 id="links-title" className="head-guide">関連リンク</h2>
             <ul className={`${styles.related} link-list`}>
               {item.related.map((link) => (
                 <li key={link.href}>
@@ -236,7 +236,7 @@ export default async function WorkCasePage({ params }: Props) {
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="other-title">
-            <h2 id="other-title">ほかの施工事例</h2>
+            <h2 id="other-title" className="head-guide">ほかの施工事例</h2>
             <ul className={`${styles.other} link-list`}>
               {others.map((entry) => (
                 <li key={entry.slug}>

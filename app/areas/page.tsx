@@ -49,7 +49,7 @@ export default function AreasIndexPage() {
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="service-title">
-        <h2 id="service-title">サービス詳細</h2>
+        <h2 id="service-title" className="head-guide">サービス詳細</h2>
         <ul className={`${styles.menus} link-list`}>
           {services.map((item) => (
             <li key={item.href}>

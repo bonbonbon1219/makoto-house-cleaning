@@ -151,7 +151,7 @@ export function RichLayout({
           {children}
 
           <section className={`${styles.section} content-headings`} aria-labelledby="contact-title">
-            <h2 id="contact-title">予約・お問い合わせ</h2>
+            <h2 id="contact-title" className="head-quiet">予約・お問い合わせ</h2>
             <p className={styles.intro}>
               希望日の空きはオンライン予約で確認できます。内容の相談はお問い合わせ、電話、メールでも受けています。
             </p>
@@ -278,7 +278,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
 
       {faqs.length > 0 ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-          <h2 id="faq-title">よくある質問</h2>
+          <h2 id="faq-title" className="head-quiet">よくある質問</h2>
           <div className={styles.faqList}>
             {faqs.map((item) => {
               const q = faqQuestion(item.q);
@@ -297,7 +297,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
 
       {relatedWorks.length > 0 ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
-          <h2 id="works-title">関連する施工事例</h2>
+          <h2 id="works-title" className="head-guide">関連する施工事例</h2>
           <ThumbCardGrid>
             {relatedWorks.map((item) => (
               <ThumbCard
@@ -316,7 +316,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
 
       {city ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
-          <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
+          <h2 id="menu-title" className="head-guide">このエリアでよく依頼されるメニュー</h2>
           <ThumbCardGrid>
             {areaServiceLinks(city).map((item) => {
               const thumb = destinationThumb(item.href);
@@ -341,7 +341,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       ) : (
         <>
           <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
-            <h2 id="area-title">対応エリア</h2>
+            <h2 id="area-title" className="head-guide">対応エリア</h2>
             <p className={styles.intro}>{site.areas.join("・")}を中心に伺います。近隣もご相談ください。</p>
             <ul className={`${styles.menus} link-list`}>
               {serviceAreaLinks(page.h1.replace(/（.*）$/, "")).map((item) => (
@@ -352,7 +352,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
             </ul>
           </section>
           <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
-            <h2 id="related-title">関連するサービス</h2>
+            <h2 id="related-title" className="head-guide">関連するサービス</h2>
             <ThumbCardGrid>
               {(page.related.length
                 ? page.related.filter((item) => item.href.startsWith("/services") || item.href === "/business")
