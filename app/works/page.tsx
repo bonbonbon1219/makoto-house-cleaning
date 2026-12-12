@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { workCases } from "@/lib/works";
 import styles from "./works.module.css";
 
-const title = "施工事例・作業実績（福岡市周辺）";
+const title = "施工事例・作業実績";
 const description =
   "福岡市・春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市・糟屋郡のエアコン洗浄・レンジフード・浴室・空室クリーニングの施工事例。作業後の写真で仕上がりを確認できます。";
 
