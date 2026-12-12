@@ -2,59 +2,37 @@
   background: var(--fog);
 }
 
-.grid {
-  display: grid;
-  gap: 2rem;
-}
-
-.group {
+.extras {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
   padding-top: 1.25rem;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
-.groupTitle {
-  margin: 0 0 1.15rem;
+.extrasLabel {
+  margin: 0 0 0.75rem;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--ink);
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
 }
 
-.items {
+.extraList {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0;
-}
-
-.items li {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.98rem;
-  transition: color 0.25s var(--ease), padding-left 0.25s var(--ease);
-}
-
-.items li:hover {
-  color: var(--ink);
-  padding-left: 0.35rem;
-}
-
-.items a {
-  display: block;
+  gap: 0.55rem 1.5rem;
 }
 
 @media (min-width: 720px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 2rem;
+  .extraList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 980px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
+  .extraList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
