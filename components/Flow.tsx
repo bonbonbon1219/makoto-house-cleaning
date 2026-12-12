@@ -12,19 +12,9 @@ export function Flow() {
         </div>
 
         <ol className={styles.list}>
-          {flowSteps.map((step, index) => (
+          {flowSteps.map((step) => (
             <li key={step.step} className={styles.item}>
-              <div className={styles.head}>
-                <span className={styles.num}>
-                  <span className={styles.numLabel}>STEP</span>
-                  <span className={styles.numValue}>{step.step}</span>
-                </span>
-                {index < flowSteps.length - 1 ? (
-                  <span className={styles.arrow} aria-hidden="true">
-                    →
-                  </span>
-                ) : null}
-              </div>
+              <p className={styles.num}>{step.step}</p>
               <h3 className={styles.title}>{step.title}</h3>
               <p className={styles.text}>{step.text}</p>
             </li>
