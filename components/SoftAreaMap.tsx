@@ -8,8 +8,8 @@ export function SoftAreaMap({ className }: { className?: string } = { className:
       <OptimizedImage
         src="/illustrations/home-area-soft-map.jpg"
         alt="福岡市を中心に、糸島市・糟屋郡・春日市・那珂川市・大野城市・太宰府市・筑紫野市の位置関係を示した簡略図"
-        width={1152}
-        height={864}
+        width={1024}
+        height={768}
         className={styles.img}
         sizes="(max-width: 900px) 100vw, 55vw"
       />
