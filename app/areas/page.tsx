@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FukuokaAreaMap } from "@/components/FukuokaAreaMap";
+import { SoftAreaMap } from "@/components/SoftAreaMap";
 import { RichLayout } from "@/components/RichPage";
 import styles from "@/components/RichPage.module.css";
 import { areaPages } from "@/lib/seoContent";
@@ -33,7 +33,7 @@ export default function AreasIndexPage() {
       ]}
     >
       <div className="content-measure">
-        <FukuokaAreaMap />
+        <SoftAreaMap />
       </div>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="city-title">
