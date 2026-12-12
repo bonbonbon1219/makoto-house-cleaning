@@ -440,8 +440,7 @@ html[data-theme="dark"] .btn-primary:hover {
   対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
   H1・カード内・FAQ・CTA・トップの section-title には付けない。
 */
-.content-headings > h2,
-.content-headings > h3 {
+.content-headings > h2 {
   position: relative;
   overflow: hidden;
   padding: 0.7rem 0.95rem 0.7rem 1.35rem;
@@ -451,8 +450,7 @@ html[data-theme="dark"] .btn-primary:hover {
   line-height: 1.45;
 }
 
-.content-headings > h2::before,
-.content-headings > h3::before {
+.content-headings > h2::before {
   content: "";
   position: absolute;
   left: 0;
@@ -470,27 +468,21 @@ html[data-theme="dark"] .btn-primary:hover {
   pointer-events: none;
 }
 
+/* H3：薄い帯だけ（ガラスのツヤなし） */
 .content-headings > h3 {
-  padding: 0.55rem 0.85rem 0.55rem 1.2rem;
+  margin-top: 1.1rem;
+  padding: 0.45rem 0.75rem;
   background: var(--mist);
   color: var(--teal-deep);
-}
-
-.content-headings > h3::before {
-  width: 1.15rem;
-  background: linear-gradient(
-    115deg,
-    rgba(10, 110, 98, 0.2) 0%,
-    rgba(10, 110, 98, 0.2) 42%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(10, 110, 98, 0.12) 58%,
-    transparent 72%
-  );
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 .content-headings > h4 {
   margin: 1.15rem 0 0;
-  padding: 0.35rem 0.15rem 0.35rem 1.2rem;
+  padding: 0.35rem 0.15rem;
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -498,8 +490,7 @@ html[data-theme="dark"] .btn-primary:hover {
   color: var(--ink);
 }
 
-html[data-theme="dark"] .content-headings > h2::before,
-html[data-theme="dark"] .content-headings > h3::before {
+html[data-theme="dark"] .content-headings > h2::before {
   background: linear-gradient(
     115deg,
     rgba(61, 184, 166, 0.28) 0%,
