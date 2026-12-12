@@ -436,14 +436,18 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 /*
-  本文見出し（薄い帯＋ガラスのツヤ）
+  本文見出し（角丸の薄い帯＋ガラスのツヤ／文字幅）
   対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
   H1・カード内・FAQ・CTA・トップの section-title には付けない。
 */
 .content-headings > h2 {
   position: relative;
   overflow: hidden;
-  padding: 0.7rem 0.95rem 0.7rem 1.35rem;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.65rem 1.05rem 0.65rem 1.35rem;
+  border-radius: 12px;
   background: var(--teal-soft);
   color: var(--ink);
   letter-spacing: 0.02em;
@@ -456,7 +460,8 @@ html[data-theme="dark"] .btn-primary:hover {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 1.35rem;
+  width: 1.2rem;
+  border-radius: 12px 0 0 12px;
   background: linear-gradient(
     115deg,
     rgba(10, 110, 98, 0.28) 0%,
@@ -468,10 +473,14 @@ html[data-theme="dark"] .btn-primary:hover {
   pointer-events: none;
 }
 
-/* H3：薄い帯だけ（ガラスのツヤなし） */
+/* H3：薄い帯だけ（ガラスのツヤなし・文字幅） */
 .content-headings > h3 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 1.1rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
   background: var(--mist);
   color: var(--teal-deep);
   font-size: 1.08rem;
