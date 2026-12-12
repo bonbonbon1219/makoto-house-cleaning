@@ -21,15 +21,17 @@
 }
 
 .media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: var(--fog);
   border-bottom: 1px solid var(--line);
   min-width: 0;
 }
 
 .photo {
-  display: block;
-  width: 100%;
-  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 .body {

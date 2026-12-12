@@ -20,7 +20,7 @@ alwaysApply: true
 
 - コラム → 記事の `eyecatch`
 - サービス → ページの `illustration`
-- 施工事例 → 事例の現場写真（`content-width`：トリミング・過度な圧縮禁止）
+- 施工事例 → 事例の現場写真（カード枠内のみ比率揃え可。詳細ページは `content-width`）
 - 退去・法人（`/business`）→ ページ代表画像
 - 画像が無い遷移先は、カード化せず `.link-list` のままにする（ダミー画像を作らない）
 
@@ -41,6 +41,6 @@ alwaysApply: true
 ## 見た目・SEO
 
 - カード全体が1本の `<Link>`。テキストリンク下線は付けない（`text-links`）
-- 画像は `OptimizedImage`＋実寸の `width` / `height`。`object-fit: cover` で切らない
+- カード上画像は枠を **16:9** に固定し、枠内は `object-fit: cover`（段差防止）。元ファイルは差し替えない
 - カード内画像の `alt` は被写体が分かる日本語（キーワード羅列禁止。`image-seo`）
 - グリッド内の画面外画像は遅延読み込み（`priority` は付けない）

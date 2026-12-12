@@ -43,8 +43,7 @@ export function ThumbCard({
           <OptimizedImage
             src={image.src}
             alt={image.alt}
-            width={image.width}
-            height={image.height}
+            fill
             className={styles.photo}
             sizes={sizes}
             quality={quality}
