@@ -1,5 +1,5 @@
 ---
-description: 本文の H2/H3 は薄い帯＋ガラスのツヤ。セット末尾にティール破線。H1 には付けない
+description: 本文の H2/H3 見出しは薄い帯＋ガラスのツヤ。H1 には付けない
 alwaysApply: true
 ---
 
@@ -13,17 +13,11 @@ alwaysApply: true
 - 実装は `app/globals.css` の `.content-headings > h2` / `h3`
 - 見た目：背景は `--teal-soft`（h3 は `--mist`）、左端に斜めのツヤ（疑似要素）
 - 角丸は付けない（`--radius: 0`）
-
-## 見出し＋本文を1セット／終わりに破線
-
-- 見出しと本文のあいだには線を入れない
-- **セットの終わり**にティールの破線（`--heading-set-rule`）を置く
-- 同一ブロック内に H2 が続くとき：次の H2 の直前（`h2:not(:first-of-type)` の `border-top`）
-- `section.content-headings` が並ぶとき：セクション末尾（`:not(:last-of-type)` の `border-bottom`）
+- 見出しと本文のあいだ、セット末尾に区切り線は付けない（余白だけで区切る）
 
 ## H1 には付けない
 
-- ページ題名の `h1`（`RichPage` の hero、コラム・施工事例の hero、会社概要など）には帯もツヤも破線も付けない
+- ページ題名の `h1`（`RichPage` の hero、コラム・施工事例の hero、会社概要など）には帯もツヤも付けない
 - H1 はキッカー＋文字サイズで区別する
 - H1 と H2 のフォントサイズは揃えない（階層を残す）。差を詰めるのはよいが、同じ大きさにはしない
 
