@@ -305,7 +305,7 @@ export function FukuokaArea() {
           <section className={`${styles.section} content-headings`} aria-labelledby="price-title">
             <h2 id="price-title">料金の見方</h2>
             <p className={styles.intro}>
-              水回りも、同じ訪問で受けられます。室外機洗浄や防カビのコートは、メニューにしていません。汚れや機種で金額が変わるときは、作業前に説明します。
+              水回りも、同じ訪問で受けられます。室外機洗浄はメニューにしていません。汚れや機種で金額が変わるときは、作業前に説明します。
             </p>
             <figure className={styles.figure}>
               <div className={styles.frame}>
