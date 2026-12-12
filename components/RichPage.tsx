@@ -228,6 +228,9 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
     name: page.h1,
     description: page.description,
     url: `https://makoto-hk.com${path}`,
+    ...(page.illustration
+      ? { image: [`https://makoto-hk.com${page.illustration.src}`] }
+      : {}),
     provider: {
       "@type": "LocalBusiness",
       name: site.brandJa,
