@@ -436,29 +436,78 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 /*
-  本文見出し階層（案A：左アクセント）
+  本文見出し（薄い帯＋ガラスのツヤ）
   対象要素に content-headings を付け、直下の h2/h3/h4 だけに効かせる。
-  カード内・FAQ・CTA の見出しには付けない。
+  H1・カード内・FAQ・CTA・トップの section-title には付けない。
 */
-.content-headings > h2 {
-  border-left: 4px solid var(--teal);
-  padding-left: 0.85rem;
+.content-headings > h2,
+.content-headings > h3 {
+  position: relative;
+  overflow: hidden;
+  padding: 0.7rem 0.95rem 0.7rem 1.35rem;
+  background: var(--teal-soft);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.content-headings > h2::before,
+.content-headings > h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1.35rem;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 110, 98, 0.28) 0%,
+    rgba(10, 110, 98, 0.28) 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(10, 110, 98, 0.18) 58%,
+    transparent 72%
+  );
+  pointer-events: none;
 }
 
 .content-headings > h3 {
-  border-left: 2px solid var(--accent-mint);
-  padding-left: 0.75rem;
+  padding: 0.55rem 0.85rem 0.55rem 1.2rem;
+  background: var(--mist);
   color: var(--teal-deep);
+}
+
+.content-headings > h3::before {
+  width: 1.15rem;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 110, 98, 0.2) 0%,
+    rgba(10, 110, 98, 0.2) 42%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(10, 110, 98, 0.12) 58%,
+    transparent 72%
+  );
 }
 
 .content-headings > h4 {
   margin: 1.15rem 0 0;
-  padding-left: calc(4px + 0.85rem);
+  padding: 0.35rem 0.15rem 0.35rem 1.2rem;
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.5;
   color: var(--ink);
+}
+
+html[data-theme="dark"] .content-headings > h2::before,
+html[data-theme="dark"] .content-headings > h3::before {
+  background: linear-gradient(
+    115deg,
+    rgba(61, 184, 166, 0.28) 0%,
+    rgba(61, 184, 166, 0.28) 42%,
+    rgba(232, 241, 239, 0.22) 50%,
+    rgba(61, 184, 166, 0.14) 58%,
+    transparent 72%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
