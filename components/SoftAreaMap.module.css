@@ -1,0 +1,50 @@
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #e7f1f2;
+}
+
+.core,
+.near {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.core {
+  fill: #196f6d;
+}
+
+.near {
+  fill: #479c99;
+}
+
+.label,
+.labelSm,
+.labelOnDark {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+.label {
+  font-size: 18px;
+}
+
+.labelSm {
+  font-size: 13px;
+}
+
+.labelOnDark {
+  font-size: 22px;
+}

@@ -1,17 +1,17 @@
 import styles from "./FukuokaAreaMap.module.css";
 
-export function FukuokaAreaMap() {
+export function FukuokaAreaMap({ className }: { className?: string } = { className: undefined }) {
   return (
-    <figure className={styles.figure}>
+    <figure className={`${styles.figure} ${className ?? ""}`.trim()}>
       <svg
         viewBox="0 0 1024 576"
         className={styles.svg}
         role="img"
         aria-labelledby="area-map-title area-map-desc"
       >
-        <title id="area-map-title">真ハウスクリーニング 対応エリアマップ（福岡市7区・近隣6市）</title>
+        <title id="area-map-title">真ハウスクリーニング 対応エリアマップ（福岡市7区・近隣市・糟屋郡）</title>
         <desc id="area-map-desc">
-          那珂川市道善を拠点に、福岡市7区（東区・博多区・中央区・南区・城南区・早良区・西区）と糸島市・春日市・大野城市・太宰府市・筑紫野市に対応するエリアマップ。
+          那珂川市道善を拠点に、福岡市7区（東区・博多区・中央区・南区・城南区・早良区・西区）と糸島市・春日市・大野城市・太宰府市・筑紫野市・糟屋郡に対応するエリアマップ。
         </desc>
 
         <defs>
@@ -27,10 +27,10 @@ export function FukuokaAreaMap() {
         {/* 海（玄界灘・博多湾） */}
         <rect x="0" y="0" width="1024" height="576" fill="url(#seaGrad)" />
 
-        {/* 周辺の陸地（対応エリア外：粕屋・古賀・佐賀側・南側） */}
+        {/* 周辺の陸地（対応エリア外：古賀・佐賀側・南側） */}
         <g fill="#ebe8e1" stroke="#dad5ca" strokeWidth="1.5">
-          {/* 東・北東側（新宮・古賀・粕屋・宇美・須恵方面） */}
-          <path d="M618,0 L1024,0 L1024,576 L720,576 L700,455 L750,350 L685,280 L615,210 L620,125 L595,55 Z" />
+          {/* 東・北東側（古賀・福津方面） */}
+          <path d="M760,0 L1024,0 L1024,576 L780,576 L800,420 L820,300 L800,180 L780,60 Z" />
           {/* 南西側（佐賀県唐津・鳥栖・小郡方面） */}
           <path d="M0,335 L165,370 L320,405 L445,480 L555,535 L725,576 L0,576 Z" />
         </g>
@@ -120,6 +120,12 @@ export function FukuokaAreaMap() {
             d="M565,368 L608,368 L658,348 L675,358 L728,348 L758,395 L728,468 L658,488 L595,472 L572,442 Z"
             fill="#3b8f8c"
           />
+
+          {/* 糟屋郡（東〜北東） */}
+          <path
+            d="M595,55 L620,125 L615,210 L650,250 L685,280 L750,320 L780,250 L770,160 L740,90 L680,45 L630,40 Z"
+            fill="#479c99"
+          />
         </g>
 
         {/* 地名ラベル（視認性最優先） */}
@@ -136,7 +142,7 @@ export function FukuokaAreaMap() {
           <text x="562" y="236" fontSize="16">博多区</text>
           <text x="582" y="138" fontSize="16">東区</text>
 
-          {/* 近隣5市 */}
+          {/* 近隣市 */}
           <text x="576" y="338" fontSize="15">春日市</text>
           <text x="635" y="314" fontSize="15">大野城市</text>
           <text x="705" y="314" fontSize="16">太宰府市</text>
@@ -144,6 +150,9 @@ export function FukuokaAreaMap() {
 
           {/* 那珂川市 */}
           <text x="514" y="422" fontSize="18">那珂川市</text>
+
+          {/* 糟屋郡 */}
+          <text x="690" y="175" fontSize="18">糟屋郡</text>
         </g>
 
         {/* タイトルカード（左上） */}
@@ -153,7 +162,7 @@ export function FukuokaAreaMap() {
             SERVICE AREA MAP
           </text>
           <text x="16" y="52" fill="#0f1c1f" fontSize="18" fontWeight="700" fontFamily="sans-serif">
-            福岡市7区 ＋ 近隣6市対応
+            福岡市7区 ＋ 近隣市・糟屋郡
           </text>
         </g>
 
@@ -164,7 +173,7 @@ export function FukuokaAreaMap() {
           <text x="38" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">福岡市（7区）</text>
 
           <rect x="148" y="16" width="14" height="14" rx="3" fill="#479c99" />
-          <text x="170" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">近隣6市</text>
+          <text x="170" y="28" fill="#0f1c1f" fontSize="13" fontWeight="600" fontFamily="sans-serif">近隣市・糟屋郡</text>
 
           <text x="16" y="54" fill="#526063" fontSize="12" fontFamily="sans-serif">
             ※対応エリア外の近隣地域もお気軽にご相談ください

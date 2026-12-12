@@ -5,7 +5,15 @@ export type WorkSection = {
 };
 
 /** 絞り込み用。福岡市7区は個別ページを量産せず、福岡市に集約する */
-export type WorkAreaKey = "fukuoka" | "kasuga" | "nakagawa" | "onojo" | "dazaifu" | "chikushino" | "itoshima";
+export type WorkAreaKey =
+  | "fukuoka"
+  | "kasuga"
+  | "nakagawa"
+  | "onojo"
+  | "dazaifu"
+  | "chikushino"
+  | "itoshima"
+  | "kasuya";
 
 export type WorkCase = {
   slug: string;
@@ -42,6 +50,7 @@ export const workAreaFilters: { key: WorkAreaKey | "all"; label: string }[] = [
   { key: "dazaifu", label: "太宰府市" },
   { key: "chikushino", label: "筑紫野市" },
   { key: "itoshima", label: "糸島市" },
+  { key: "kasuya", label: "糟屋郡" },
 ];
 
 /** 現場の実写真による施工事例。架空の属性・件数は載せない。写真は編集済み原寸をそのまま使う。 */
@@ -106,7 +115,7 @@ export const workCases: WorkCase[] = [
           "希望日が複数あると、日程を調整しやすい",
         ],
         paragraphs: [
-          "対応エリアは福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市です。予約はオンライン、内容の相談はお問い合わせからどうぞ。",
+          "対応エリアは福岡市（東区・博多区・中央区・南区・西区・城南区・早良区）を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市・糟屋郡です。予約はオンライン、内容の相談はお問い合わせからどうぞ。",
         ],
       },
     ],
@@ -192,7 +201,7 @@ export const workCases: WorkCase[] = [
       {
         heading: "依頼時のお願い",
         paragraphs: [
-          "コンロまわりに物が多い場合は、作業スペースを空けておいてください。本体の写真があると事前に確認しやすいです。対応は福岡市7区と春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市が中心です。",
+          "コンロまわりに物が多い場合は、作業スペースを空けておいてください。本体の写真があると事前に確認しやすいです。対応は福岡市7区と春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市・糟屋郡が中心です。",
         ],
       },
     ],
@@ -371,7 +380,7 @@ export const workCases: WorkCase[] = [
       },
       {
         q: "対応エリアはどこですか？",
-        a: "福岡市7区を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市です。エリア外は距離と日程で相談ください。",
+        a: "福岡市7区を中心に、春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市・糟屋郡です。エリア外は距離と日程で相談ください。",
       },
     ],
     related: [

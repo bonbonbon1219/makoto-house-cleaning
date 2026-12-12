@@ -16,6 +16,13 @@ alwaysApply: true
 
 基準実装は `components/ThumbCard.tsx`（スタイルは同モジュール）。新規の同型一覧はこれを使う。
 
+## カード上画像の枠（必須）
+
+- 枠の比率は **すべて 16:9**（`ThumbCard.module.css` の `.media`）
+- 枠内は `object-fit: cover` / `object-position: center` で収める（カード間の段差を出さない）
+- 元画像ファイルは差し替え・切り出し保存しない（表示だけ枠に合わせる）
+- `/works/[slug]` など詳細ページの本文写真は対象外（そこは原寸・トリミングなし。`content-width`）
+
 ## 画像の出所
 
 - コラム → 記事の `eyecatch`
@@ -41,6 +48,5 @@ alwaysApply: true
 ## 見た目・SEO
 
 - カード全体が1本の `<Link>`。テキストリンク下線は付けない（`text-links`）
-- カード上画像は枠を **16:9** に固定し、枠内は `object-fit: cover`（段差防止）。元ファイルは差し替えない
 - カード内画像の `alt` は被写体が分かる日本語（キーワード羅列禁止。`image-seo`）
 - グリッド内の画面外画像は遅延読み込み（`priority` は付けない）

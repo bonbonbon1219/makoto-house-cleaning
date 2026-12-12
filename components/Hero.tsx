@@ -22,7 +22,7 @@ export function Hero() {
         </h1>
         <p className={styles.lead}>
           {site.tagline}
-          福岡市7区・春日市・那珂川市・大野城市・太宰府市・筑紫野市・糸島市に対応します。
+          {site.areas.join("・")}に対応します。
         </p>
         <div className={styles.actions}>
           <div className={styles.call}>
