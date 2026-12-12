@@ -1,4 +1,3 @@
-import { site } from "@/lib/site";
 import styles from "./Trust.module.css";
 
 const items = [
