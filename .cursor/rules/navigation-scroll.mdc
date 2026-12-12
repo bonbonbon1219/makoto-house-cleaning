@@ -1,0 +1,39 @@
+---
+description: リンク・戻る操作・スクロール位置の扱い（必須）
+alwaysApply: true
+---
+
+# リンクとスクロール位置（必須）
+
+スマホで「リンク先へ移動 → スクロール → 戻る」と操作したとき、元のページの見ていた位置へ戻ること。iPhone の Safari で起きやすいので、Chrome で問題なくても安心しない。
+
+## 仕組み（壊さない）
+
+- Next.js の App Router は、戻る・進むのスクロール復元をブラウザに任せている。iOS Safari は前のページを描画する前に位置を復元してしまうため、位置がずれる
+- そのため `components/ScrollRestoration.tsx` が `history.scrollRestoration = "manual"` にして、ページごとの位置を `sessionStorage` に保存し、戻る・進む・再読み込みのときに復元する
+- `app/layout.tsx` の `<ScrollRestoration />` と `<AnchorScroll />` は外さない
+- 同じページ内のアンカー（`#contact` など）は `AnchorScroll` が `replaceState` で処理する。ページ内ジャンプで履歴を積まない
+
+## やってはいけないこと
+
+- `html { scroll-behavior: smooth }` を付ける（戻ったときの復元が壊れる）。なめらかなスクロールが必要なら、クリック時の `scrollIntoView` で個別に行う
+- `history.scrollRestoration` を別の場所で書き換える
+- ページ全体のスクロールを `body` / `html` 以外の要素（`overflow: auto` の全画面ラッパーなど）に移す。ブラウザもこの仕組みも `window` のスクロールしか復元できない
+- スクロールを止めるために `body` を `position: fixed` にする。止めるなら `overflow: hidden` だけにし、閉じたとき・ページ移動時に必ず元へ戻す（`Header.tsx` のメニューが基準）
+- 表示後に高さが大きく変わる要素を足す（`width` / `height` の無い画像、読み込み後に挿入される帯・バナー、初期表示で閉じていて後から開く要素）。戻ったときの位置がずれる
+- 一覧の絞り込み・タブを `useState` だけで持つ。戻ると「すべて」に戻り、一覧の高さが変わって位置がずれる。`lib/useQueryFilter.ts` で URL のクエリ（`/column?category=aircon`、`/works?area=kasuga`）に残す。クエリ付き URL は canonical をクエリ無しのページに向ける
+
+## サイト内リンクの書き方
+
+- サイト内リンクは `next/link` の `<Link>` を使う。`<a href="/...">` を直書きすると、ページ全体を読み直して入力中のフォームが消える
+- `<a>` を使ってよいのは `tel:` / `mailto:` / 外部サイト / スキップリンク（`#main`）だけ
+- トップの各セクションへのリンクは、実在する id に向ける：`/#pricing`・`/#estimate`・`/#contact`・`/#services`・`/#featured`・`/#results`・`/#area`・`/#column`
+- id を変える・セクションを消すときは、`rg "#旧id"` でリンク元を全部直す
+- 内部リンクを `https://makoto-hk.com/...` の絶対 URL で書かない（構造化データ・canonical は除く）
+- 別タブで開く外部リンクには `rel="noopener noreferrer"` を付ける
+
+## 公開前チェック
+
+1. `npm run build`
+2. `npm run check:links` で、リンク切れ・存在しないアンカー・孤立ページ・`noopener` 漏れが 0 件であること
+3. スクロールや固定要素・一覧の表示を変えたときは、スマホ幅で「一覧を下までスクロール → カードを開く → 戻る」を試し、元の位置に戻ることを確かめる（トップ、`/column`、`/works`、`/areas`）

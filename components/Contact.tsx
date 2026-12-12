@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import {
@@ -470,7 +471,7 @@ export function Contact() {
           </button>
           <p className={styles.privacy}>
             送信により
-            <a href="/privacy">プライバシーポリシー</a>
+            <Link href="/privacy">プライバシーポリシー</Link>
             に同意したものとみなします。
           </p>
         </form>

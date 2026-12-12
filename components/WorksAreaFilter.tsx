@@ -1,16 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import { workAreaFilters, type WorkAreaKey, type WorkCase } from "@/lib/works";
+import { useQueryFilter } from "@/lib/useQueryFilter";
 import styles from "@/app/works/works.module.css";
 
 export function WorksAreaFilter({ cases }: { cases: WorkCase[] }) {
-  const [area, setArea] = useState<WorkAreaKey | "all">("all");
   const available = useMemo(() => {
     const keys = new Set(cases.map((item) => item.areaKey));
     return workAreaFilters.filter((item) => item.key === "all" || keys.has(item.key as WorkAreaKey));
   }, [cases]);
+  const [area, setArea] = useQueryFilter<WorkAreaKey | "all">(
+    "area",
+    available.map((item) => item.key),
+    "all",
+  );
 
   const visible = area === "all" ? cases : cases.filter((item) => item.areaKey === area);
   const empty = visible.length === 0;

@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { AnchorScroll } from "@/components/AnchorScroll";
 import { BackToTop } from "@/components/BackToTop";
 import { MobileDock } from "@/components/MobileDock";
+import { ScrollRestoration } from "@/components/ScrollRestoration";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -82,6 +83,7 @@ export default function RootLayout({
         </a>
         <div id="top" tabIndex={-1} />
         <AnchorScroll />
+        <ScrollRestoration />
         <Header />
         <main id="main">{children}</main>
         <Footer />

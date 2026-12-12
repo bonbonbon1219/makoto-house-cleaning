@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   categoryLabel,
   columnCategories,
@@ -8,12 +8,17 @@ import {
   type ColumnCategoryId,
 } from "@/lib/column";
 import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
+import { useQueryFilter } from "@/lib/useQueryFilter";
 import styles from "@/app/column/column.module.css";
 
 type FilterId = "all" | ColumnCategoryId;
 
 export function ColumnList({ articles }: { articles: ColumnArticle[] }) {
-  const [filter, setFilter] = useState<FilterId>("all");
+  const [filter, setFilter] = useQueryFilter<FilterId>(
+    "category",
+    columnCategories.map((item) => item.id),
+    "all",
+  );
 
   const visible = useMemo(() => {
     if (filter === "all") return articles;

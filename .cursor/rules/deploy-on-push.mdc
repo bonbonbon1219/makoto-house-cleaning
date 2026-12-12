@@ -10,6 +10,7 @@ alwaysApply: true
 ## 必須手順（コードを本番反映するとき）
 
 1. `npm run build` でビルドと型チェックが通ることを確認する
+   - 続けて `npm run check:links` で問題 0 件を確認する（`navigation-scroll`）
 2. `git commit` → `git push origin main`
 3. **必ず手動で Lolipop Deploy Now へデプロイする**
    - PowerShell：`$env:NODE_OPTIONS="--use-system-ca"; lolipop deploy --project 01M5A1QZC0EAFB8Y88T3KPXAQB`

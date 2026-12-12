@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "check:links": "node scripts/check-links.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
     "optimize-images:replace": "node scripts/optimize-images.mjs --delete-originals",
     "db:generate": "drizzle-kit generate",

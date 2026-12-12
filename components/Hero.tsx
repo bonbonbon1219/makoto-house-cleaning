@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
 import { HeroMedia } from "@/components/HeroMedia";
 import styles from "./Hero.module.css";
@@ -31,9 +32,9 @@ export function Hero() {
             </a>
             <p className={styles.phoneNote}>{site.phoneNote}</p>
           </div>
-          <a href="/#contact" className="btn btn-ghost">
+          <Link href="/#contact" className="btn btn-ghost">
             フォームで問い合わせ
-          </a>
+          </Link>
         </div>
       </div>
     </section>
