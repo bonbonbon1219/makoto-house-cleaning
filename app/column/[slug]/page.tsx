@@ -202,7 +202,7 @@ export default async function ColumnArticlePage({ params }: Props) {
 
               <section className={`${styles.section} content-headings`} aria-labelledby="cluster-title">
                 <h2 id="cluster-title">関連サービス・エリア</h2>
-                <ul className={styles.links}>
+                <ul className={`${styles.links} link-list`}>
                   {article.clusterLinks.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href}>{link.label}</Link>
@@ -219,7 +219,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               {related.length > 0 ? (
                 <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
                   <h2 id="related-title">同じカテゴリの関連コラム</h2>
-                  <ul className={styles.links}>
+                  <ul className={`${styles.links} link-list`}>
                     {related.map((item) => (
                       <li key={item.slug}>
                         <Link href={`/column/${item.slug}`}>{item.title}</Link>

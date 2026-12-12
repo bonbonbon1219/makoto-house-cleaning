@@ -136,7 +136,7 @@ export default function WorksPage() {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
             <h2 id="related-title">関連ページ</h2>
-            <ul className={styles.related}>
+            <ul className={`${styles.related} link-list`}>
               <li>
                 <Link href="/services/aircon-cleaning">エアコンクリーニング</Link>
               </li>

@@ -434,7 +434,7 @@ export function FukuokaArea() {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
             <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
-            <ul className={styles.menus}>
+            <ul className={`${styles.menus} link-list`}>
               {areaServiceLinks("福岡市").map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>

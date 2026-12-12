@@ -223,7 +223,7 @@ export default async function WorkCasePage({ params }: Props) {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="links-title">
             <h2 id="links-title">関連リンク</h2>
-            <ul className={styles.related}>
+            <ul className={`${styles.related} link-list`}>
               {item.related.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
@@ -237,7 +237,7 @@ export default async function WorkCasePage({ params }: Props) {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="other-title">
             <h2 id="other-title">ほかの施工事例</h2>
-            <ul className={styles.other}>
+            <ul className={`${styles.other} link-list`}>
               {others.map((entry) => (
                 <li key={entry.slug}>
                   <Link href={`/works/${entry.slug}`}>{entry.shortTitle}</Link>

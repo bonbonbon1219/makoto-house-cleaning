@@ -93,7 +93,7 @@ export default function ServicesIndexPage() {
 
       <section className={`${styles.section} content-headings`} aria-labelledby="price-title">
         <h2 id="price-title">料金・かんたん自動見積</h2>
-        <ul className={styles.menus}>
+        <ul className={`${styles.menus} link-list`}>
           <li>
             <Link href="/#pricing">料金・かんたん自動見積</Link>
           </li>
@@ -103,7 +103,7 @@ export default function ServicesIndexPage() {
       <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
         <h2 id="area-title">対応エリア</h2>
         <p className={styles.intro}>{site.areas.join("・")}を中心に対応しています。</p>
-        <ul className={styles.menus}>
+        <ul className={`${styles.menus} link-list`}>
           {areaPages.map((page) => (
             <li key={page.slug}>
               <Link href={`/areas/${page.slug}`}>{page.h1}</Link>

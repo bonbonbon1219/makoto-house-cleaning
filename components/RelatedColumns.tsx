@@ -24,7 +24,7 @@ export function RelatedColumns({
           </Link>
         ))}
       </div>
-      <ul className={styles.links}>
+      <ul className={`${styles.links} link-list`}>
         <li>
           <Link href="/column">お役立ちコラム一覧を見る</Link>
         </li>

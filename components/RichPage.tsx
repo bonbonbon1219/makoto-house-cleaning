@@ -321,7 +321,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       {city ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
           <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
-          <ul className={styles.menus}>
+          <ul className={`${styles.menus} link-list`}>
             {areaServiceLinks(city).map((item) => (
               <li key={item.href}>
                 <Link href={item.href}>{item.label}</Link>
@@ -337,7 +337,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
           <section className={`${styles.section} content-headings`} aria-labelledby="area-title">
             <h2 id="area-title">対応エリア</h2>
             <p className={styles.intro}>{site.areas.join("・")}を中心に伺います。近隣もご相談ください。</p>
-            <ul className={styles.menus}>
+            <ul className={`${styles.menus} link-list`}>
               {serviceAreaLinks(page.h1.replace(/（.*）$/, "")).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
@@ -347,7 +347,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
           </section>
           <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
             <h2 id="related-title">関連するサービス</h2>
-            <ul className={styles.menus}>
+            <ul className={`${styles.menus} link-list`}>
               {(page.related.length
                 ? page.related.filter((item) => item.href.startsWith("/services") || item.href === "/business")
                 : serviceCluster.filter((item) => item.href !== `/services/${page.slug}`)

@@ -208,6 +208,24 @@ main [class*="tabs"] a:hover {
   text-decoration-color: transparent;
 }
 
+/*
+ * リンク一覧の行頭マーク（関連サービス・対応エリアなど）
+ * 本文テキストリンクとは別。装飾のみなので li::before に置く
+ */
+.link-list > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.link-list > li::before {
+  content: "›";
+  flex: none;
+  color: var(--ink-soft);
+  font-weight: 500;
+  line-height: inherit;
+}
+
 button,
 input,
 textarea,

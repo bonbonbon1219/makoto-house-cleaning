@@ -225,7 +225,7 @@ export default function BusinessPage() {
               <Link href="/booking">オンライン予約</Link>
               からどうぞ。
             </p>
-            <ul className={styles.areas}>
+            <ul className={`${styles.areas} link-list`}>
               {site.areas.map((name) => (
                 <li key={name}>
                   <Link href={`/areas/${areaSlugByName[name]}`}>{name}のエアコン・ハウスクリーニング</Link>
