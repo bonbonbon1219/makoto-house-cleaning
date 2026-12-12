@@ -1192,6 +1192,37 @@ export function getServicePage(slug: string) {
   return servicePages.find((page) => page.slug === slug);
 }
 
+/** 遷移カード用。代表画像があるサービス／法人ページだけ返す */
+export function destinationThumb(href: string): {
+  href: string;
+  title: string;
+  excerpt: string;
+  image: SeoIllustration;
+} | null {
+  if (href === "/business") {
+    return {
+      href,
+      title: "退去後清掃・空室クリーニング",
+      excerpt: "賃貸空室の退去後清掃、エアコンとレンジフードの分解洗浄まで。管理会社・オーナー様向けのご案内です。",
+      image: {
+        src: "/illustrations/business-vacant-room.jpg",
+        alt: "キッチン・エアコン・掃き出し窓まわりまで清掃された賃貸マンションの空室リビング",
+        width: 1024,
+        height: 576,
+      },
+    };
+  }
+  if (!href.startsWith("/services/")) return null;
+  const page = getServicePage(href.slice("/services/".length));
+  if (!page?.illustration) return null;
+  return {
+    href,
+    title: page.h1,
+    excerpt: page.lead,
+    image: page.illustration,
+  };
+}
+
 export const areaSlugByName: Record<(typeof site.areas)[number], string> = {
   福岡市: "fukuoka",
   春日市: "kasuga",

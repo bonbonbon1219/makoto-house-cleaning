@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { categoryLabel, type ColumnArticle } from "@/lib/column";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import styles from "@/app/column/column.module.css";
 
 export function RelatedColumns({
@@ -15,15 +16,18 @@ export function RelatedColumns({
     <section className={`${styles.section} content-headings`} aria-labelledby="related-columns-title">
       <h2 id="related-columns-title">{title}</h2>
       <p className={styles.intro}>現場の視点でまとめたお悩み解決コラムです。</p>
-      <div className={styles.grid}>
+      <ThumbCardGrid>
         {articles.map((item) => (
-          <Link key={item.slug} href={`/column/${item.slug}`} className={styles.card}>
-            <span className={styles.badge}>{categoryLabel(item.category)}</span>
-            <h3 style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.5 }}>{item.title}</h3>
-            <p className={styles.cardExcerpt}>{item.excerpt}</p>
-          </Link>
+          <ThumbCard
+            key={item.slug}
+            href={`/column/${item.slug}`}
+            title={item.title}
+            excerpt={item.excerpt}
+            badge={categoryLabel(item.category)}
+            image={item.eyecatch}
+          />
         ))}
-      </div>
+      </ThumbCardGrid>
       <ul className={`${styles.links} link-list`}>
         <li>
           <Link href="/column">お役立ちコラム一覧を見る</Link>

@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { OptimizedImage } from "@/components/OptimizedImage";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import { workAreaFilters, type WorkAreaKey, type WorkCase } from "@/lib/works";
 import styles from "@/app/works/works.module.css";
 
@@ -35,31 +34,20 @@ export function WorksAreaFilter({ cases }: { cases: WorkCase[] }) {
       {empty ? (
         <p className={styles.intro}>このエリアの施工事例は順次追加中です。ほかのエリアやサービスページもご覧ください。</p>
       ) : (
-        <div className={styles.grid}>
+        <ThumbCardGrid>
           {visible.map((item) => (
-            <Link key={item.slug} href={`/works/${item.slug}`} className={styles.card}>
-              <div className={styles.frame}>
-                <OptimizedImage
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  width={item.image.width}
-                  height={item.image.height}
-                  className={styles.photo}
-                  sizes="(max-width: 720px) 100vw, 50vw"
-                  quality={90}
-                />
-              </div>
-              <div className={styles.cardBody}>
-                <p className={styles.service}>
-                  {item.serviceLabel} · {item.areaLabel}
-                </p>
-                <h3>{item.shortTitle}</h3>
-                <p className={styles.cardLead}>{item.catchLine}</p>
-                <span className={styles.more}>事例を見る</span>
-              </div>
-            </Link>
+            <ThumbCard
+              key={item.slug}
+              href={`/works/${item.slug}`}
+              title={item.shortTitle}
+              excerpt={item.catchLine}
+              badge={`${item.serviceLabel} · ${item.areaLabel}`}
+              image={item.image}
+              quality={90}
+              moreLabel="事例を見る"
+            />
           ))}
-        </div>
+        </ThumbCardGrid>
       )}
     </>
   );

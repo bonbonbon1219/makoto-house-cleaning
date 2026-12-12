@@ -96,49 +96,6 @@
   color: var(--teal-deep);
 }
 
-.grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.35rem;
-}
-
-.card {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 1.15rem 1.2rem;
-  border: 1px solid var(--line);
-  background: var(--fog);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.25s var(--ease);
-}
-
-.card:hover {
-  border-color: var(--teal);
-}
-
-.card h2 {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-}
-
-.cardExcerpt {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
-.cardMeta {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-}
-
 .section {
   margin-top: 3rem;
 }
@@ -427,10 +384,6 @@
 }
 
 @media (min-width: 720px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .table {
     font-size: 0.9rem;
   }

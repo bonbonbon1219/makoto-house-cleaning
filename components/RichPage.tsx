@@ -3,9 +3,11 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { LinkedText } from "@/components/LinkedText";
 import { RelatedColumns } from "@/components/RelatedColumns";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import {
   areaServiceLinks,
   areaSlugByName,
+  destinationThumb,
   fukuokaAreaServed,
   serviceAreaLinks,
   serviceCluster,
@@ -296,37 +298,41 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
       {relatedWorks.length > 0 ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
           <h2 id="works-title">関連する施工事例</h2>
-          <div className={styles.workCards}>
+          <ThumbCardGrid>
             {relatedWorks.map((item) => (
-              <Link key={item.slug} href={`/works/${item.slug}`} className={`${styles.card} ${styles.cardLink}`}>
-                <div className={styles.workThumb}>
-                  <OptimizedImage
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    className={styles.workPhoto}
-                    sizes="(max-width: 720px) 100vw, 40vw"
-                    quality={90}
-                  />
-                </div>
-                <h3>{item.shortTitle}</h3>
-                <p>{item.catchLine}</p>
-              </Link>
+              <ThumbCard
+                key={item.slug}
+                href={`/works/${item.slug}`}
+                title={item.shortTitle}
+                excerpt={item.catchLine}
+                image={item.image}
+                sizes="(max-width: 720px) 100vw, 40vw"
+                quality={90}
+              />
             ))}
-          </div>
+          </ThumbCardGrid>
         </section>
       ) : null}
 
       {city ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
           <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
+          <ThumbCardGrid>
+            {areaServiceLinks(city).map((item) => {
+              const thumb = destinationThumb(item.href);
+              if (!thumb) return null;
+              return (
+                <ThumbCard
+                  key={item.href}
+                  href={item.href}
+                  title={item.label}
+                  excerpt={thumb.excerpt}
+                  image={thumb.image}
+                />
+              );
+            })}
+          </ThumbCardGrid>
           <ul className={`${styles.menus} link-list`}>
-            {areaServiceLinks(city).map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
             <li>
               <Link href="/areas">対応エリア一覧</Link>
             </li>
@@ -347,15 +353,25 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
           </section>
           <section className={`${styles.section} content-headings`} aria-labelledby="related-title">
             <h2 id="related-title">関連するサービス</h2>
-            <ul className={`${styles.menus} link-list`}>
+            <ThumbCardGrid>
               {(page.related.length
                 ? page.related.filter((item) => item.href.startsWith("/services") || item.href === "/business")
                 : serviceCluster.filter((item) => item.href !== `/services/${page.slug}`)
-              ).map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ))}
+              ).map((item) => {
+                const thumb = destinationThumb(item.href);
+                if (!thumb) return null;
+                return (
+                  <ThumbCard
+                    key={item.href}
+                    href={item.href}
+                    title={item.label}
+                    excerpt={thumb.excerpt}
+                    image={thumb.image}
+                  />
+                );
+              })}
+            </ThumbCardGrid>
+            <ul className={`${styles.menus} link-list`}>
               <li>
                 <Link href="/services">サービス一覧</Link>
               </li>

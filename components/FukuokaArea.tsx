@@ -2,9 +2,10 @@ import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
-import { areaServiceLinks, fukuokaAreaServed } from "@/lib/seoContent";
+import { areaServiceLinks, destinationThumb, fukuokaAreaServed } from "@/lib/seoContent";
 import { site } from "@/lib/site";
 import { worksInFukuoka } from "@/lib/works";
 import styles from "./RichPage.module.css";
@@ -402,27 +403,19 @@ export function FukuokaArea() {
                 <p className={styles.intro}>
                   福岡市周辺で行った作業後の写真です（個人を特定できる住所は載せていません）。
                 </p>
-                <div className={styles.workCards}>
+                <ThumbCardGrid>
                   {fukuokaWorks.map((item) => (
-                    <Link key={item.slug} href={`/works/${item.slug}`} className={`${styles.card} ${styles.cardLink}`}>
-                      <div className={styles.workThumb}>
-                        <OptimizedImage
-                          src={item.image.src}
-                          alt={item.image.alt}
-                          width={item.image.width}
-                          height={item.image.height}
-                          className={styles.workPhoto}
-                          sizes="(max-width: 720px) 100vw, 40vw"
-                          quality={90}
-                        />
-                      </div>
-                      <h3>{item.shortTitle}</h3>
-                      <p>
-                        {item.areaLabel} · {item.serviceLabel}
-                      </p>
-                    </Link>
+                    <ThumbCard
+                      key={item.slug}
+                      href={`/works/${item.slug}`}
+                      title={item.shortTitle}
+                      excerpt={`${item.areaLabel} · ${item.serviceLabel}`}
+                      image={item.image}
+                      sizes="(max-width: 720px) 100vw, 40vw"
+                      quality={90}
+                    />
                   ))}
-                </div>
+                </ThumbCardGrid>
                 <p className={styles.intro}>
                   <Link href="/works">施工事例一覧をすべて見る</Link>
                 </p>
@@ -434,12 +427,22 @@ export function FukuokaArea() {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="menu-title">
             <h2 id="menu-title">このエリアでよく依頼されるメニュー</h2>
+            <ThumbCardGrid>
+              {areaServiceLinks("福岡市").map((item) => {
+                const thumb = destinationThumb(item.href);
+                if (!thumb) return null;
+                return (
+                  <ThumbCard
+                    key={item.href}
+                    href={item.href}
+                    title={item.label}
+                    excerpt={thumb.excerpt}
+                    image={thumb.image}
+                  />
+                );
+              })}
+            </ThumbCardGrid>
             <ul className={`${styles.menus} link-list`}>
-              {areaServiceLinks("福岡市").map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ))}
               <li>
                 <Link href="/areas">対応エリア一覧</Link>
               </li>

@@ -98,72 +98,10 @@
   letter-spacing: 0.04em;
 }
 
-.grid {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 1.35rem;
-}
-
-.card {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
-}
-
-.card:hover {
-  border-color: var(--teal);
-  background: var(--fog);
-}
-
-.frame {
-  background: var(--fog);
-  border-bottom: 1px solid var(--line);
-}
-
 .photo {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.cardBody {
-  padding: 1.15rem 1.2rem 1.35rem;
-}
-
-.cardBody h2,
-.cardBody h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  letter-spacing: 0.03em;
-  line-height: 1.45;
-}
-
-.service {
-  margin: 0 0 0.45rem;
-  color: var(--teal);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.cardLead {
-  margin: 0.65rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
-.more {
-  display: inline-block;
-  margin-top: 0.85rem;
-  color: var(--teal-deep);
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 
 .heroFigure {
@@ -283,12 +221,6 @@
 .related li,
 .other li {
   margin: 0;
-}
-
-@media (min-width: 720px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 980px) {

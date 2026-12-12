@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categoryLabel } from "@/lib/column";
 import { latestColumns } from "@/lib/columns";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import styles from "./HomeColumns.module.css";
 
 export function HomeColumns() {
@@ -18,15 +19,19 @@ export function HomeColumns() {
           </p>
         </div>
 
-        <div className={styles.grid}>
+        <ThumbCardGrid columns={3}>
           {items.map((item) => (
-            <Link key={item.slug} href={`/column/${item.slug}`} className={styles.card}>
-              <span className={styles.badge}>{categoryLabel(item.category)}</span>
-              <h3>{item.title}</h3>
-              <p>{item.excerpt}</p>
-            </Link>
+            <ThumbCard
+              key={item.slug}
+              href={`/column/${item.slug}`}
+              title={item.title}
+              excerpt={item.excerpt}
+              badge={categoryLabel(item.category)}
+              image={item.eyecatch}
+              sizes="(max-width: 800px) 100vw, 33vw"
+            />
           ))}
-        </div>
+        </ThumbCardGrid>
 
         <p className={styles.more}>
           <Link href="/column">お役立ちコラム一覧へ</Link>

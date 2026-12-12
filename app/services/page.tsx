@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { RichLayout } from "@/components/RichPage";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import styles from "@/components/RichPage.module.css";
 import { areaPages, servicePages } from "@/lib/seoContent";
 import { site } from "@/lib/site";
@@ -61,14 +62,17 @@ export default function ServicesIndexPage() {
 
       <section className={`${styles.section} content-headings`} aria-labelledby="service-title">
         <h2 id="service-title">主なサービス</h2>
-        <div className={styles.cards}>
+        <ThumbCardGrid>
           {servicePages.map((page) => (
-            <Link key={page.slug} href={`/services/${page.slug}`} className={`${styles.card} ${styles.cardLink}`}>
-              <h3>{page.h1}</h3>
-              <p>{page.lead}</p>
-            </Link>
+            <ThumbCard
+              key={page.slug}
+              href={`/services/${page.slug}`}
+              title={page.h1}
+              excerpt={page.lead}
+              image={page.illustration}
+            />
           ))}
-        </div>
+        </ThumbCardGrid>
       </section>
 
       <section className={`${styles.section} content-headings`} aria-labelledby="owner-title">

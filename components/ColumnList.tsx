@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   categoryLabel,
@@ -8,6 +7,7 @@ import {
   type ColumnArticle,
   type ColumnCategoryId,
 } from "@/lib/column";
+import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import styles from "@/app/column/column.module.css";
 
 type FilterId = "all" | ColumnCategoryId;
@@ -43,15 +43,19 @@ export function ColumnList({ articles }: { articles: ColumnArticle[] }) {
       {visible.length === 0 ? (
         <p className={styles.empty}>このカテゴリの記事はまだありません。</p>
       ) : (
-        <div className={styles.grid}>
+        <ThumbCardGrid>
           {visible.map((item) => (
-            <Link key={item.slug} href={`/column/${item.slug}`} className={styles.card}>
-              <span className={styles.badge}>{categoryLabel(item.category)}</span>
-              <h2>{item.title}</h2>
-              <p className={styles.cardExcerpt}>{item.excerpt}</p>
-            </Link>
+            <ThumbCard
+              key={item.slug}
+              href={`/column/${item.slug}`}
+              title={item.title}
+              excerpt={item.excerpt}
+              badge={categoryLabel(item.category)}
+              image={item.eyecatch}
+              titleAs="h2"
+            />
           ))}
-        </div>
+        </ThumbCardGrid>
       )}
     </>
   );
