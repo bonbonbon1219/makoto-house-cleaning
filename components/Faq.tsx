@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { faqs } from "@/lib/site";
-import { faqQuestion } from "@/lib/faq";
+import { FaqAccordion } from "@/components/ContentFaq";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
-import { LinkedText } from "@/components/LinkedText";
 import styles from "./Faq.module.css";
 
 export function Faq() {
@@ -24,19 +23,7 @@ export function Faq() {
           </p>
         </div>
 
-        <div className={styles.list}>
-          {faqs.map((item) => {
-            const q = faqQuestion(item.q);
-            return (
-              <details key={q} className={styles.item}>
-                <summary className={styles.q}>{q}</summary>
-                <p className={styles.a}>
-                  <LinkedText text={item.a} currentPath="/" />
-                </p>
-              </details>
-            );
-          })}
-        </div>
+        <FaqAccordion items={faqs} currentPath="/" flush onPaper />
       </div>
     </section>
   );

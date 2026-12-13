@@ -296,29 +296,6 @@
   font-weight: 700;
 }
 
-.faqList {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1.15rem;
-}
-
-.faqItem {
-  border: 1px solid var(--line);
-  background: var(--fog);
-  padding: 0.85rem 1rem;
-}
-
-.faqItem summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.faqItem p {
-  margin: 0.65rem 0 0;
-  color: var(--ink-soft);
-  line-height: 1.75;
-}
-
 .author {
   margin-top: 2.5rem;
   padding: 1.2rem 1.25rem;

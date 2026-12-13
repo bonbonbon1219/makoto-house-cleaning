@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { BusinessInquiry } from "@/components/BusinessInquiry";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { ContentFaq } from "@/components/ContentFaq";
 import { RelatedColumns } from "@/components/RelatedColumns";
 import { businessFaqs } from "@/lib/businessPage";
 import { columnsForBusiness } from "@/lib/columns";
@@ -234,20 +235,7 @@ export default function BusinessPage() {
             </ul>
           </section>
 
-          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title" className="head-quiet">よくあるご相談</h2>
-            <div className={styles.faqs}>
-              {businessFaqs.map((item) => {
-                const q = faqQuestion(item.q);
-                return (
-                  <section key={q}>
-                    <h3>{q}</h3>
-                    <p>{item.a}</p>
-                  </section>
-                );
-              })}
-            </div>
-          </section>
+          <ContentFaq items={businessFaqs} currentPath="/business" className={styles.section} />
 
           <RelatedColumns
             title="関連するお役立ち記事"

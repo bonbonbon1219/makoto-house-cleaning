@@ -1,0 +1,37 @@
+---
+description: FAQブロックのUIは ContentFaq / FaqAccordion に統一。開閉式のみ。見出しは「よくある質問」
+alwaysApply: true
+---
+
+# FAQブロックの見た目・実装（必須）
+
+サイト内の「よくある質問」は、ページごとに形を変えない。質問文の「？」ルールは `faq-question-mark.mdc` を併せて守る。
+
+## 使う部品
+
+- **下層ページ**（サービス・エリア・コラム・施工事例・法人など）→ `components/ContentFaq.tsx` の `ContentFaq`
+- **トップの FAQ セクション** → 見出しは既存の `section-title` のまま、リストだけ `FaqAccordion`（`flush` + `onPaper`）
+- スタイルは `ContentFaq.module.css` だけを使う。ページ用 CSS に `.faqs` / `.faqList` / `.faqItem` を新設しない
+
+## 形（必ずこの型）
+
+- **開閉式**（`<details>` / `<summary>`）。質問＝H3の常時表示カードにはしない
+- 右端に **＋／－**（共通CSS）
+- 回答文は `LinkedText` 経由（`ContentFaq` / `FaqAccordion` が処理）
+- 下層のセクション見出しは **`よくある質問`** ＋ `head-quiet`（`ContentFaq` の既定）
+  - 「よくある疑問」「よくあるご相談」など別名にしない
+
+## やってはいけないこと
+
+- ページ独自の FAQ マークアップ（常時オープンの `h3`＋`p` カード、自前の `details` など）
+- FAQ 用の見た目を `business.module.css` や `works.module.css` などに複製すること
+- `/works` **一覧**に FAQ ブロックや FAQ 構造化データを置くこと（詳細 `/works/[slug]` は可）
+
+## 構造化データ
+
+- 画面の FAQ と同じ内容だけを `FAQPage` JSON-LD にする
+- JSON-LD の質問は `faqQuestion()`、回答はプレーンテキスト（`stripInlineLinks`）。リンクタグは入れない
+
+## 新規ページ
+
+FAQ を足すときは `ContentFaq`（またはトップなら `FaqAccordion`）を置くだけにする。独自実装しない。

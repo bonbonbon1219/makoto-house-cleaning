@@ -12,3 +12,5 @@ alwaysApply: true
 - 「ですか。」のように句点で終わらせない
 
 例外: `/works` 一覧ページには FAQ ブロックも FAQ 構造化データも置かない。各事例ページ（`/works/[slug]`）の FAQ は残してよい。
+
+FAQブロックの**見た目・実装の統一**は `faq-ui.mdc`（`ContentFaq` / `FaqAccordion`）に従う。

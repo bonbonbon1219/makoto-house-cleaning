@@ -102,30 +102,26 @@
   letter-spacing: 0.04em;
 }
 
-.cards,
-.faqs {
+.cards {
   display: grid;
   gap: 1rem;
   margin-top: 1.25rem;
 }
 
-.card,
-.faqs section {
+.card {
   margin: 0;
   padding: 1.15rem 1.2rem;
   background: var(--fog);
   border: 1px solid var(--line);
 }
 
-.card h3,
-.faqs h3 {
+.card h3 {
   margin: 0;
   font-size: 1.05rem;
   letter-spacing: 0.03em;
 }
 
-.card p,
-.faqs p {
+.card p {
   margin: 0.55rem 0 0;
   color: var(--ink-soft);
 }

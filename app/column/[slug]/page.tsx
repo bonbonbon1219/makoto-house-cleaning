@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ColumnBlocks } from "@/components/ColumnBlocks";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
 import { categoryLabel, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
@@ -171,22 +172,11 @@ export default async function ColumnArticlePage({ params }: Props) {
             <div className={`content-measure ${styles.articleBody}`}>
               <ColumnBlocks blocks={article.blocks} currentPath={`/column/${article.slug}`} />
 
-              <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-                <h2 id="faq-title" className="head-quiet">よくある疑問</h2>
-                <div className={styles.faqList}>
-                  {article.faqs.map((item) => {
-                    const q = faqQuestion(item.q);
-                    return (
-                      <details key={q} className={styles.faqItem}>
-                        <summary>{q}</summary>
-                        <p>
-                          <LinkedText text={item.a} currentPath={`/column/${article.slug}`} />
-                        </p>
-                      </details>
-                    );
-                  })}
-                </div>
-              </section>
+              <ContentFaq
+                items={article.faqs}
+                currentPath={`/column/${article.slug}`}
+                className={styles.section}
+              />
 
               <section className={`${styles.author} content-headings`} aria-labelledby="author-title">
                 <h2 id="author-title" className="head-guide">この記事を書いた人</h2>

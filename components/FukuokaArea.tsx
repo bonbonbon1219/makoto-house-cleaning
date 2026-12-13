@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
@@ -379,22 +380,7 @@ export function FukuokaArea() {
             </div>
           </section>
 
-          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title" className="head-quiet">よくある質問</h2>
-            <div className={styles.faqs}>
-              {faqs.map((item) => {
-                const q = faqQuestion(item.q);
-                return (
-                  <section key={q}>
-                    <h3>{q}</h3>
-                    <p>
-                      <LinkedText text={item.a} currentPath="/areas/fukuoka" />
-                    </p>
-                  </section>
-                );
-              })}
-            </div>
-          </section>
+          <ContentFaq items={faqs} currentPath="/areas/fukuoka" className={styles.section} />
 
           <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
             <h2 id="works-title" className="head-guide">福岡市内の施工事例</h2>

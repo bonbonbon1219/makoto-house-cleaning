@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
@@ -204,22 +205,7 @@ export default async function WorkCasePage({ params }: Props) {
             ))}
           </div>
 
-          <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-            <h2 id="faq-title" className="head-quiet">よくある質問</h2>
-            <div className={styles.faqs}>
-              {item.faqs.map((faq) => {
-                const q = faqQuestion(faq.q);
-                return (
-                  <section key={q}>
-                    <h3>{q}</h3>
-                    <p>
-                      <LinkedText text={faq.a} currentPath={`/works/${item.slug}`} />
-                    </p>
-                  </section>
-                );
-              })}
-            </div>
-          </section>
+          <ContentFaq items={item.faqs} currentPath={`/works/${item.slug}`} className={styles.section} />
 
           <section className={`${styles.section} content-headings`} aria-labelledby="links-title">
             <h2 id="links-title" className="head-guide">関連リンク</h2>

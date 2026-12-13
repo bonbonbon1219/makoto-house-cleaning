@@ -16,6 +16,7 @@ import {
   type SeoSection,
 } from "@/lib/seoContent";
 import { columnsForService } from "@/lib/columns";
+import { ContentFaq } from "@/components/ContentFaq";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
 import { site } from "@/lib/site";
@@ -276,24 +277,7 @@ export function RichPage({ page, parent, kicker }: { page: SeoPage; parent: { hr
         <ContentSection key={section.heading} section={section} currentPath={path} />
       ))}
 
-      {faqs.length > 0 ? (
-        <section className={`${styles.section} content-headings`} aria-labelledby="faq-title">
-          <h2 id="faq-title" className="head-quiet">よくある質問</h2>
-          <div className={styles.faqList}>
-            {faqs.map((item) => {
-              const q = faqQuestion(item.q);
-              return (
-                <details key={q} className={styles.faqItem}>
-                  <summary>{q}</summary>
-                  <p>
-                    <LinkedText text={item.a} currentPath={`${parent.href}/${page.slug}`} />
-                  </p>
-                </details>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
+      <ContentFaq items={faqs} currentPath={path} className={styles.section} />
 
       {relatedWorks.length > 0 ? (
         <section className={`${styles.section} content-headings`} aria-labelledby="works-title">
