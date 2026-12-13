@@ -5,6 +5,7 @@ import { BusinessInquiry } from "@/components/BusinessInquiry";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { ContentFaq } from "@/components/ContentFaq";
 import { RelatedColumns } from "@/components/RelatedColumns";
+import { StepCards } from "@/components/StepCards";
 import { businessFaqs } from "@/lib/businessPage";
 import { columnsForBusiness } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
@@ -66,10 +67,22 @@ const menus = [
 ] as const;
 
 const steps = [
-  "物件の情報をご連絡ください。住所、間取り、鍵の受け渡し、希望日、汚れの程度が分かると見積もりが早くなります。",
-  "内容を確認し、日程とお見積りをご案内します。",
-  "空室を清掃します。作業中に破損や設備の不具合に気づいたら、その場でご連絡します。修理や部品交換はしません。",
-  "作業前後の写真をメールでお送りし、ご請求します。",
+  {
+    title: "ご連絡",
+    body: "物件の情報をご連絡ください。住所、間取り、鍵の受け渡し、希望日、汚れの程度が分かると見積もりが早くなります。",
+  },
+  {
+    title: "お見積り",
+    body: "内容を確認し、日程とお見積りをご案内します。",
+  },
+  {
+    title: "空室清掃",
+    body: "空室を清掃します。作業中に破損や設備の不具合に気づいたら、その場でご連絡します。修理や部品交換はしません。",
+  },
+  {
+    title: "写真・ご請求",
+    body: "作業前後の写真をメールでお送りし、ご請求します。",
+  },
 ] as const;
 
 export default function BusinessPage() {
@@ -212,11 +225,7 @@ export default function BusinessPage() {
 
           <section className={`${styles.section} content-headings`} aria-labelledby="flow-title">
             <h2 id="flow-title">ご依頼の流れ</h2>
-            <ol className={styles.steps}>
-              {steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            <StepCards steps={steps} columns={4} />
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="area-title">

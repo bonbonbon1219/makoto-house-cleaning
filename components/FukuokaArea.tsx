@@ -3,6 +3,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { StepCards } from "@/components/StepCards";
 import { ThumbCard, ThumbCardGrid } from "@/components/ThumbCard";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
@@ -106,11 +107,11 @@ const prices = [
 ] as const;
 
 const steps = [
-  "養生をします。",
-  "分解します。",
-  "高圧洗浄します。",
-  "組み立てます。",
-  "試運転まで見て終わります。",
+  { title: "養生" },
+  { title: "分解" },
+  { title: "高圧洗浄" },
+  { title: "組み立て" },
+  { title: "試運転" },
 ] as const;
 
 const bookingNotes = [
@@ -347,25 +348,7 @@ export function FukuokaArea() {
             <p className={styles.intro}>
               壁掛け1台でおよそ60〜90分、お掃除機能付きはそれより長くなります。
             </p>
-            <div className={styles.flow}>
-              <ol className={styles.steps}>
-                {steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <figure className={styles.figure}>
-                <div className={`${styles.frame} ${styles.frameTall}`}>
-                  <OptimizedImage
-                    src="/areas/fukuoka-care.webp"
-                    alt="壁掛けエアコンのある和室（イメージ）"
-                    fill
-                    sizes="(max-width: 800px) 100vw, 480px"
-                    className={styles.photo}
-                  />
-                </div>
-                <figcaption className={styles.caption}>イメージ</figcaption>
-              </figure>
-            </div>
+            <StepCards steps={steps} columns={5} />
           </section>
 
           <section className={`${styles.section} content-headings`} aria-labelledby="booking-title">

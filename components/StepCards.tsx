@@ -1,8 +1,18 @@
 import type { ReactNode } from "react";
 import styles from "./StepCards.module.css";
 
-function labelOf(step: string) {
-  return step.replace(/。$/u, "").trim();
+export type StepCardItem = {
+  title: string;
+  body?: string;
+};
+
+function normalizeSteps(steps: readonly (string | StepCardItem)[]): StepCardItem[] {
+  return steps.map((step) => {
+    if (typeof step === "string") {
+      return { title: step.replace(/。$/u, "").trim() };
+    }
+    return step;
+  });
 }
 
 function iconFor(label: string, index: number): ReactNode {
@@ -34,7 +44,7 @@ function iconFor(label: string, index: number): ReactNode {
       </svg>
     );
   }
-  if (key.includes("高圧") || key.includes("洗浄") || key.includes("つけ置き")) {
+  if (key.includes("高圧") || key.includes("洗浄") || key.includes("つけ置き") || key.includes("空室清掃")) {
     return (
       <svg {...common}>
         <path d="M20 14c8 10 8 26 0 36" />
@@ -78,33 +88,79 @@ function iconFor(label: string, index: number): ReactNode {
       </svg>
     );
   }
+  if (key.includes("ご連絡") || key.includes("お問い合わせ")) {
+    return (
+      <svg {...common}>
+        <rect x="20" y="8" width="24" height="48" rx="4" />
+        <circle cx="32" cy="48" r="2" fill="currentColor" stroke="none" />
+        <path d="M26 18h12" />
+      </svg>
+    );
+  }
+  if (key.includes("お見積り") || key.includes("見積")) {
+    return (
+      <svg {...common}>
+        <path d="M14 18h36v34H14z" />
+        <path d="M22 28h20M22 36h14M22 44h18" />
+        <path d="M40 12v8H24v-8" />
+      </svg>
+    );
+  }
+  if (key.includes("写真") || key.includes("ご請求") || key.includes("お支払い")) {
+    return (
+      <svg {...common}>
+        <rect x="12" y="18" width="40" height="28" rx="3" />
+        <path d="M12 26h40" />
+        <circle cx="22" cy="36" r="3" />
+        <path d="M30 36h14" />
+      </svg>
+    );
+  }
 
   const fallbacks = [
-    <svg key="f0" {...common}><circle cx="32" cy="32" r="14" /><path d="M32 22v20M22 32h20" /></svg>,
-    <svg key="f1" {...common}><rect x="16" y="16" width="32" height="32" rx="4" /><path d="M24 32h16" /></svg>,
-    <svg key="f2" {...common}><path d="M16 40h32M20 40V24h24v16" /></svg>,
+    <svg key="f0" {...common}>
+      <circle cx="32" cy="32" r="14" />
+      <path d="M32 22v20M22 32h20" />
+    </svg>,
+    <svg key="f1" {...common}>
+      <rect x="16" y="16" width="32" height="32" rx="4" />
+      <path d="M24 32h16" />
+    </svg>,
+    <svg key="f2" {...common}>
+      <path d="M16 40h32M20 40V24h24v16" />
+    </svg>,
   ];
   return fallbacks[index % fallbacks.length];
 }
 
-/** サービス詳細などの作業工程カード（ソフトカード 3列） */
-export function StepCards({ steps }: { steps: readonly string[] }) {
-  if (!steps.length) return null;
+/** 作業工程・依頼の流れ用ソフトカード */
+export function StepCards({
+  steps,
+  columns = 3,
+}: {
+  steps: readonly (string | StepCardItem)[];
+  /** デスクトップ列数（福岡5工程・法人4工程など） */
+  columns?: 3 | 4 | 5;
+}) {
+  const items = normalizeSteps(steps);
+  if (!items.length) return null;
+
+  const hasBody = items.some((item) => Boolean(item.body));
+  const columnClass =
+    columns === 5 ? styles.cols5 : columns === 4 ? styles.cols4 : styles.cols3;
 
   return (
-    <ol className={styles.list}>
-      {steps.map((step, index) => {
-        const label = labelOf(step);
-        return (
-          <li key={`${index}-${label}`} className={styles.item}>
-            <article className={styles.card}>
-              <span className={styles.step}>STEP {index + 1}</span>
-              <div className={styles.icon}>{iconFor(label, index)}</div>
-              <h3 className={styles.title}>{label}</h3>
-            </article>
-          </li>
-        );
-      })}
+    <ol className={`${styles.list} ${columnClass}${hasBody ? ` ${styles.withBody}` : ""}`}>
+      {items.map((item, index) => (
+        <li key={`${index}-${item.title}`} className={styles.item}>
+          <article className={styles.card}>
+            <span className={styles.step}>STEP {index + 1}</span>
+            <div className={styles.icon}>{iconFor(item.title, index)}</div>
+            <h3 className={styles.title}>{item.title}</h3>
+            {item.body ? <p className={styles.body}>{item.body}</p> : null}
+          </article>
+        </li>
+      ))}
     </ol>
   );
 }

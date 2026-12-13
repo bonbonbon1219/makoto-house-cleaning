@@ -126,33 +126,6 @@
   color: var(--ink-soft);
 }
 
-.steps {
-  display: grid;
-  gap: 0.85rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.steps li {
-  position: relative;
-  padding: 0.95rem 1rem 0.95rem 3.4rem;
-  background: var(--fog);
-  border: 1px solid var(--line);
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step, decimal-leading-zero);
-  position: absolute;
-  left: 0.9rem;
-  top: 0.95rem;
-  color: var(--teal);
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-}
-
 .areas {
   display: flex;
   flex-wrap: wrap;
