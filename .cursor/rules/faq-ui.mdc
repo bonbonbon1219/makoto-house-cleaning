@@ -1,11 +1,11 @@
 ---
-description: FAQブロックのUIは ContentFaq / FaqAccordion に統一。開閉式のみ。見出しは「よくある質問」
+description: FAQは ContentFaq / FaqAccordion。見出し「よくあるご質問」。各項目の頭に Q / A。開閉式のみ
 alwaysApply: true
 ---
 
 # FAQブロックの見た目・実装（必須）
 
-サイト内の「よくある質問」は、ページごとに形を変えない。質問文の「？」ルールは `faq-question-mark.mdc` を併せて守る。
+サイト内の FAQ は、ページごとに形を変えない。質問文の「？」ルールは `faq-question-mark.mdc` を併せて守る。
 
 ## 使う部品
 
@@ -16,21 +16,25 @@ alwaysApply: true
 ## 形（必ずこの型）
 
 - **開閉式**（`<details>` / `<summary>`）。質問＝H3の常時表示カードにはしない
+- 各項目の先頭に **Q**（質問）と **A**（回答）。`ContentFaq` / `FaqAccordion` が付ける（装飾用・`aria-hidden`）。データや JSON-LD の文言に「Q」「A」を書き足さない
 - 右端に **＋／－**（共通CSS）
 - 回答文は `LinkedText` 経由（`ContentFaq` / `FaqAccordion` が処理）
-- 下層のセクション見出しは **`よくある質問`** ＋ `head-quiet`（`ContentFaq` の既定）
-  - 「よくある疑問」「よくあるご相談」など別名にしない
+- セクション見出しは **`よくあるご質問`**（下層は `head-quiet`。`ContentFaq` の既定）
+  - 「よくある質問」「よくある疑問」「よくあるご相談」など別名にしない
+  - トップだけ前後に主題を足してよい（例：`エアコンクリーニング・掃除のよくあるご質問`）。末尾は必ず「よくあるご質問」
 
 ## やってはいけないこと
 
 - ページ独自の FAQ マークアップ（常時オープンの `h3`＋`p` カード、自前の `details` など）
 - FAQ 用の見た目を `business.module.css` や `works.module.css` などに複製すること
 - `/works` **一覧**に FAQ ブロックや FAQ 構造化データを置くこと（詳細 `/works/[slug]` は可）
+- 質問・回答テキストの先頭に手動で `Q.` `A.` を付けること（二重表示になる）
 
 ## 構造化データ
 
 - 画面の FAQ と同じ内容だけを `FAQPage` JSON-LD にする
 - JSON-LD の質問は `faqQuestion()`、回答はプレーンテキスト（`stripInlineLinks`）。リンクタグは入れない
+- JSON-LD に「Q」「A」ラベルは含めない（画面の装飾と一致させる必要はない）
 
 ## 新規ページ
 

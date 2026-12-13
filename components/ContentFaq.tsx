@@ -24,9 +24,19 @@ export function FaqAccordion({
         const q = faqQuestion(item.q);
         return (
           <details key={q} className={`${styles.item}${onPaper ? ` ${styles.itemOnPaper}` : ""}`}>
-            <summary className={styles.q}>{q}</summary>
+            <summary className={styles.q}>
+              <span className={styles.mark} aria-hidden="true">
+                Q
+              </span>
+              <span className={styles.qText}>{q}</span>
+            </summary>
             <p className={styles.a}>
-              <LinkedText text={item.a} currentPath={currentPath} />
+              <span className={styles.mark} aria-hidden="true">
+                A
+              </span>
+              <span className={styles.aText}>
+                <LinkedText text={item.a} currentPath={currentPath} />
+              </span>
             </p>
           </details>
         );
@@ -35,12 +45,12 @@ export function FaqAccordion({
   );
 }
 
-/** 下層ページ用：見出し「よくある質問」＋開閉リスト */
+/** 下層ページ用：見出し「よくあるご質問」＋開閉リスト */
 export function ContentFaq({
   items,
   currentPath,
   className,
-  title = "よくある質問",
+  title = "よくあるご質問",
   headingId = "faq-title",
 }: {
   items: readonly FaqItem[];

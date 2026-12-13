@@ -19,6 +19,10 @@
 .q {
   cursor: pointer;
   list-style: none;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.55rem;
+  align-items: start;
   padding: 1rem 2rem 1rem 0;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -44,10 +48,32 @@
   content: "–";
 }
 
+.mark {
+  color: var(--teal);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}
+
+.qText {
+  min-width: 0;
+  line-height: 1.5;
+}
+
 .a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.55rem;
+  align-items: start;
   margin: 0 0 1.1rem;
   color: var(--ink-soft);
   line-height: 1.75;
+}
+
+.aText {
+  min-width: 0;
 }
 
 /* トップの FAQ 帯の上では余白を親に任せる */
