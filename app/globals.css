@@ -445,9 +445,9 @@ html[data-theme="dark"] .btn-primary:hover {
   position: relative;
   overflow: hidden;
   display: block;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
-  padding: 0.65rem 1.05rem 0.65rem 1.35rem;
+  padding: 0.7rem 0.95rem 0.7rem 1.35rem;
   border-radius: 12px;
   background: var(--teal-soft);
   color: var(--ink);
@@ -461,7 +461,7 @@ html[data-theme="dark"] .btn-primary:hover {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 1.2rem;
+  width: 1.35rem;
   border-radius: 12px 0 0 12px;
   background: linear-gradient(
     115deg,
@@ -474,8 +474,9 @@ html[data-theme="dark"] .btn-primary:hover {
   pointer-events: none;
 }
 
-/* 案内・関連：帯だけ（ガラスなし） */
+/* 案内・関連：帯だけ（ガラスなし・文字幅） */
 .content-headings > h2.head-guide {
+  width: fit-content;
   padding: 0.55rem 0.95rem;
   background: var(--teal-soft);
 }
@@ -487,6 +488,7 @@ html[data-theme="dark"] .btn-primary:hover {
 /* FAQ・予約：下線だけ */
 .content-headings > h2.head-quiet {
   overflow: visible;
+  width: fit-content;
   padding: 0.15rem 0.1rem 0.35rem;
   border-radius: 0;
   border-bottom: 2px solid color-mix(in srgb, var(--teal-deep) 28%, transparent);
