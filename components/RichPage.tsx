@@ -17,6 +17,7 @@ import {
 } from "@/lib/seoContent";
 import { columnsForService } from "@/lib/columns";
 import { ContentFaq } from "@/components/ContentFaq";
+import { StepCards } from "@/components/StepCards";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
 import { site } from "@/lib/site";
@@ -194,13 +195,7 @@ function ContentSection({ section, currentPath }: { section: SeoSection; current
           <LinkedText text={text} currentPath={currentPath} />
         </p>
       ))}
-      {steps.length ? (
-        <ol className={styles.steps}>
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      ) : null}
+      {steps.length ? <StepCards steps={steps} /> : null}
       {section.bullets?.length ? (
         <div className={styles.cards}>
           {section.bullets.map((item) => {
