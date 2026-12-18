@@ -14,6 +14,7 @@ export function OptimizedImage({
   eager,
   quality,
   loading,
+  fetchPriority,
   decoding = "async",
   ...props
 }: Props) {
@@ -23,6 +24,7 @@ export function OptimizedImage({
     <Image
       {...props}
       priority={isPriority || undefined}
+      fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
       loading={isPriority ? "eager" : loading ?? "lazy"}
       quality={quality ?? (isPriority ? 75 : 68)}
       decoding={decoding}

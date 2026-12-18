@@ -42,7 +42,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.42rem 0.85rem;
+  padding: 0.12rem 0.55rem 0.12rem 0.85rem;
   border-radius: 999px;
   background: rgba(8, 22, 26, 0.52);
   backdrop-filter: blur(8px);
@@ -59,23 +59,36 @@
 .dots {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0;
 }
 
+/* タップ領域は 28px 角。見た目の点は ::before で小さく描く */
 .dot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.42);
-  cursor: pointer;
   transition:
     width 0.3s ease,
     background-color 0.3s ease;
 }
 
-.dotActive {
+.dotActive::before {
   width: 18px;
   background: #fff;
 }

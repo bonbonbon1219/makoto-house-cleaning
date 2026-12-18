@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [68, 70, 75, 78, 85, 90, 92],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [48, 64, 96, 128, 256],
+    imageSizes: [48, 64, 96, 128, 256, 384, 512],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         ],
       },
     ];
