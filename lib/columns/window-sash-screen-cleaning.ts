@@ -102,7 +102,7 @@ export const windowSashScreenCleaning: ColumnArticle = {
     },
     {
       type: "p",
-      text: "掃き出し窓が何枠もある家や、何年も手をつけていないサッシの溝・網戸は、自分でやると半日仕事になります。[エアコンクリーニング](/services/aircon-cleaning)や水回りのクリーニングと同じ日にまとめて頼まれる方が多いです。",
+      text: "掃き出し窓が何枠もある家や、何年も手をつけていないサッシの溝・網戸は、自分でやると半日仕事になります。[エアコンクリーニング](/services/aircon-cleaning)や水回りのクリーニングと同じ日にまとめて頼まれる方が多いです。サッシのレールや窓の下枠を洗った前後の写真は、[窓・サッシクリーニングの施工事例](/works/window-cleaning)に載せています。",
     },
     {
       type: "ul",

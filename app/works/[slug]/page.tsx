@@ -60,7 +60,9 @@ export default async function WorkCasePage({ params }: Props) {
     "@type": "Article",
     headline: item.h1,
     description: item.description,
-    image: [`https://makoto-hk.com${item.image.src}`],
+    image: [
+      ...new Set([item.image.src, ...(item.gallery ?? []).map((photo) => photo.src)]),
+    ].map((src) => `https://makoto-hk.com${src}`),
     dateModified: "2026-11-28",
     author: {
       "@type": "Organization",
@@ -103,6 +105,20 @@ export default async function WorkCasePage({ params }: Props) {
     ...imageLicenseFields(),
   };
 
+  const galleryLd = (item.gallery ?? []).map((photo) => ({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: `https://makoto-hk.com${photo.src}`,
+    url: `https://makoto-hk.com/works/${item.slug}`,
+    name: `${item.h1}（${photo.label}）`,
+    description: photo.alt,
+    caption: photo.caption,
+    width: photo.width,
+    height: photo.height,
+    encodingFormat: photo.src.endsWith(".png") ? "image/png" : photo.src.endsWith(".webp") ? "image/webp" : "image/jpeg",
+    ...imageLicenseFields(),
+  }));
+
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -124,6 +140,9 @@ export default async function WorkCasePage({ params }: Props) {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageLd) }} />
+      {galleryLd.length > 0 ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryLd) }} />
+      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <article className={styles.page}>
@@ -180,6 +199,35 @@ export default async function WorkCasePage({ params }: Props) {
               <figcaption className={styles.caption}>{item.image.caption}</figcaption>
             </figure>
           </div>
+
+          {item.gallery?.length ? (
+            <section className={`${styles.section} content-headings`} aria-labelledby="compare-title">
+              <h2 id="compare-title">ビフォー・アフター</h2>
+              <div className={styles.compare}>
+                {item.gallery.map((photo) => (
+                  <figure key={photo.src} className={styles.compareItem}>
+                    <div className={styles.compareFrame}>
+                      <span
+                        className={`${styles.compareLabel} ${photo.label === "アフター" ? styles.compareAfter : ""}`}
+                      >
+                        {photo.label}
+                      </span>
+                      <OptimizedImage
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        className={styles.photo}
+                        sizes="(max-width: 720px) 100vw, 50vw"
+                        quality={92}
+                      />
+                    </div>
+                    <figcaption className={styles.caption}>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <div className={`content-measure ${styles.body}`}>
             {item.sections.map((section) => (

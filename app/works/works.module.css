@@ -114,6 +114,49 @@
   background: var(--fog);
 }
 
+.compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.compareItem {
+  margin: 0;
+  min-width: 0;
+}
+
+.compareFrame {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--fog);
+}
+
+.compareLabel {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 1;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 28, 31, 0.78);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.compareAfter {
+  background: var(--teal-deep);
+}
+
+@media (min-width: 720px) {
+  .compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .caption {
   margin: 0.45rem 0 0;
   color: var(--ink-soft);
