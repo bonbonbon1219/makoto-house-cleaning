@@ -102,6 +102,6 @@ export function tocFromBlocks(blocks: ColumnBlock[]) {
 }
 
 export function formatJaDate(iso: string) {
-  const date = new Date(`${iso}T00:00:00+09:00`);
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${year}年${month}月${day}日`;
 }
