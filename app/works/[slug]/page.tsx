@@ -63,7 +63,8 @@ export default async function WorkCasePage({ params }: Props) {
     image: [
       ...new Set([item.image.src, ...(item.gallery ?? []).map((photo) => photo.src)]),
     ].map((src) => `https://makoto-hk.com${src}`),
-    dateModified: "2026-11-28",
+    datePublished: `${item.publishedAt}T09:00:00+09:00`,
+    dateModified: `${item.updatedAt ?? item.publishedAt}T09:00:00+09:00`,
     author: {
       "@type": "Organization",
       name: site.brandFull,

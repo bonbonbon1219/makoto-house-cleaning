@@ -8,7 +8,7 @@ const base = "https://makoto-hk.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-10-20");
   const refreshed = new Date("2026-12-10");
-  const worksUpdated = new Date("2026-12-10");
+  const worksUpdated = new Date("2026-12-21");
   const columnUpdated = new Date("2026-12-10");
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const workEntries = workCases.map((item) => ({
     url: `${base}/works/${item.slug}`,
-    lastModified: worksUpdated,
+    lastModified: new Date(item.updatedAt ?? item.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));

@@ -17,6 +17,9 @@ export type WorkAreaKey =
 
 export type WorkCase = {
   slug: string;
+  /** YYYY-MM-DD。構造化データとサイトマップに使う（画面には出さない） */
+  publishedAt: string;
+  updatedAt?: string;
   title: string;
   shortTitle: string;
   description: string;
@@ -66,6 +69,8 @@ export const workAreaFilters: { key: WorkAreaKey | "all"; label: string }[] = [
 export const workCases: WorkCase[] = [
   {
     slug: "aircon-cleaning",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-12-12",
     title: "エアコンクリーニングの施工事例",
     shortTitle: "エアコン内部洗浄",
     description:
@@ -154,6 +159,8 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "range-hood",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-12-11",
     title: "レンジフード・キッチンの施工事例",
     shortTitle: "レンジフード・キッチン",
     description:
@@ -241,6 +248,8 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "bathroom",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-12-11",
     title: "浴室クリーニングの施工事例",
     shortTitle: "浴室クリーニング",
     description:
@@ -322,6 +331,8 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "vacant-cleaning",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-12-11",
     title: "空室クリーニングの施工事例",
     shortTitle: "空室クリーニング",
     description:
@@ -404,6 +415,8 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "toilet-cleaning",
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-11",
     title: "トイレクリーニングの施工事例",
     shortTitle: "トイレクリーニング",
     description:
@@ -480,6 +493,7 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "window-cleaning",
+    publishedAt: "2026-12-21",
     title: "窓・サッシクリーニングの施工事例",
     shortTitle: "窓・サッシクリーニング",
     description:
@@ -598,6 +612,7 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: "bathroom-nakagawa",
+    publishedAt: "2026-12-21",
     title: "那珂川市の浴室クリーニング施工事例",
     shortTitle: "浴室クリーニング",
     description:

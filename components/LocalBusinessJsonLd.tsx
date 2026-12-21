@@ -9,10 +9,16 @@ export function LocalBusinessJsonLd() {
     alternateName: [site.brandEn, site.brandJa],
     description:
       `${site.areas.join("・")}対応のエアコン洗浄・レンジフード分解洗浄・浴室クリーニング・ハウスクリーニング`,
-    telephone: site.phone,
+    telephone: site.phoneIntl,
     ...(site.email ? { email: site.email } : {}),
     url: "https://makoto-hk.com/",
-    image: "https://makoto-hk.com/brand/makoto-logo.png",
+    logo: "https://makoto-hk.com/brand/makoto-logo.png",
+    image: [
+      "https://makoto-hk.com/works/aircon-inside-after.jpg",
+      "https://makoto-hk.com/works/bathroom-after.jpg",
+      "https://makoto-hk.com/works/window-sash-track-after.jpg",
+      "https://makoto-hk.com/works/toilet-after.jpg",
+    ],
     areaServed: siteAreaServed(),
     address: {
       "@type": "PostalAddress",
@@ -114,10 +120,25 @@ export function LocalBusinessJsonLd() {
     },
   };
 
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.brandJa,
+    alternateName: [site.brandFull, site.brandEn, "makoto-hk.com"],
+    url: "https://makoto-hk.com/",
+    inLanguage: "ja",
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      />
+    </>
   );
 }

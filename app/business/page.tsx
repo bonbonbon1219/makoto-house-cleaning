@@ -105,7 +105,7 @@ export default function BusinessPage() {
     provider: {
       "@type": "LocalBusiness",
       name: site.brandJa,
-      telephone: site.phone,
+      telephone: site.phoneIntl,
       email: site.email,
       url: "https://makoto-hk.com",
     },
