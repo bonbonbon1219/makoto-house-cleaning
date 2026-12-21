@@ -198,6 +198,7 @@ export const areaPages: SeoPage[] = [
         paragraphs: [
           "作業後の「もう一度見てほしい」といったご相談にも、距離が近いぶん調整しやすい体制です。",
           "博多南駅周辺・道善・仲・片縄など、市内各所へ伺います。住宅・店舗どちらもご相談ください。",
+          "市内の浴室を洗った前後の写真は、[那珂川市の浴室クリーニング施工事例](/works/bathroom-nakagawa)に載せています。",
         ],
       },
       {
@@ -248,6 +249,7 @@ export const areaPages: SeoPage[] = [
       { href: "/services/range-hood", label: "レンジフード分解洗浄の料金を見る" },
       { href: "/services/bathroom-cleaning", label: "浴室クリーニングの料金・作業範囲を見る" },
       { href: "/services/toilet-cleaning", label: "トイレクリーニングの料金・作業範囲を見る" },
+      { href: "/works/bathroom-nakagawa", label: "那珂川市の浴室クリーニング施工事例を見る" },
       { href: "/works", label: "施工事例・作業実績" },
       { href: "/areas/kasuga", label: "春日市の対応" },
       { href: "/about", label: "会社概要" },
@@ -877,7 +879,7 @@ export const servicePages: SeoPage[] = [
           "作業時間目安：約90〜120分（汚れ具合により前後）",
         ],
         paragraphs: [
-          "件数の合計目安は料金・かんたん自動見積で確認できます。汚れや機種で内容が変わる場合は、作業前にご説明します。作業後のユニットバスの状態は、[浴室クリーニングの施工事例](/works/bathroom)で写真を見られます。",
+          "件数の合計目安は料金・かんたん自動見積で確認できます。汚れや機種で内容が変わる場合は、作業前にご説明します。作業後のユニットバスの状態は、[浴室クリーニングの施工事例](/works/bathroom)で写真を見られます。壁パネルの流れ跡や棚の下の黒カビを洗った前後は、[那珂川市の浴室クリーニング施工事例](/works/bathroom-nakagawa)に載せています。",
         ],
       },
     ],
