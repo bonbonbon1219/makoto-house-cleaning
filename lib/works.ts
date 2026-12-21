@@ -17,7 +17,7 @@ export type WorkAreaKey =
 
 export type WorkCase = {
   slug: string;
-  /** YYYY-MM-DD。構造化データとサイトマップに使う（画面には出さない） */
+  /** YYYY-MM-DD。画面の公開日表示・構造化データ・サイトマップに使う */
   publishedAt: string;
   updatedAt?: string;
   title: string;

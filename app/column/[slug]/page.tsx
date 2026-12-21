@@ -6,7 +6,7 @@ import { ColumnBlocks } from "@/components/ColumnBlocks";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
-import { categoryLabel, tocFromBlocks } from "@/lib/column";
+import { categoryLabel, formatJaDate, tocFromBlocks } from "@/lib/column";
 import { columnArticles, getColumnArticle, relatedColumns } from "@/lib/columns";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
@@ -38,7 +38,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.description,
       type: "article",
       publishedTime: `${article.publishedAt}T09:00:00+09:00`,
-      modifiedTime: `${article.updatedAt}T09:00:00+09:00`,
       images: [ogImage],
     },
     twitter: {
@@ -64,7 +63,6 @@ export default async function ColumnArticlePage({ params }: Props) {
     headline: article.title,
     description: article.description,
     datePublished: `${article.publishedAt}T09:00:00+09:00`,
-    dateModified: `${article.updatedAt}T09:00:00+09:00`,
     mainEntityOfPage: `https://makoto-hk.com/column/${article.slug}`,
     image: [article.eyecatch ? `https://makoto-hk.com${article.eyecatch.src}` : "https://makoto-hk.com/brand/makoto-logo.png"],
     author: {
@@ -135,6 +133,9 @@ export default async function ColumnArticlePage({ params }: Props) {
             <p className={styles.kicker}>Column</p>
             <span className={styles.badge}>{categoryLabel(article.category)}</span>
             <h1>{article.title}</h1>
+            <p className={styles.meta}>
+              公開日：<time dateTime={article.publishedAt}>{formatJaDate(article.publishedAt)}</time>
+            </p>
             <p className={styles.lead}>{article.lead}</p>
             {article.eyecatch ? (
               <figure className={styles.eyecatch}>

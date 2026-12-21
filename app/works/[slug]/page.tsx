@@ -5,6 +5,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { ContentFaq } from "@/components/ContentFaq";
 import { LinkedText } from "@/components/LinkedText";
+import { formatJaDate } from "@/lib/column";
 import { faqQuestion } from "@/lib/faq";
 import { stripInlineLinks } from "@/lib/inlineLinks";
 import { imageLicenseFields } from "@/lib/imageMeta";
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${item.h1}｜${site.brandJa}`,
       description: item.description,
       type: "article",
+      publishedTime: `${item.publishedAt}T09:00:00+09:00`,
       images: [
         {
           url: item.image.src,
@@ -64,7 +66,6 @@ export default async function WorkCasePage({ params }: Props) {
       ...new Set([item.image.src, ...(item.gallery ?? []).map((photo) => photo.src)]),
     ].map((src) => `https://makoto-hk.com${src}`),
     datePublished: `${item.publishedAt}T09:00:00+09:00`,
-    dateModified: `${item.updatedAt ?? item.publishedAt}T09:00:00+09:00`,
     author: {
       "@type": "Organization",
       name: site.brandFull,
@@ -166,6 +167,9 @@ export default async function WorkCasePage({ params }: Props) {
             <header className={`content-measure ${styles.hero}`}>
               <p className={styles.kicker}>Works</p>
               <h1>{item.h1}</h1>
+              <p className={styles.meta}>
+                公開日：<time dateTime={item.publishedAt}>{formatJaDate(item.publishedAt)}</time>
+              </p>
               <p className={styles.catch}>{item.catchLine}</p>
               <p className={styles.lead}>{item.lead}</p>
               <ul className={styles.points}>
