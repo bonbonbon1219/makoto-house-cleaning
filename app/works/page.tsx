@@ -115,7 +115,6 @@ export default function WorksPage() {
             <ul className={styles.points}>
               <li>作業後の写真</li>
               <li>仕上がりを確認できる事例</li>
-              <li>住所・氏名は非公開</li>
             </ul>
             <div className={styles.actions}>
               <Link href="/booking" className="btn btn-primary">
