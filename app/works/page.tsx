@@ -108,7 +108,7 @@ export default function WorksPage() {
             <p className={styles.catch}>エアコン・レンジフード・浴室・空室の作業後写真を掲載しています。</p>
             <p className={styles.lead}>
               {site.areas.join("・")}
-              で行ったエアコン洗浄、レンジフード、浴室、空室クリーニングの作業後写真です。個人が特定できる情報は載せていません。料金の目安は各事例、または
+              で行ったエアコン洗浄、レンジフード、浴室、空室クリーニングの作業後写真です。料金の目安は各事例、または
               <Link href="/#pricing">料金・かんたん自動見積</Link>
               から確認できます。
             </p>
