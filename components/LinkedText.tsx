@@ -38,7 +38,7 @@ function parseInlineLinks(text: string, usedHrefs: Set<string>, currentPath?: st
     } else {
       usedHrefs.add(href);
       nodes.push(
-        <Link key={`inline-${href}-${start}`} href={href} className="text-link">
+        <Link key={`inline_${start}_${href.replace(/\W+/g, "_")}`} href={href} className="text-link">
           {anchor}
         </Link>,
       );
@@ -85,7 +85,7 @@ export function LinkedText({ text, currentPath }: Props) {
       const after = node.slice(idx + rule.phrase.length);
       if (before) nextNodes.push(before);
       nextNodes.push(
-        <Link key={`${rule.href}-${i}`} href={rule.href} className="text-link">
+        <Link key={`auto_${i}_${rule.href.replace(/\W+/g, "_")}`} href={rule.href} className="text-link">
           {rule.phrase}
         </Link>,
       );
